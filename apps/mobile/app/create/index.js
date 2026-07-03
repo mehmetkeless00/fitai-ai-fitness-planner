@@ -25,7 +25,8 @@ export default function Step1() {
   function validate() {
     const age = parseInt(formData.age);
     const height = parseInt(formData.height);
-    const weight = parseInt(formData.weight);
+    // Weight keyboard is decimal-pad; TR keyboards emit "," as the separator.
+    const weight = parseFloat(String(formData.weight).replace(',', '.'));
     const errs = {};
     if (!formData.age || isNaN(age) || age < 13 || age > 100) errs.age = c.errors.age;
     if (!formData.gender) errs.gender = c.errors.gender;

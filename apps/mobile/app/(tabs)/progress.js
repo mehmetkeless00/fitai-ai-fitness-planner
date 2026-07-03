@@ -29,6 +29,16 @@ function todayDayName() {
   return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date().getDay()];
 }
 
+// Stored kg can carry float artifacts from lbs→kg conversion (e.g. 81.64656).
+function roundKg(kg) {
+  return Math.round(kg * 10) / 10;
+}
+
+// Turkish decimal-pad keyboards produce "82,5" — parseFloat would silently read 82.
+function parseWeightInput(str) {
+  return parseFloat(String(str).replace(',', '.'));
+}
+
 function CalorieAdjustCard({ plan, checkins, p, onApplied, onDismiss }) {
   const rec = recommendCalorieAdjustment(plan.data, checkins);
   if (rec.status === 'insufficient-data') return null;
@@ -104,7 +114,7 @@ export default function ProgressTab() {
     if (today?.weight != null) {
       const displayVal = units === 'lbs'
         ? String(Math.round((today.weight / 0.453592) * 10) / 10)
-        : String(today.weight);
+        : String(roundKg(today.weight));
       setWeight(displayVal);
     } else {
       setWeight('');
@@ -122,13 +132,13 @@ export default function ProgressTab() {
   }
 
   function handleSave() {
-    const w = parseFloat(weight);
+    const w = parseWeightInput(weight);
     const [minW, maxW] = units === 'lbs' ? [44, 1100] : [20, 500];
     if (weight && (isNaN(w) || w < minW || w > maxW)) {
       Alert.alert(p.invalidWeight, units === 'lbs' ? p.invalidWeightMsgLbs : p.invalidWeightMsgKg);
       return;
     }
-    const weightKg = weight ? (units === 'lbs' ? w * 0.453592 : w) : null;
+    const weightKg = weight ? Math.round((units === 'lbs' ? w * 0.453592 : w) * 100) / 100 : null;
     setSaving(true);
     saveCheckin({ date: todayStr(), weight: weightKg, workoutsDone: selectedWorkouts });
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
@@ -147,7 +157,7 @@ export default function ProgressTab() {
   const prevDisplay = lastCheckin
     ? units === 'lbs'
       ? `${Math.round((lastCheckin.weight / 0.453592) * 10) / 10} lbs`
-      : `${lastCheckin.weight} kg`
+      : `${roundKg(lastCheckin.weight)} kg`
     : null;
 
   // Weight trend for sparkline header
@@ -165,7 +175,7 @@ export default function ProgressTab() {
 
   function weightToDisplay(kg) {
     if (kg == null) return null;
-    const val = units === 'lbs' ? Math.round((kg / 0.453592) * 10) / 10 : kg;
+    const val = units === 'lbs' ? Math.round((kg / 0.453592) * 10) / 10 : roundKg(kg);
     return { val: String(val), unit: units === 'lbs' ? 'lbs' : 'kg' };
   }
   const currentW = weightToDisplay(currentWeightKg);

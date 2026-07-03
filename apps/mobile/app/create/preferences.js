@@ -54,7 +54,8 @@ export default function Step3() {
       age: parseInt(formData.age),
       gender: formData.gender,
       height: parseInt(formData.height),
-      weight: parseInt(formData.weight),
+      // Decimal-pad input; TR keyboards emit "," as the separator.
+      weight: parseFloat(String(formData.weight).replace(',', '.')),
       fitnessGoal: formData.fitnessGoal,
       experience: formData.experience,
       frequency: parseInt(formData.frequency),

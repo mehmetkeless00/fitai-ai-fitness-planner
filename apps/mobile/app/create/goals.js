@@ -88,15 +88,15 @@ export default function Step2() {
                 accessibilityState={{ checked: active }}
                 accessibilityLabel={opt.label}
                 className={`flex-row items-center gap-3 p-4 rounded-[14px] border-2 mb-2
-                  ${active ? 'border-accent bg-accent-wash' : 'border-line bg-paper dark:bg-slate-800 dark:border-slate-600'}`}
+                  ${active ? 'border-accent bg-accent-wash dark:bg-accent/10' : 'border-line bg-paper dark:bg-slate-800 dark:border-slate-600'}`}
               >
                 <View className={`w-10 h-10 rounded-[10px] items-center justify-center ${active ? 'bg-accent/20' : 'bg-canvas dark:bg-slate-700'}`}>
                   <Text className="text-lg">{GOAL_ICONS[opt.value]}</Text>
                 </View>
-                <Text className={`flex-1 text-sm font-semibold ${active ? 'text-ink-900' : 'text-ink-700 dark:text-slate-200'}`}>
+                <Text className={`flex-1 text-sm font-semibold ${active ? 'text-ink-900 dark:text-white' : 'text-ink-700 dark:text-slate-200'}`}>
                   {opt.label}
                 </Text>
-                <View className={`w-4 h-4 rounded-full border-2 ${active ? 'border-accent bg-accent' : 'border-line bg-paper'}`} />
+                <View className={`w-4 h-4 rounded-full border-2 ${active ? 'border-accent bg-accent' : 'border-line bg-paper dark:bg-slate-700 dark:border-slate-500'}`} />
               </Pressable>
             );
           })}
@@ -115,15 +115,15 @@ export default function Step2() {
                 accessibilityState={{ checked: active }}
                 accessibilityLabel={opt.label}
                 className={`flex-row items-center gap-3 p-4 rounded-[14px] border-2 mb-2
-                  ${active ? 'border-accent bg-accent-wash' : 'border-line bg-paper dark:bg-slate-800 dark:border-slate-600'}`}
+                  ${active ? 'border-accent bg-accent-wash dark:bg-accent/10' : 'border-line bg-paper dark:bg-slate-800 dark:border-slate-600'}`}
               >
                 <View className={`w-10 h-10 rounded-[10px] items-center justify-center ${active ? 'bg-accent/20' : 'bg-canvas dark:bg-slate-700'}`}>
                   <Text className="text-lg">{EXP_ICONS[opt.value]}</Text>
                 </View>
-                <Text className={`flex-1 text-sm font-semibold ${active ? 'text-ink-900' : 'text-ink-700 dark:text-slate-200'}`}>
+                <Text className={`flex-1 text-sm font-semibold ${active ? 'text-ink-900 dark:text-white' : 'text-ink-700 dark:text-slate-200'}`}>
                   {opt.label}
                 </Text>
-                <View className={`w-4 h-4 rounded-full border-2 ${active ? 'border-accent bg-accent' : 'border-line bg-paper'}`} />
+                <View className={`w-4 h-4 rounded-full border-2 ${active ? 'border-accent bg-accent' : 'border-line bg-paper dark:bg-slate-700 dark:border-slate-500'}`} />
               </Pressable>
             );
           })}

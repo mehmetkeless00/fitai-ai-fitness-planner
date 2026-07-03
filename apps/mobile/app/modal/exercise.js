@@ -1,10 +1,13 @@
-import { View, Text, ScrollView, Pressable } from 'react-native';
+import { useState, useEffect } from 'react';
+import { View, Text, ScrollView, Pressable, ActivityIndicator, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { VideoView, useVideoPlayer } from 'expo-video';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { getExerciseDemo, translations } from '@fitflow/core';
 import Card from '../../components/ui/Card';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { getCachedVideoUri } from '../../utils/videoCache';
 
 const CATEGORY_ICONS = {
   chest: 'fitness-outline',
@@ -44,6 +47,29 @@ export default function ExerciseModal() {
 
   const ed = (translations[lang] || translations.en).exerciseDemo;
 
+  const hasVideo = !!demo?.video?.url;
+  const [videoLoading, setVideoLoading] = useState(hasVideo);
+  const [videoError, setVideoError] = useState(false);
+
+  const player = useVideoPlayer(null, (p) => {
+    p.loop = true;
+    p.muted = true;
+  });
+
+  useEffect(() => {
+    if (!hasVideo) return;
+    getCachedVideoUri(demo.video.url)
+      .then(async uri => {
+        await player.replaceAsync({ uri });
+        player.play();
+        setVideoLoading(false);
+      })
+      .catch(() => {
+        setVideoError(true);
+        setVideoLoading(false);
+      });
+  }, []);
+
   if (!exercise) {
     return (
       <SafeAreaView className="flex-1 bg-canvas dark:bg-slate-900 items-center justify-center">
@@ -58,6 +84,33 @@ export default function ExerciseModal() {
   return (
     <SafeAreaView className="flex-1 bg-canvas dark:bg-slate-900">
       <ScrollView className="flex-1" contentContainerClassName="px-5 py-6 gap-4">
+
+        {/* Video player */}
+        {hasVideo && !videoError && (
+          <View className="rounded-[20px] overflow-hidden bg-slate-900" style={{ aspectRatio: 16 / 9 }}>
+            {demo.video.poster && videoLoading && (
+              <Image
+                source={{ uri: demo.video.poster }}
+                style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
+                resizeMode="cover"
+              />
+            )}
+            {videoLoading && (
+              <View className="absolute inset-0 items-center justify-center">
+                <ActivityIndicator size="small" color="#14C06A" />
+              </View>
+            )}
+            {!videoLoading && (
+              <VideoView
+                player={player}
+                style={{ flex: 1 }}
+                contentFit="cover"
+                nativeControls
+                fullscreenOptions={{ isFullscreenButtonHidden: false }}
+              />
+            )}
+          </View>
+        )}
 
         {/* Header */}
         <View className="flex-row items-center justify-between">
@@ -94,8 +147,8 @@ export default function ExerciseModal() {
         <Card>
           <Row label={w.setsLabel} value={`${exercise.sets}`} />
           <Row label={w.repsLabel} value={`${exercise.reps}`} />
-          {exercise.restTime && <Row label={w.restLabel} value={`${exercise.restTime}s`} />}
-          {exercise.rpe && <Row label={w.intensityLabel} value={exercise.rpe} />}
+          {exercise.restTime ? <Row label={w.restLabel} value={`${exercise.restTime}s`} /> : null}
+          {exercise.rpe ? <Row label={w.intensityLabel} value={exercise.rpe} /> : null}
           {(demo?.equipment || []).length > 0 && (
             <Row label={w.equipmentLabel} value={demo.equipment.join(', ')} />
           )}

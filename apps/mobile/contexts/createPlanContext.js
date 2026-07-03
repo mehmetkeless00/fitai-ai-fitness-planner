@@ -1,4 +1,5 @@
 import { createContext, useContext, useState } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const CreatePlanContext = createContext(null);
 
@@ -7,6 +8,8 @@ export function useCreatePlan() {
 }
 
 export function CreatePlanProvider({ children }) {
+  // Plan content language defaults to the UI language; user can still override in Step 3.
+  const { lang: uiLang } = useLanguage();
   const [formData, setFormData] = useState({
     age: '',
     gender: '',
@@ -17,7 +20,7 @@ export function CreatePlanProvider({ children }) {
     frequency: 3,
     dietaryPreference: '',
     allergies: '',
-    lang: 'en',
+    lang: uiLang === 'tr' ? 'tr' : 'en',
   });
 
   const update = (fields) => setFormData((prev) => ({ ...prev, ...fields }));

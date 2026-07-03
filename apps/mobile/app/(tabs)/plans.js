@@ -90,7 +90,7 @@ export default function PlansTab() {
   }
 
   function handleLongPress(item) {
-    Alert.alert(item.name || 'Plan', null, [
+    Alert.alert(item.name || pl.unnamed, null, [
       {
         text: pl.rename,
         onPress: () => setRenameTarget({ id: item.id, name: item.name || '' }),
