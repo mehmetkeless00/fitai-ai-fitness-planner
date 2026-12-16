@@ -10,6 +10,7 @@ import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import { useLanguage } from '@/components/layout/LanguageProvider';
 import { getSupabase, isCloudEnabled } from '@/lib/supabase';
+import { authErrorKey } from '@/utils/authErrors';
 
 export default function AuthPage() {
   const router = useRouter();
@@ -46,7 +47,7 @@ export default function AuthPage() {
         router.push('/plans');
       }
     } catch (err) {
-      setError(err?.message || s.genericError);
+      setError(s.errors[authErrorKey(err)]);
     } finally {
       setBusy(false);
     }
@@ -62,7 +63,7 @@ export default function AuthPage() {
         options: { redirectTo: `${window.location.origin}/plans` },
       });
     } catch (err) {
-      setError(err?.message || s.genericError);
+      setError(s.errors[authErrorKey(err)]);
     }
   };
 

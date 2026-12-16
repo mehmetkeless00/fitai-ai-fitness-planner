@@ -89,12 +89,12 @@ export function saveCheckin({ date, weight = null, workoutsDone = [] }) {
 
 export function deleteCheckin(id) {
   const store = readStore();
-  const before = store.entries.length;
+  const removed = store.entries.find((e) => e.id === id);
+  if (!removed) return;
   store.entries = store.entries.filter((e) => e.id !== id);
-  if (store.entries.length !== before) {
-    writeStore(store);
-    notify('delete', { id });
-  }
+  writeStore(store);
+  // date lets the cloud delete by (user, day): another device may own the row's id.
+  notify('delete', { id, date: removed.date });
 }
 
 // Merges entries fetched from the cloud. Incoming wins on id; if two entries

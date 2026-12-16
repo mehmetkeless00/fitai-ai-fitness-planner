@@ -63,9 +63,15 @@ export async function mirrorCheckinMutation(type, payload, userId, client = getS
   if (!client || !userId) return;
   try {
     if (type === 'save') {
-      await client.from('checkins').upsert(toCheckinRow(payload, userId));
+      // One check-in per user per day. Another device may already hold this day
+      // under a different id; resolve on the day, not the id, and the live write wins.
+      await client.from('checkins').upsert(toCheckinRow(payload, userId), { onConflict: 'user_id,date' });
     } else if (type === 'delete') {
-      await client.from('checkins').delete().eq('id', payload.id);
+      if (payload.date) {
+        await client.from('checkins').delete().match({ user_id: userId, date: payload.date });
+      } else {
+        await client.from('checkins').delete().eq('id', payload.id);
+      }
     }
   } catch (err) {
     console.error('Cloud sync failed:', err);
@@ -88,15 +94,21 @@ export async function fullSync(userId, client = getSupabase()) {
       importPlans(planRows.map(toEntry));
     }
 
-    const localCheckins = listCheckins();
-    if (localCheckins.length > 0) {
-      await client.from('checkins').upsert(localCheckins.map((e) => toCheckinRow(e, userId)));
-    }
+    // Pull first, then push only days the cloud lacks. Pushing every local day
+    // would overwrite newer cloud rows with stale offline data, and a single
+    // (user_id, date) clash used to reject the whole batch.
     const { data: checkinRows, error: checkinError } = await client
       .from('checkins')
       .select('id, date, weight, workouts_done')
       .order('date', { ascending: false });
     if (!checkinError && Array.isArray(checkinRows)) {
+      const cloudDates = new Set(checkinRows.map((r) => r.date));
+      const localOnly = listCheckins().filter((e) => !cloudDates.has(e.date));
+      if (localOnly.length > 0) {
+        await client
+          .from('checkins')
+          .upsert(localOnly.map((e) => toCheckinRow(e, userId)), { onConflict: 'user_id,date' });
+      }
       importCheckins(checkinRows.map(toCheckinEntry));
     }
   } catch (err) {

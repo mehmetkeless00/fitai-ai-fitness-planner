@@ -12,6 +12,7 @@ import {
   saveCheckin,
   listCheckins,
   setProgressSyncHandler,
+  deleteCheckin,
 } from '@fitflow/core';
 import { mirrorMutation, mirrorCheckinMutation, fullSync } from '../utils/cloudSync.js';
 
@@ -72,13 +73,17 @@ function makeTableStub(tables = {}) {
   const client = {
     calls,
     from: (table) => ({
-      upsert: async (payload) => {
-        calls.upserts.push({ table, payload });
+      upsert: async (payload, options) => {
+        calls.upserts.push({ table, payload, options });
         return { error: null };
       },
       delete: () => ({
         eq: async (_col, id) => {
           calls.deletes.push({ table, id });
+          return { error: null };
+        },
+        match: async (filter) => {
+          calls.deletes.push({ table, match: filter });
           return { error: null };
         },
       }),
@@ -222,5 +227,58 @@ describe('check-in cloud sync', () => {
     expect(list).toHaveLength(2);
     expect(list[1].id).toBe('cloud-c');
     expect(list[1].workoutsDone).toEqual(['Tuesday']);
+  });
+
+  it('live saves resolve conflicts on (user_id, date), not id', async () => {
+    const client = makeTableStub();
+    await mirrorCheckinMutation('save', { id: 'c1', date: '2026-06-12', weight: 80 }, 'user-1', client);
+    expect(client.calls.upserts[0].options).toEqual({ onConflict: 'user_id,date' });
+  });
+
+  it('deletes by (user, day) when the date is known', async () => {
+    const client = makeTableStub();
+    await mirrorCheckinMutation('delete', { id: 'c1', date: '2026-06-12' }, 'user-1', client);
+    expect(client.calls.deletes).toEqual([
+      { table: 'checkins', match: { user_id: 'user-1', date: '2026-06-12' } },
+    ]);
+  });
+
+  it('deleteCheckin notifies with the removed entry date', () => {
+    const events = [];
+    setProgressSyncHandler((type, payload) => events.push({ type, payload }));
+    const id = saveCheckin({ date: '2026-06-12', weight: 80 });
+    deleteCheckin(id);
+    expect(events.at(-1)).toEqual({ type: 'delete', payload: { id, date: '2026-06-12' } });
+  });
+
+  // Regression: a second device with the same day under another id used to push
+  // it in one batch with everything else; the unique(user_id, date) clash rejected
+  // the whole batch, and the stale local day overwrote the cloud's.
+  it('fullSync only pushes days the cloud does not have', async () => {
+    saveCheckin({ date: '2026-06-10', weight: 80, workoutsDone: [] });
+    saveCheckin({ date: '2026-06-11', weight: 81, workoutsDone: [] });
+    const client = makeTableStub({
+      checkins: [{ id: 'cloud-c', date: '2026-06-11', weight: 79.8, workouts_done: ['Tuesday'] }],
+    });
+
+    await fullSync('user-1', client);
+
+    const pushed = client.calls.upserts.filter((u) => u.table === 'checkins');
+    expect(pushed).toHaveLength(1);
+    expect(pushed[0].payload.map((r) => r.date)).toEqual(['2026-06-10']);
+    expect(pushed[0].options).toEqual({ onConflict: 'user_id,date' });
+
+    const day11 = listCheckins().find((c) => c.date === '2026-06-11');
+    expect(day11).toMatchObject({ id: 'cloud-c', weight: 79.8 });
+    expect(listCheckins()).toHaveLength(2);
+  });
+
+  it('fullSync pushes nothing when every local day is already in the cloud', async () => {
+    saveCheckin({ date: '2026-06-11', weight: 81, workoutsDone: [] });
+    const client = makeTableStub({
+      checkins: [{ id: 'cloud-c', date: '2026-06-11', weight: 79.8, workouts_done: [] }],
+    });
+    await fullSync('user-1', client);
+    expect(client.calls.upserts.filter((u) => u.table === 'checkins')).toHaveLength(0);
   });
 });
