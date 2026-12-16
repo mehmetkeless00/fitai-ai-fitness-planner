@@ -77,6 +77,7 @@ const en = {
       fat: 'Fat',
       today: 'Today',
       onTrack: 'On track',
+      ofTotal: 'of {total} kcal',
       workoutLabel: "Today's Workout",
       workoutValue: 'Chest & Triceps · 50 min',
       mealLabel: 'Next Meal',
@@ -317,6 +318,7 @@ const en = {
     recentlyAdjusted: 'Calories were adjusted recently — recommendations resume after a few days of new data.',
   },
   coach: {
+    title: 'Smart Coach',
     headlineNoData: 'Plan ready. Log your first check-in to start tracking.',
     headlineFirst: 'First check-in: {weight} kg. Return in 10 days for your first trend analysis.',
     headlineProgress: '{weeks}w in · {change} kg · {verdict}',
@@ -561,6 +563,7 @@ const tr = {
       fat: 'Yağ',
       today: 'Bugün',
       onTrack: 'Hedefte',
+      ofTotal: 'hedef: {total} kcal',
       workoutLabel: 'Bugünün Antrenmanı',
       workoutValue: 'Göğüs & Triceps · 50 dk',
       mealLabel: 'Sıradaki Öğün',
@@ -801,6 +804,7 @@ const tr = {
     recentlyAdjusted: 'Kaloriler yakın zamanda ayarlandı — öneriler birkaç günlük yeni veriden sonra devam eder.',
   },
   coach: {
+    title: 'Akıllı Koç',
     headlineNoData: 'Plan hazır. Takibe başlamak için ilk kaydını gir.',
     headlineFirst: 'İlk kayıt: {weight} kg. İlk trend analizi için 10 gün sonra geri dön.',
     headlineProgress: '{weeks} hafta · {change} kg · {verdict}',

@@ -13,8 +13,9 @@ const PREVIEW = {
   fat:     { eaten: 62,  target: 82 },
 };
 
-function PreviewCard({ t }) {
+function PreviewCard({ t, lang }) {
   const p = t.hero.preview;
+  const locale = lang === 'tr' ? 'tr-TR' : 'en-US';
   const energyPct = PREVIEW.energyEaten / PREVIEW.energyTotal;
   const proteinPct = PREVIEW.protein.eaten / PREVIEW.protein.target;
 
@@ -39,10 +40,10 @@ function PreviewCard({ t }) {
 
           <div>
             <p className="font-display font-extrabold text-[32px] leading-none tabular-nums tracking-[-0.03em]">
-              {PREVIEW.energyEaten.toLocaleString()}
+              {PREVIEW.energyEaten.toLocaleString(locale)}
             </p>
             <p className="text-[12px] text-[rgba(246,245,242,0.55)] mt-1">
-              of {PREVIEW.energyTotal.toLocaleString()} kcal
+              {p.ofTotal.replace('{total}', PREVIEW.energyTotal.toLocaleString(locale))}
             </p>
 
             {/* Macro row */}
@@ -82,7 +83,7 @@ function PreviewCard({ t }) {
 }
 
 export default function Hero() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   const handleLearnMore = () => {
     document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' });
@@ -147,7 +148,7 @@ export default function Hero() {
         </div>
 
         {/* Preview card */}
-        <PreviewCard t={t} />
+        <PreviewCard t={t} lang={lang} />
       </div>
     </div>
   );
