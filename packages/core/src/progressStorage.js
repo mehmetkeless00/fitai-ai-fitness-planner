@@ -1,4 +1,5 @@
 import { getAdapter } from './storage/adapter.js';
+import { makeUuid } from './ids.js';
 
 const STORE_KEY = 'fitflow.progress.v1';
 export const MAX_ENTRIES = 120;
@@ -26,13 +27,6 @@ function emptyStore() {
   return { v: 1, entries: [] };
 }
 
-function makeId() {
-  try {
-    return crypto.randomUUID();
-  } catch {
-    return `c-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-  }
-}
 
 function writeStore(store) {
   const storage = getStorage();
@@ -79,7 +73,7 @@ export function saveCheckin({ date, weight = null, workoutsDone = [] }) {
     existing.workoutsDone = workoutsDone;
     entry = existing;
   } else {
-    entry = { id: makeId(), date, weight, workoutsDone };
+    entry = { id: makeUuid(), date, weight, workoutsDone };
     store.entries.push(entry);
   }
 

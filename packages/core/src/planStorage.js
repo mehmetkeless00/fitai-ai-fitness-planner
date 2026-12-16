@@ -1,4 +1,5 @@
 import { getAdapter } from './storage/adapter.js';
+import { makeUuid } from './ids.js';
 
 const STORE_KEY = 'fitflow.plans.v2';
 const LEGACY_KEY = 'userPlan';
@@ -30,17 +31,10 @@ function emptyStore() {
   return { v: 2, activeId: null, plans: [] };
 }
 
-function makeId() {
-  try {
-    return crypto.randomUUID();
-  } catch {
-    return `p-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-  }
-}
 
 function makeEntry(data, name = null) {
   return {
-    id: makeId(),
+    id: makeUuid(),
     name,
     createdAt: data?.generatedAt || new Date().toISOString(),
     data,
