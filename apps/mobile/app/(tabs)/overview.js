@@ -4,7 +4,7 @@ import Svg, { Circle } from 'react-native-svg';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { blendRecoveryScore, translations, listCheckins } from '@fitflow/core';
+import { blendRecoveryScore, translations, listCheckins, toDateKey } from '@fitflow/core';
 import Card from '../../components/ui/Card';
 import { usePlan } from '../../hooks/usePlan';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -169,7 +169,7 @@ export default function OverviewTab() {
         <View className="flex-row items-start justify-between">
           <View className="flex-1 mr-3">
             <Text className="text-xs font-semibold text-ink-300 dark:text-slate-500 uppercase tracking-widest">
-              {t.days?.short?.[todayDayName()] || ''} · {formatDate(new Date().toISOString().slice(0, 10), lang)}
+              {t.days?.short?.[todayDayName()] || ''} · {formatDate(toDateKey(), lang)}
             </Text>
             <Text
               className="text-xl font-bold text-ink-900 dark:text-white mt-0.5"
@@ -216,7 +216,7 @@ export default function OverviewTab() {
               <MacroRings proteinPct={proteinPct} fatPct={fatPct} />
               <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' }}>
                 <Text style={{ color: '#F6F5F2', fontSize: 22, fontWeight: '800', letterSpacing: -0.5 }} numberOfLines={1}>
-                  {dailyCalories > 0 ? dailyCalories.toLocaleString() : '—'}
+                  {dailyCalories > 0 ? dailyCalories.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US') : '—'}
                 </Text>
                 <Text style={{ color: 'rgba(246,245,242,0.5)', fontSize: 11, marginTop: 2 }}>kcal</Text>
               </View>

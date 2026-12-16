@@ -3,7 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
-import { translations, listCheckins } from '@fitflow/core';
+import { translations, listCheckins, toDateKey } from '@fitflow/core';
 import WorkoutDay from '../../components/features/WorkoutDay';
 import { usePlan } from '../../hooks/usePlan';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -28,7 +28,7 @@ function getThisWeekDates() {
   return WEEK_DAY_NAMES.map((_, i) => {
     const d = new Date(monday);
     d.setDate(monday.getDate() + i);
-    return d.toISOString().slice(0, 10);
+    return toDateKey(d);
   });
 }
 
@@ -58,7 +58,7 @@ export default function WorkoutTab() {
   // Week strip
   const checkins = listCheckins();
   const weekDates = getThisWeekDates();
-  const todayDate = new Date().toISOString().slice(0, 10);
+  const todayDate = toDateKey();
 
   const weekCells = WEEK_DAY_NAMES.map((dayName, i) => {
     const date = weekDates[i];

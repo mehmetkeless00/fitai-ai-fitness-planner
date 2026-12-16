@@ -26,10 +26,14 @@ function RenameModal({ visible, currentName, onSave, onCancel, pl }) {
       <Pressable
         className="flex-1 bg-black/50 items-center justify-center px-6"
         onPress={onCancel}
+        // A Pressable is one VoiceOver element by default, which would hide the
+        // input and buttons inside the dialog; let screen readers reach them.
+        accessible={false}
       >
         <Pressable
           className="bg-paper dark:bg-slate-800 rounded-[14px] p-5 w-full"
           onPress={() => {}}
+          accessible={false}
         >
           <Text className="text-base font-semibold text-ink-900 dark:text-white mb-3">
             {pl.renameTitle}

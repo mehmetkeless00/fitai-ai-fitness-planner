@@ -8,7 +8,7 @@ import { useLanguage } from '@/components/layout/LanguageProvider';
 import { blendRecoveryScore, listCheckins } from '@fitflow/core';
 
 export default function NutritionSummary({ plan }) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const s = t.nutritionSummary;
   const m = t.maps;
 
@@ -60,7 +60,7 @@ export default function NutritionSummary({ plan }) {
               size={152}
             >
               <span className="text-[22px] font-bold text-ink-900 dark:text-white tabular-nums leading-none">
-                {(plan.dailyCalories || 0).toLocaleString()}
+                {(plan.dailyCalories || 0).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US')}
               </span>
               <span className="text-[10px] text-ink-500 dark:text-slate-400 uppercase tracking-[0.1em]">kcal</span>
             </EnergyRing>

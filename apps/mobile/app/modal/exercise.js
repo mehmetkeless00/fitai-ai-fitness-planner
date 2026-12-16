@@ -83,7 +83,13 @@ export default function ExerciseModal() {
     return (
       <SafeAreaView className="flex-1 bg-canvas dark:bg-slate-900 items-center justify-center">
         <Text className="text-ink-300 dark:text-slate-500">{w.exerciseNotFound}</Text>
-        <Pressable onPress={() => router.back()} className="mt-4">
+        <Pressable
+          onPress={() => router.back()}
+          className="mt-4"
+          accessibilityRole="button"
+          accessibilityLabel={w.done}
+          style={{ minHeight: 44, minWidth: 44, justifyContent: 'center', alignItems: 'center' }}
+        >
           <Text className="text-accent font-medium">{w.done}</Text>
         </Pressable>
       </SafeAreaView>

@@ -10,6 +10,8 @@ import {
   recommendCalorieAdjustment,
   applyCalorieAdjustment,
   updatePlanData,
+  toDateKey,
+  daysAgoKey,
 } from '@fitflow/core';
 import Card from '../../components/ui/Card';
 import Input from '../../components/ui/Input';
@@ -21,9 +23,7 @@ import { useCheckins } from '../../hooks/useCheckins';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { formatDate } from '../../utils/formatDate';
 
-function todayStr() {
-  return new Date().toISOString().slice(0, 10);
-}
+const todayStr = () => toDateKey();
 
 function todayDayName() {
   return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date().getDay()];
@@ -165,9 +165,8 @@ export default function ProgressTab() {
     .filter((c) => c.weight != null)
     .sort((a, b) => b.date.localeCompare(a.date));
   const latestCheckin = sortedWithWeight[0];
-  const fourWeeksAgo = new Date();
-  fourWeeksAgo.setDate(fourWeeksAgo.getDate() - 28);
-  const oldCheckin = sortedWithWeight.find((c) => c.date <= fourWeeksAgo.toISOString().slice(0, 10));
+  const fourWeeksAgoKey = daysAgoKey(28);
+  const oldCheckin = sortedWithWeight.find((c) => c.date <= fourWeeksAgoKey);
   const currentWeightKg = latestCheckin?.weight ?? null;
   const deltaKg = currentWeightKg != null && oldCheckin?.weight != null
     ? currentWeightKg - oldCheckin.weight

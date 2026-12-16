@@ -5,11 +5,11 @@ import Card from '../../ui/Card';
 import Button from '../../ui/Button';
 import Input from '../../ui/Input';
 import { useLanguage } from '@/components/layout/LanguageProvider';
-import { listCheckins, getCheckin, saveCheckin } from '@fitflow/core';
+import { listCheckins, getCheckin, saveCheckin, toDateKey, parseDateKey } from '@fitflow/core';
 import { recommendCalorieAdjustment, applyCalorieAdjustment } from '@fitflow/core';
 import SmartCoach from './SmartCoach';
 
-const todayStr = () => new Date().toISOString().slice(0, 10);
+const todayStr = () => toDateKey();
 
 const fmt = (template, vars) =>
   Object.entries(vars).reduce((acc, [k, v]) => acc.replace(`{${k}}`, v), template);
@@ -210,8 +210,8 @@ export default function ProgressTracker({ plan, onPlanChange }) {
           <>
             <Sparkline weights={weighIns.map((c) => c.weight)} />
             <div className="flex justify-between text-xs text-ink-500 dark:text-slate-400 mt-1">
-              <span>{new Date(weighIns[0].date).toLocaleDateString(locale)}</span>
-              <span>{new Date(weighIns[weighIns.length - 1].date).toLocaleDateString(locale)}</span>
+              <span>{parseDateKey(weighIns[0].date).toLocaleDateString(locale)}</span>
+              <span>{parseDateKey(weighIns[weighIns.length - 1].date).toLocaleDateString(locale)}</span>
             </div>
           </>
         ) : (
@@ -244,7 +244,7 @@ export default function ProgressTracker({ plan, onPlanChange }) {
                 className="flex items-center justify-between text-sm border-b border-line dark:border-dark-border last:border-0 pb-2 last:pb-0"
               >
                 <span className="text-ink-500 dark:text-slate-400">
-                  {new Date(c.date).toLocaleDateString(locale)}
+                  {parseDateKey(c.date).toLocaleDateString(locale)}
                 </span>
                 <span className="flex items-center gap-3">
                   {typeof c.weight === 'number' && (
