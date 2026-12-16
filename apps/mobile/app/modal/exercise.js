@@ -58,16 +58,25 @@ export default function ExerciseModal() {
 
   useEffect(() => {
     if (!hasVideo) return;
+    // Closing the modal releases the native player; a download resolving after
+    // that must not touch it ("Unable to find the native shared object").
+    let cancelled = false;
     getCachedVideoUri(demo.video.url)
-      .then(async uri => {
+      .then(async (uri) => {
+        if (cancelled) return;
         await player.replaceAsync({ uri });
+        if (cancelled) return;
         player.play();
         setVideoLoading(false);
       })
-      .catch(() => {
+      .catch((e) => {
+        if (cancelled) return;
+        // Dev-only diagnostics — users just see the instruction fallback.
+        if (__DEV__) console.warn('[video]', demo.video.url, '→', e?.message || e);
         setVideoError(true);
         setVideoLoading(false);
       });
+    return () => { cancelled = true; };
   }, []);
 
   if (!exercise) {

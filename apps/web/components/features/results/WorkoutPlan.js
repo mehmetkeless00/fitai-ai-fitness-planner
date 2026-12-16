@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Card from '../../ui/Card';
 import ExerciseDemo from './ExerciseDemo';
-import { getExerciseDemo } from '@fitflow/core';
 import { useLanguage } from '@/components/layout/LanguageProvider';
 
 export default function WorkoutPlan({ plan, onPlanChange }) {

@@ -1,20 +1,29 @@
 'use client';
 
 import { useState } from 'react';
-import { getExerciseDemo, getCategoryEmoji } from '@fitflow/core';
+import { getExerciseDemo, getExerciseColor, getCategoryEmoji } from '@fitflow/core';
 import { useLanguage } from '@/components/layout/LanguageProvider';
 
 export default function ExerciseDemo({ exerciseName, muscleGroups = [], exerciseType = '' }) {
   const [showInstructions, setShowInstructions] = useState(false);
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const s = t.exerciseDemo;
-  const demo = getExerciseDemo(exerciseName);
+  const demo = getExerciseDemo(exerciseName, lang);
 
-  let displayDemo = demo;
-
-  if (!displayDemo) {
-    displayDemo = inferCategoryDemo(exerciseName, muscleGroups, exerciseType);
-  }
+  // Core returns instructions flat and per-language; the fallback below uses the nested shape.
+  const displayDemo = demo
+    ? {
+        category: demo.category,
+        color: getExerciseColor(exerciseName),
+        instructions: {
+          setup: demo.setup,
+          movement: demo.movement,
+          breathing: demo.breathing,
+          commonMistake: demo.commonMistake,
+          safety: demo.safety,
+        },
+      }
+    : inferCategoryDemo(exerciseName, muscleGroups, exerciseType);
 
   if (!displayDemo) {
     return null;
