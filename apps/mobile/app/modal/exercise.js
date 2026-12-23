@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { View, Text, ScrollView, Pressable } from 'react-native';
+import { View, Text, Image, ScrollView, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -48,7 +48,9 @@ export default function ExerciseModal() {
     || 'barbell-outline';
   const iconColor = '#0E8A4C';
 
-  const video = videoFailed ? null : getExerciseVideo(exercise?.name);
+  const media = getExerciseVideo(exercise?.name);
+  const video = media?.source && !videoFailed ? media : null;
+  const photo = media && !media.source ? media.poster : null;
   const ed = (translations[lang] || translations.en).exerciseDemo;
 
   if (!exercise) {
@@ -74,6 +76,16 @@ export default function ExerciseModal() {
 
         {video ? (
           <ExerciseVideo video={video} name={exercise.name} labels={ed} onError={onVideoError} />
+        ) : photo ? (
+          <Image
+            source={photo}
+            resizeMode="cover"
+            className="w-full rounded-[20px]"
+            style={{ aspectRatio: 16 / 9, height: undefined }}
+            accessible
+            accessibilityRole="image"
+            accessibilityLabel={exercise.name}
+          />
         ) : (
           <ExerciseAnimation name={exercise.name} labels={ed} />
         )}

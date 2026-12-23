@@ -33,7 +33,9 @@ export default function ExerciseDemo({ exerciseName, muscleGroups = [], exercise
     return null;
   }
 
-  const video = videoFailed ? null : getExerciseVideo(exerciseName);
+  const media = getExerciseVideo(exerciseName);
+  const video = media?.src && !videoFailed ? media : null;
+  const photo = media && !media.src ? media.poster : null;
   const animation = getExerciseAnimation(exerciseName);
   const categoryEmoji = getCategoryEmoji(displayDemo.category);
   const categoryLabel = s.categories[displayDemo.category] || s.categories.exercise;
@@ -47,7 +49,7 @@ export default function ExerciseDemo({ exerciseName, muscleGroups = [], exercise
           borderColor: displayDemo.color + '35',
         }}
       >
-        {!video && !animation && (
+        {!video && !photo && !animation && (
           <span
             className="absolute top-2 right-2 text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full"
             style={{ backgroundColor: displayDemo.color + '20', color: displayDemo.color }}
@@ -63,6 +65,8 @@ export default function ExerciseDemo({ exerciseName, muscleGroups = [], exercise
             labels={s}
             onError={() => setVideoFailed(true)}
           />
+        ) : photo ? (
+          <img src={photo} alt={exerciseName} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
         ) : animation ? (
           <ExerciseAnimation key={animation.id} animation={animation} name={exerciseName} labels={s} />
         ) : (

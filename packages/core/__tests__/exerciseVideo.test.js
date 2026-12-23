@@ -10,25 +10,27 @@ describe('getExerciseVideoId', () => {
   it('resolves names through aliases, ignoring case', () => {
     expect(getExerciseVideoId(' Barbell Back Squat ')).toBe('back-squat');
     expect(getExerciseVideoId('Barbell Squat')).toBe('back-squat');
+    expect(getExerciseVideoId('Barbell Bent-Over Row')).toBe('barbell-row');
   });
 
-  it('returns null when there is no clip', () => {
+  it('returns null when there is no photo or clip', () => {
     expect(getExerciseVideoId('')).toBeNull();
     expect(getExerciseVideoId(null)).toBeNull();
-    expect(getExerciseVideoId('Goblet Squat')).toBeNull();
+    expect(getExerciseVideoId('Leg Press')).toBeNull();
   });
 
   it('every mapped name is a known exercise', () => {
     for (const name of Object.keys(videoByExercise)) expect(getExerciseDemo(name)).toBeTruthy();
   });
 
-  it.each(ids)('%s has a small clip, a poster and an entry in both apps', (id) => {
+  it.each(ids)('%s has a small photo, a small clip if any, and an entry in both apps', (id) => {
     const clip = new URL(`packages/core/media/${id}.mp4`, root);
-    expect(statSync(clip).size).toBeLessThan(2_000_000);
-    expect(existsSync(new URL(`packages/core/media/${id}.jpg`, root))).toBe(true);
+    const hasClip = existsSync(clip);
+    if (hasClip) expect(statSync(clip).size).toBeLessThan(2_000_000);
+    expect(statSync(new URL(`packages/core/media/${id}.jpg`, root)).size).toBeLessThan(200_000);
     for (const app of ['apps/web/lib/exerciseVideos.js', 'apps/mobile/utils/exerciseVideos.js']) {
       const source = readFileSync(new URL(app, root), 'utf8');
-      expect(source).toContain(`media/${id}.mp4`);
+      expect(source.includes(`media/${id}.mp4`)).toBe(hasClip);
       expect(source).toContain(`media/${id}.jpg`);
     }
   });
