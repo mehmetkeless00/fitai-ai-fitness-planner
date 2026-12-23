@@ -65,10 +65,9 @@ export default function WorkoutTab() {
     const planDay = workoutPlan.find((d) => d.day === dayName);
     const isRest = !planDay || REST_FOCUSES.has(planDay?.focus) || !planDay?.exercises?.length;
     const isToday = date === todayDate;
-    const isPast = date < todayDate;
     const isFuture = date > todayDate;
     const checkin = checkins.find((c) => c.date === date);
-    const isDone = isPast && !isRest && !!(checkin?.workoutsDone?.length);
+    const isDone = !isFuture && !isRest && !!(checkin?.workoutsDone?.length);
     return { dayName, isRest, isToday, isDone, isFuture };
   });
 

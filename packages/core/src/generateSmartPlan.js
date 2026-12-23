@@ -6,6 +6,7 @@
  */
 
 import { getPlanStrings } from './planStrings.js';
+import { toDateKey, daysAgoKey } from './dates.js';
 
 export function generateSmartPlan(userProfile) {
   const {
@@ -1751,6 +1752,29 @@ export function applyCalorieAdjustment(planData, deltaCalories) {
   return next;
 }
 
+const DAY_NAMES = new Set(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']);
+
+// Compares local date keys: `new Date(c.date)` is UTC midnight, which is still
+// in the future just after midnight in Turkey and would drop today's check-in.
+function checkinsInLastDays(checkins, days) {
+  const from = daysAgoKey(days - 1);
+  const to = toDateKey();
+  return (checkins || []).filter((c) => c.date >= from && c.date <= to);
+}
+
+// Web stores the finished plan days ('Monday'); mobile stores the exercises
+// ticked off that day, which together are a single workout.
+function countWorkouts(checkin) {
+  const done = checkin.workoutsDone || [];
+  const days = done.filter((name) => DAY_NAMES.has(name)).length;
+  return days + (done.length > days ? 1 : 0);
+}
+
+/** Workouts completed in the last `days` local calendar days, today included. */
+export function countRecentWorkouts(checkins, days) {
+  return checkinsInLastDays(checkins, days).reduce((sum, c) => sum + countWorkouts(c), 0);
+}
+
 /**
  * Synthesises all stored user data into five human-readable coach sentences.
  * Pure function — coachT is the t.coach translation namespace so callers control language.
@@ -1790,7 +1814,7 @@ export function generateCoachNarrative(planData, checkins, coachT) {
     } else {
       verdict = gap < 0 ? coachT.verdictSlow : coachT.verdictFast;
     }
-    headline = fill(coachT.headlineProgress, { weeks, change: `${sign}${Math.abs(totalChange)}`, verdict });
+    headline = fill(coachT.headlineProgress, { weeks, change: `${sign}${totalChange}`, verdict });
   }
 
   // -- TREND --
@@ -1809,17 +1833,10 @@ export function generateCoachNarrative(planData, checkins, coachT) {
   }
 
   // -- ADHERENCE --
-  const recentWindow = all.filter((c) => {
-    const age = (Date.now() - new Date(c.date)) / 86400000;
-    return age >= 0 && age <= 7;
-  });
-  const monthWindow = all.filter((c) => {
-    const age = (Date.now() - new Date(c.date)) / 86400000;
-    return age >= 0 && age <= 30;
-  });
+  const recentWindow = checkinsInLastDays(all, 7);
   const plannedPerWeek = (planData.workoutPlan || []).filter((d) => d.exercises?.length > 0).length || 1;
-  const done7 = recentWindow.reduce((s, c) => s + (c.workoutsDone?.length || 0), 0);
-  const done30 = monthWindow.reduce((s, c) => s + (c.workoutsDone?.length || 0), 0);
+  const done7 = countRecentWorkouts(all, 7);
+  const done30 = countRecentWorkouts(all, 30);
   const planned30 = Math.round((plannedPerWeek * 30) / 7);
   const pct7 = Math.min(100, Math.round((done7 / plannedPerWeek) * 100));
   const pct30 = planned30 > 0 ? Math.min(100, Math.round((done30 / planned30) * 100)) : pct7;
@@ -1844,7 +1861,7 @@ export function generateCoachNarrative(planData, checkins, coachT) {
     } else {
       const delta = blended - base;
       const sign = delta > 0 ? '+' : '';
-      recovery = fill(coachT.recoveryLive, { score: blended, sign, delta: Math.abs(delta), base });
+      recovery = fill(coachT.recoveryLive, { score: blended, sign, delta, base });
     }
   }
 
@@ -1876,14 +1893,10 @@ export function generateCoachNarrative(planData, checkins, coachT) {
  * No check-ins -> unchanged. High adherence nudges the score up, low pulls down.
  */
 export function blendRecoveryScore(baseScore, checkins, workoutPlan) {
-  const recent = (checkins || []).filter((c) => {
-    const age = (Date.now() - new Date(c.date)) / 86400000;
-    return age >= 0 && age <= 7;
-  });
-  if (recent.length === 0) return baseScore;
+  if (checkinsInLastDays(checkins, 7).length === 0) return baseScore;
 
   const plannedPerWeek = (workoutPlan || []).filter((d) => d.exercises?.length > 0).length || 1;
-  const done = recent.reduce((sum, c) => sum + (c.workoutsDone?.length || 0), 0);
+  const done = countRecentWorkouts(checkins, 7);
   const adherence = Math.min(1, done / plannedPerWeek);
 
   const adjusted = baseScore + Math.round((adherence - 0.7) * 20);

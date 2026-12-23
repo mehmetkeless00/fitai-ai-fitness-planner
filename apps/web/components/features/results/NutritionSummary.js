@@ -162,18 +162,18 @@ export default function NutritionSummary({ plan }) {
 
       {plan.groceryList && Object.keys(plan.groceryList).length > 0 && (
         <Card>
-          <h3 className="font-semibold text-accent-600 mb-3">{s.shoppingList}</h3>
+          <h3 className="font-semibold text-accent-600 dark:text-accent mb-3">{s.shoppingList}</h3>
           <div className="space-y-3">
             {Object.entries(plan.groceryList).map(([category, items]) => (
               <div key={category}>
-                <p className="text-xs font-semibold text-accent-600 mb-1.5">
+                <p className="text-xs font-semibold text-accent-600 dark:text-accent mb-1.5">
                   {m.groceryCategories[category] || category}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {items.slice(0, 5).map((item, idx) => (
                     <span
                       key={idx}
-                      className="text-xs bg-accent-wash dark:bg-accent/10 text-accent-600 border border-accent/20 px-2 py-1 rounded-[6px]"
+                      className="text-xs bg-accent-wash dark:bg-accent/10 text-accent-600 dark:text-accent border border-accent/20 px-2 py-1 rounded-[6px]"
                     >
                       {item}
                     </span>

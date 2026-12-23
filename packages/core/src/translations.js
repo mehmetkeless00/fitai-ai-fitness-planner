@@ -96,6 +96,7 @@ const en = {
     },
   },
   howItWorks: {
+    overline: 'How it works',
     heading: 'How It Works',
     subheading: 'From zero to a complete weekly plan in three steps',
     steps: [
@@ -114,6 +115,7 @@ const en = {
     ],
   },
   features: {
+    overline: 'Features',
     heading: 'Why Choose FitFlow?',
     subheading: 'Everything you need to transform your fitness journey',
     items: [
@@ -126,6 +128,7 @@ const en = {
     ],
   },
   cta: {
+    overline: 'Get started',
     heading: 'Ready to Transform Your Fitness?',
     description: 'Create your personalized workout and meal plan in just 3 minutes. No experience necessary.',
     button: 'Get Started Now →',
@@ -593,6 +596,7 @@ const tr = {
     },
   },
   howItWorks: {
+    overline: 'Adım adım',
     heading: 'Nasıl Çalışır?',
     subheading: 'Üç adımda sıfırdan eksiksiz haftalık plana',
     steps: [
@@ -611,6 +615,7 @@ const tr = {
     ],
   },
   features: {
+    overline: 'Özellikler',
     heading: 'Neden FitFlow?',
     subheading: 'Fitness yolculuğunuzu dönüştürmek için ihtiyacınız olan her şey',
     items: [
@@ -623,6 +628,7 @@ const tr = {
     ],
   },
   cta: {
+    overline: 'Hemen başla',
     heading: "Fitness'ınızı Dönüştürmeye Hazır mısınız?",
     description: 'Sadece 3 dakikada kişiselleştirilmiş antrenman ve beslenme planınızı oluşturun. Deneyim gerekmez.',
     button: 'Hemen Başla →',

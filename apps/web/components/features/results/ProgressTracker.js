@@ -6,7 +6,7 @@ import Button from '../../ui/Button';
 import Input from '../../ui/Input';
 import { useLanguage } from '@/components/layout/LanguageProvider';
 import { listCheckins, getCheckin, saveCheckin, toDateKey, parseDateKey } from '@fitflow/core';
-import { recommendCalorieAdjustment, applyCalorieAdjustment } from '@fitflow/core';
+import { recommendCalorieAdjustment, applyCalorieAdjustment, countRecentWorkouts } from '@fitflow/core';
 import SmartCoach from './SmartCoach';
 
 const todayStr = () => toDateKey();
@@ -87,11 +87,7 @@ export default function ProgressTracker({ plan, onPlanChange }) {
   const weighIns = checkins.filter((c) => typeof c.weight === 'number' && c.weight > 0);
   const locale = lang === 'tr' ? 'tr-TR' : 'en-US';
 
-  const recentWindow = checkins.filter((c) => {
-    const age = (Date.now() - new Date(c.date)) / 86400000;
-    return age >= 0 && age <= 7;
-  });
-  const done7 = recentWindow.reduce((sum, c) => sum + (c.workoutsDone?.length || 0), 0);
+  const done7 = countRecentWorkouts(checkins, 7);
   const planned = workoutDays.length;
   const adherencePct = planned > 0 ? Math.min(100, Math.round((done7 / planned) * 100)) : 0;
 
@@ -141,7 +137,7 @@ export default function ProgressTracker({ plan, onPlanChange }) {
                     className={`flex items-center gap-2 px-3 py-2 rounded-[10px] border cursor-pointer text-sm transition-all
                       ${
                         doneToday.includes(day.day)
-                          ? 'bg-accent-wash dark:bg-accent/10 border-accent/50 text-accent-600'
+                          ? 'bg-accent-wash dark:bg-accent/10 border-accent/50 text-accent-600 dark:text-accent'
                           : 'bg-canvas dark:bg-slate-700 border-line dark:border-slate-600 text-ink-700 dark:text-slate-200 hover:border-accent/40'
                       }`}
                   >

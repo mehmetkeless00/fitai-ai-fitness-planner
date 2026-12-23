@@ -9,7 +9,7 @@ export default function Features() {
     <section id="features-section" className="py-12 md:py-20">
       <div className="text-center mb-10 md:mb-14 px-3">
         <p className="text-[11.5px] font-semibold uppercase tracking-overline text-ink-300 mb-3">
-          Features
+          {t.features.overline}
         </p>
         <h2 className="font-display font-extrabold text-[clamp(26px,3.5vw,34px)] tracking-tight text-ink-900 dark:text-white leading-[1.1] mb-3">
           {t.features.heading}

@@ -190,7 +190,7 @@ export default function Result() {
                     </div>
                     <button
                       onClick={() => setActiveTab('workout')}
-                      className="flex-shrink-0 text-xs font-semibold text-accent-600 hover:text-accent border border-accent/30 hover:border-accent px-3 py-1.5 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="flex-shrink-0 text-xs font-semibold text-accent-600 dark:text-accent hover:text-accent border border-accent/30 hover:border-accent px-3 py-1.5 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       {r.tabs.workout} →
                     </button>

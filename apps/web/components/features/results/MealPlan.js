@@ -55,7 +55,7 @@ export default function MealPlan({ plan, onPlanChange }) {
   };
 
   const getDifficultyClasses = (difficulty) => {
-    if (difficulty === 'Easy') return 'bg-accent-wash dark:bg-accent/10 text-accent-600 border border-accent/20';
+    if (difficulty === 'Easy') return 'bg-accent-wash dark:bg-accent/10 text-accent-600 dark:text-accent border border-accent/20';
     if (difficulty === 'Medium') return 'bg-[#FEF3E2] dark:bg-amber-900/30 text-[#9A6000] dark:text-amber-300 border border-[#F5A524]/20';
     return 'bg-[#FDECEA] dark:bg-red-900/30 text-semantic-danger border border-semantic-danger/20';
   };
@@ -98,7 +98,7 @@ export default function MealPlan({ plan, onPlanChange }) {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex-1 min-w-0">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-accent-600 mb-1">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-accent-600 dark:text-accent mb-1">
                           {getMealIcon(mealType)} {m.mealTypes[mealType] || mealType}
                         </p>
                         <p className="font-semibold text-ink-900 dark:text-white text-sm leading-snug">{meal.name}</p>
@@ -156,7 +156,7 @@ export default function MealPlan({ plan, onPlanChange }) {
                           e.stopPropagation();
                           swapMeal(dayIdx, mealType);
                         }}
-                        className="text-xs text-accent-600 hover:text-accent transition-colors font-medium"
+                        className="text-xs text-accent-600 dark:text-accent hover:text-accent transition-colors font-medium"
                       >
                         🔄 {s.swap}
                       </button>
@@ -169,7 +169,7 @@ export default function MealPlan({ plan, onPlanChange }) {
                             e.stopPropagation();
                             toggleAlternatives(dayIdx, mealType);
                           }}
-                          className="text-xs text-accent-600 hover:text-accent transition-colors font-medium"
+                          className="text-xs text-accent-600 dark:text-accent hover:text-accent transition-colors font-medium"
                         >
                           {expandedAlternatives[`${dayIdx}-${mealType}`] ? s.hideAlternatives : s.showAlternatives}
                         </button>
@@ -177,7 +177,7 @@ export default function MealPlan({ plan, onPlanChange }) {
                           <ul className="mt-1.5 space-y-1 ml-2 text-xs text-ink-500 dark:text-slate-400">
                             {meal.alternatives.map((alt, altIdx) => (
                               <li key={altIdx} className="flex items-start gap-2">
-                                <span className="text-accent-600 flex-shrink-0">•</span>
+                                <span className="text-accent-600 dark:text-accent flex-shrink-0">•</span>
                                 <span>{alt}</span>
                               </li>
                             ))}

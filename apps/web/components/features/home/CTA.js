@@ -10,7 +10,7 @@ export default function CTA() {
     <section className="py-12 md:py-20">
       <div className="bg-ink-900 dark:bg-dark-surface rounded-[20px] px-8 py-12 md:py-16 text-center">
         <p className="text-[11.5px] font-semibold uppercase tracking-overline text-[rgba(246,245,242,0.45)] mb-4">
-          Get started
+          {t.cta.overline}
         </p>
         <h2 className="font-display font-extrabold text-[clamp(26px,3.5vw,34px)] text-[#F6F5F2] tracking-tight leading-[1.1] mb-4 max-w-[28ch] mx-auto">
           {t.cta.heading}
