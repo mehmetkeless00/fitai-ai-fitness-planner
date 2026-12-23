@@ -46,12 +46,6 @@ describe('exerciseMediaMap data', () => {
     }
     expect(incomplete).toEqual([]);
   });
-
-  it('video entries use https URLs', () => {
-    for (const [key, entry] of Object.entries(exerciseMediaMap)) {
-      if (entry.video) expect(entry.video.url, key).toMatch(/^https:\/\//);
-    }
-  });
 });
 
 describe('getExerciseDemo', () => {
@@ -78,10 +72,9 @@ describe('getExerciseDemo', () => {
     expect(de.setup).toBe(getExerciseDemo('barbell bench press', 'en').setup);
   });
 
-  it('always returns an equipment array and a video field', () => {
+  it('always returns an equipment array', () => {
     const demo = getExerciseDemo('plank');
     expect(Array.isArray(demo.equipment)).toBe(true);
-    expect(demo).toHaveProperty('video');
   });
 
   it('every alias points at a real map key (lookup is one hop)', () => {

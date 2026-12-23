@@ -3,6 +3,9 @@ const en = {
     selectOption: 'Select an option...',
   },
   exerciseDemo: {
+    animationLabel: '{name} animation',
+    playAnimation: 'Play animation',
+    pauseAnimation: 'Pause animation',
     howToPerform: 'How to perform',
     setup: 'Setup',
     movement: 'Movement',
@@ -503,6 +506,9 @@ const tr = {
     selectOption: 'Bir seçenek seçin...',
   },
   exerciseDemo: {
+    animationLabel: '{name} animasyonu',
+    playAnimation: 'Animasyonu oynat',
+    pauseAnimation: 'Animasyonu duraklat',
     howToPerform: 'Nasıl yapılır',
     setup: 'Hazırlık',
     movement: 'Hareket',

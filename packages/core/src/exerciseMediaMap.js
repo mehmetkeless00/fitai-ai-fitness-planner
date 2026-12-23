@@ -152,9 +152,6 @@ export const exerciseMediaMap = {
     category: 'back',
     icon: 'barbell-outline',
     equipment: ['Barbell'],
-    video: {
-      url: 'https://ugmedtpuhjowqtuunzfv.supabase.co/storage/v1/object/public/exercise-videos/Barbell%20Bent-Over%20Row.mov',
-    },
     instructions: {
       en: {
         setup: 'Hinge at hips with barbell at shins, feet hip-width apart, neutral spine',
@@ -176,9 +173,6 @@ export const exerciseMediaMap = {
     category: 'back',
     icon: 'barbell-outline',
     equipment: ['Pull-up Bar'],
-    video: {
-      url: 'https://ugmedtpuhjowqtuunzfv.supabase.co/storage/v1/object/public/exercise-videos/pull-ups.mp4',
-    },
     instructions: {
       en: {
         setup: 'Grip bar slightly wider than shoulder width, arms fully extended',
@@ -494,9 +488,6 @@ export const exerciseMediaMap = {
     category: 'fullbody',
     icon: 'barbell-outline',
     equipment: ['Barbell'],
-    video: {
-      url: 'https://ugmedtpuhjowqtuunzfv.supabase.co/storage/v1/object/public/exercise-videos/Barbell%20Deadlift.mp4',
-    },
     instructions: {
       en: {
         setup: 'Feet hip-width apart, bar over mid-foot, shoulders over bar, neutral spine',
@@ -853,9 +844,6 @@ export const exerciseMediaMap = {
   'bicep curls': {
     category: 'arms',
     icon: 'fitness-outline',
-    video: {
-      url: 'https://ugmedtpuhjowqtuunzfv.supabase.co/storage/v1/object/public/exercise-videos/DumbellCurls.mov',
-    },
     equipment: ['Dumbbells'],
     instructions: {
       en: {
@@ -920,9 +908,6 @@ export const exerciseMediaMap = {
     category: 'arms',
     icon: 'fitness-outline',
     equipment: ['Cable Machine', 'Rope Attachment'],
-    video: {
-      url: 'https://ugmedtpuhjowqtuunzfv.supabase.co/storage/v1/object/public/exercise-videos/Tricep%20Rope%20Pushdown.mp4',
-    },
     instructions: {
       en: {
         setup: 'Stand facing cable machine with rope at chest height, elbows bent at sides',
@@ -1326,6 +1311,22 @@ export const exerciseAliases = {
   'hiit - intervals': 'running',
   'yoga flow or stretching session': 'yoga',
   'yoga/flexibility flow': 'yoga',
+  // Alternatives the plan offers when an exercise is swapped
+  'push-ups': 'push ups',
+  'dumbbell flyes': 'dumbbell chest fly',
+  'leg curls': 'leg curl',
+  'cable rows': 'seated cable row',
+  'barbell overhead press': 'overhead press',
+  'overhead extension': 'tricep overhead extension',
+  'overhead tricep extension': 'tricep overhead extension',
+  'romanian deadlift (light)': 'romanian deadlift',
+  'leg press (high reps)': 'leg press',
+  'incline barbell press': 'incline barbell bench press',
+  'dips': 'tricep dips',
+  'bike': 'cycling',
+  'light cycling': 'cycling',
+  'treadmill': 'running',
+  'incline treadmill walk': 'walking',
 };
 
 export function getExerciseDemo(exerciseName, lang = 'en') {
@@ -1339,7 +1340,6 @@ export function getExerciseDemo(exerciseName, lang = 'en') {
     category: entry.category,
     icon: entry.icon,
     equipment: entry.equipment || [],
-    video: entry.video || null,
     ...instructions,
   };
 }

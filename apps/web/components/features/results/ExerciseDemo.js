@@ -1,11 +1,15 @@
 'use client';
 
 import { useState } from 'react';
-import { getExerciseDemo, getExerciseColor, getCategoryEmoji } from '@fitflow/core';
+import { getExerciseDemo, getExerciseColor, getCategoryEmoji, getExerciseAnimation, getPlanText } from '@fitflow/core';
 import { useLanguage } from '@/components/layout/LanguageProvider';
+import { getExerciseVideo } from '@/lib/exerciseVideos';
+import ExerciseAnimation from './ExerciseAnimation';
+import ExerciseVideo from './ExerciseVideo';
 
 export default function ExerciseDemo({ exerciseName, muscleGroups = [], exerciseType = '' }) {
   const [showInstructions, setShowInstructions] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
   const { lang, t } = useLanguage();
   const s = t.exerciseDemo;
   const demo = getExerciseDemo(exerciseName, lang);
@@ -29,27 +33,41 @@ export default function ExerciseDemo({ exerciseName, muscleGroups = [], exercise
     return null;
   }
 
+  const video = videoFailed ? null : getExerciseVideo(exerciseName);
+  const animation = getExerciseAnimation(exerciseName);
   const categoryEmoji = getCategoryEmoji(displayDemo.category);
   const categoryLabel = s.categories[displayDemo.category] || s.categories.exercise;
 
   return (
     <div className="space-y-3">
       <div
-        className="relative h-32 rounded-xl border flex items-center justify-center overflow-hidden"
+        className="relative aspect-video rounded-xl border flex items-center justify-center overflow-hidden"
         style={{
           background: `linear-gradient(135deg, ${displayDemo.color}0a 0%, ${displayDemo.color}1a 100%)`,
           borderColor: displayDemo.color + '35',
         }}
       >
-        <span
-          className="absolute top-2 right-2 text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full"
-          style={{ backgroundColor: displayDemo.color + '20', color: displayDemo.color }}
-        >
-          {categoryLabel}
-        </span>
-        <div className="text-center">
+        {!video && !animation && (
+          <span
+            className="absolute top-2 right-2 text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full"
+            style={{ backgroundColor: displayDemo.color + '20', color: displayDemo.color }}
+          >
+            {categoryLabel}
+          </span>
+        )}
+        {video ? (
+          <ExerciseVideo
+            key={video.src}
+            video={video}
+            name={exerciseName}
+            labels={s}
+            onError={() => setVideoFailed(true)}
+          />
+        ) : animation ? (
+          <ExerciseAnimation key={animation.id} animation={animation} name={exerciseName} labels={s} />
+        ) : (
           <div className="text-5xl drop-shadow-sm">{categoryEmoji}</div>
-        </div>
+        )}
       </div>
 
       <button
@@ -76,23 +94,23 @@ export default function ExerciseDemo({ exerciseName, muscleGroups = [], exercise
           <div className="space-y-2">
             <div>
               <div className="text-xs font-semibold text-sky-700 dark:text-sky-300 mb-1">{s.setup}</div>
-              <p className="text-xs text-slate-700 dark:text-slate-300">{displayDemo.instructions.setup}</p>
+              <p className="text-xs text-slate-700 dark:text-slate-300">{getPlanText(displayDemo.instructions.setup, lang)}</p>
             </div>
             <div>
               <div className="text-xs font-semibold text-sky-700 dark:text-sky-300 mb-1">{s.movement}</div>
-              <p className="text-xs text-slate-700 dark:text-slate-300">{displayDemo.instructions.movement}</p>
+              <p className="text-xs text-slate-700 dark:text-slate-300">{getPlanText(displayDemo.instructions.movement, lang)}</p>
             </div>
             <div>
               <div className="text-xs font-semibold text-sky-700 dark:text-sky-300 mb-1">{s.breathing}</div>
-              <p className="text-xs text-slate-700 dark:text-slate-300">{displayDemo.instructions.breathing}</p>
+              <p className="text-xs text-slate-700 dark:text-slate-300">{getPlanText(displayDemo.instructions.breathing, lang)}</p>
             </div>
             <div>
               <div className="text-xs font-semibold text-amber-700 dark:text-amber-300 mb-1">{s.commonMistake}</div>
-              <p className="text-xs text-slate-700 dark:text-slate-300">{displayDemo.instructions.commonMistake}</p>
+              <p className="text-xs text-slate-700 dark:text-slate-300">{getPlanText(displayDemo.instructions.commonMistake, lang)}</p>
             </div>
             <div>
               <div className="text-xs font-semibold text-green-700 dark:text-green-300 mb-1">{s.safetyTip}</div>
-              <p className="text-xs text-slate-700 dark:text-slate-300">{displayDemo.instructions.safety}</p>
+              <p className="text-xs text-slate-700 dark:text-slate-300">{getPlanText(displayDemo.instructions.safety, lang)}</p>
             </div>
           </div>
         </div>

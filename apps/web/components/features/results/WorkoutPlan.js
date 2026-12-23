@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { getPlanText } from '@fitflow/core';
 import Card from '../../ui/Card';
 import ExerciseDemo from './ExerciseDemo';
 import { useLanguage } from '@/components/layout/LanguageProvider';
@@ -8,7 +9,7 @@ import { useLanguage } from '@/components/layout/LanguageProvider';
 export default function WorkoutPlan({ plan, onPlanChange }) {
   const [expandedDay, setExpandedDay] = useState(0);
   const [expandedAlternatives, setExpandedAlternatives] = useState({});
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const s = t.workoutPlan;
   const m = t.maps;
 
@@ -55,12 +56,12 @@ export default function WorkoutPlan({ plan, onPlanChange }) {
               <span className="text-base font-bold text-ink-900 dark:text-white mb-2 flex items-center gap-2 flex-wrap">
                 {m.days[dayPlan.day] || dayPlan.day}
                 {dayPlan.focus && (
-                  <span className="text-xs bg-accent-wash dark:bg-accent/10 text-accent-600 border border-accent/20 px-2 py-0.5 rounded-full font-semibold">
+                  <span className="text-xs bg-accent-wash dark:bg-accent/10 text-accent-600 dark:text-accent border border-accent/20 px-2 py-0.5 rounded-full font-semibold">
                     {m.workoutFocus[dayPlan.focus] || dayPlan.focus}
                   </span>
                 )}
               </span>
-              {dayPlan.totalEstimatedTime && (
+              {dayPlan.totalEstimatedTime > 0 && (
                 <span className="block text-xs text-ink-500 dark:text-slate-400">
                   {s.estMins} {dayPlan.totalEstimatedTime} {s.mins} · {dayPlan.exercises?.length || 0} {s.exercises}
                 </span>
@@ -87,7 +88,7 @@ export default function WorkoutPlan({ plan, onPlanChange }) {
                     {dayPlan.warmupExercises.map((ex, idx) => (
                       <li key={idx} className="text-sm text-ink-700 dark:text-slate-200 flex items-start gap-2">
                         <span className="text-accent mt-0.5 flex-shrink-0">•</span>
-                        <span>{ex}</span>
+                        <span>{getPlanText(ex, lang)}</span>
                       </li>
                     ))}
                   </ul>
@@ -108,8 +109,8 @@ export default function WorkoutPlan({ plan, onPlanChange }) {
                               <p className="font-semibold text-ink-900 dark:text-white text-sm">{exercise.name}</p>
                               <div className="flex flex-wrap gap-1 mt-1">
                                 {exercise.muscleGroups && exercise.muscleGroups.length > 0 && (
-                                  <span className="text-xs bg-accent-wash dark:bg-accent/10 text-accent-600 border border-accent/20 px-2 py-0.5 rounded-full">
-                                    {exercise.muscleGroups.join(', ')}
+                                  <span className="text-xs bg-accent-wash dark:bg-accent/10 text-accent-600 dark:text-accent border border-accent/20 px-2 py-0.5 rounded-full">
+                                    {exercise.muscleGroups.map((g) => getPlanText(g, lang)).join(', ')}
                                   </span>
                                 )}
                                 {exercise.exerciseType && (
@@ -126,7 +127,7 @@ export default function WorkoutPlan({ plan, onPlanChange }) {
                                           ? 'bg-[#FEF3E2] dark:bg-amber-900/30 text-[#9A6000] dark:text-amber-300 border-[#F5A524]/20'
                                           : exercise.intensity === 'Moderate'
                                             ? 'bg-[#FEF3E2] dark:bg-amber-900/30 text-[#9A6000] dark:text-amber-300 border-[#F5A524]/20'
-                                            : 'bg-accent-wash dark:bg-accent/10 text-accent-600 border-accent/20'
+                                            : 'bg-accent-wash dark:bg-accent/10 text-accent-600 dark:text-accent border-accent/20'
                                     }`}
                                   >
                                     {m.intensity[exercise.intensity] || exercise.intensity}
@@ -153,7 +154,7 @@ export default function WorkoutPlan({ plan, onPlanChange }) {
 
                             {exercise.warmupSets && exercise.warmupSets.length > 0 && (
                               <p className="text-xs text-ink-500 dark:text-slate-400">
-                                {s.warmupLabel} {exercise.warmupSets.map((w) => `${w.reps}×${w.weight}`).join(', ')}
+                                {s.warmupLabel} {exercise.warmupSets.map((w) => `${w.reps}×${getPlanText(w.weight, lang)}`).join(', ')}
                               </p>
                             )}
 
@@ -166,7 +167,7 @@ export default function WorkoutPlan({ plan, onPlanChange }) {
                                       e.stopPropagation();
                                       swapExercise(dayIdx, exIdx);
                                     }}
-                                    className="text-xs text-accent-600 hover:text-accent transition-colors font-medium"
+                                    className="text-xs text-accent-600 dark:text-accent hover:text-accent transition-colors font-medium"
                                   >
                                     🔄 {s.swap}
                                   </button>
@@ -176,7 +177,7 @@ export default function WorkoutPlan({ plan, onPlanChange }) {
                                     e.stopPropagation();
                                     toggleAlternatives(dayIdx, exIdx);
                                   }}
-                                  className="text-xs text-accent-600 hover:text-accent transition-colors font-medium"
+                                  className="text-xs text-accent-600 dark:text-accent hover:text-accent transition-colors font-medium"
                                 >
                                   {expandedAlternatives[`${dayIdx}-${exIdx}`] ? s.hideAlternatives : s.showAlternatives}
                                 </button>
@@ -184,7 +185,7 @@ export default function WorkoutPlan({ plan, onPlanChange }) {
                                   <ul className="w-full mt-1 space-y-1 ml-2">
                                     {exercise.alternatives.map((alt, altIdx) => (
                                       <li key={altIdx} className="text-xs text-ink-500 dark:text-slate-400 flex items-start gap-2">
-                                        <span className="text-accent-600 flex-shrink-0">•</span>
+                                        <span className="text-accent-600 dark:text-accent flex-shrink-0">•</span>
                                         <span>{alt}</span>
                                       </li>
                                     ))}
@@ -195,7 +196,7 @@ export default function WorkoutPlan({ plan, onPlanChange }) {
                           </div>
                         </div>
 
-                        <div className="w-full lg:w-48 flex-shrink-0">
+                        <div className="w-full lg:w-72 flex-shrink-0">
                           <ExerciseDemo
                             exerciseName={exercise.name}
                             muscleGroups={exercise.muscleGroups}
@@ -212,12 +213,12 @@ export default function WorkoutPlan({ plan, onPlanChange }) {
 
               {dayPlan.cooldownExercises && dayPlan.cooldownExercises.length > 0 && (
                 <div className="bg-accent-wash dark:bg-accent/10 border border-accent/20 rounded-[12px] p-3">
-                  <h4 className="text-sm font-semibold text-accent-600 mb-2">{s.cooldown}</h4>
+                  <h4 className="text-sm font-semibold text-accent-600 dark:text-accent mb-2">{s.cooldown}</h4>
                   <ul className="space-y-1">
                     {dayPlan.cooldownExercises.map((ex, idx) => (
                       <li key={idx} className="text-sm text-ink-700 dark:text-slate-200 flex items-start gap-2">
                         <span className="text-accent mt-0.5 flex-shrink-0">•</span>
-                        <span>{ex.name} ({ex.duration} {s.mins})</span>
+                        <span>{getPlanText(ex.name, lang)} ({ex.duration} {s.mins})</span>
                       </li>
                     ))}
                   </ul>
@@ -227,14 +228,14 @@ export default function WorkoutPlan({ plan, onPlanChange }) {
               {dayPlan.recoveryTips && (
                 <div className="bg-canvas dark:bg-slate-700/40 border border-line dark:border-slate-600 rounded-[12px] p-3">
                   <h4 className="text-sm font-semibold text-ink-700 dark:text-slate-200 mb-1">{s.recoveryTipsLabel}</h4>
-                  <p className="text-sm text-ink-700 dark:text-slate-200">{dayPlan.recoveryTips}</p>
+                  <p className="text-sm text-ink-700 dark:text-slate-200">{getPlanText(dayPlan.recoveryTips, lang)}</p>
                 </div>
               )}
 
               {dayPlan.progressionGuidance && (
                 <div className="bg-canvas dark:bg-slate-700/40 border border-line dark:border-slate-600 rounded-[12px] p-3">
                   <h4 className="text-sm font-semibold text-ink-700 dark:text-slate-200 mb-1">{s.progressionLabel}</h4>
-                  <p className="text-sm text-ink-700 dark:text-slate-200">{dayPlan.progressionGuidance}</p>
+                  <p className="text-sm text-ink-700 dark:text-slate-200">{getPlanText(dayPlan.progressionGuidance, lang)}</p>
                 </div>
               )}
             </div>
