@@ -20,7 +20,7 @@ function allPlanExerciseNames() {
           dietaryPreference: 'omnivore', allergies: '', lang: 'en',
         });
         for (const day of plan.workoutPlan) {
-          for (const ex of day.exercises || []) names.add(ex.name);
+          for (const ex of day.exercises || []) [ex.name, ...(ex.alternatives || [])].forEach((n) => names.add(n));
         }
       }
     }
@@ -90,7 +90,7 @@ describe('getExerciseDemo', () => {
     }
   });
 
-  it('resolves every exercise name the plan generator can produce', () => {
+  it('resolves every exercise and alternative the plan generator can produce', () => {
     const missing = allPlanExerciseNames().filter((n) => !getExerciseDemo(n));
     expect(missing).toEqual([]);
   });

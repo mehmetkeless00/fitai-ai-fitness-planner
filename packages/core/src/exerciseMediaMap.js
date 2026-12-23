@@ -1,3 +1,5 @@
+import { alternativeExercises } from './alternativeExercises.js';
+
 // Normalized exercise name → demo data. Keys must be lowercase + trimmed.
 // instructions: { en: {...}, tr: {...} } — getExerciseDemo returns the right language flat.
 export const exerciseMediaMap = {
@@ -1261,6 +1263,7 @@ export const exerciseMediaMap = {
       },
     },
   },
+  ...alternativeExercises,
 };
 
 // Alias map for common name variations from the plan generator
@@ -1327,6 +1330,7 @@ export const exerciseAliases = {
   'light cycling': 'cycling',
   'treadmill': 'running',
   'incline treadmill walk': 'walking',
+  'smith machine squat (high reps)': 'smith machine squat',
 };
 
 export function getExerciseDemo(exerciseName, lang = 'en') {
