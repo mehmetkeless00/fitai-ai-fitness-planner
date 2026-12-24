@@ -8,6 +8,7 @@ import { exerciseAliases } from './exerciseMediaMap.js';
 export const videoByExercise = {
   'barbell back squat': 'back-squat',
   'back squat': 'back-squat',
+  'squat': 'back-squat',
   'barbell bench press': 'bench-press',
   'tricep rope pushdown': 'tricep-pushdown',
   'tricep pushdown': 'tricep-pushdown',
@@ -23,6 +24,8 @@ export const videoByExercise = {
   'dumbbell shoulder press': 'dumbbell-shoulder-press',
   'push ups': 'push-up',
   'incline barbell bench press': 'incline-bench-press',
+  'incline dumbbell bench': 'incline-dumbbell-press',
+  'incline dumbbell press': 'incline-dumbbell-press',
   'dumbbell bench press': 'dumbbell-bench-press',
   'dumbbell chest fly': 'dumbbell-fly',
   'incline dumbbell flyes': 'incline-dumbbell-fly',
@@ -55,6 +58,8 @@ export const videoByExercise = {
   'concentration curls': 'concentration-curl',
   'tricep dips': 'dip',
   'tricep overhead extension': 'overhead-tricep-extension',
+  'skull crusher': 'skull-crusher',
+  'skull crushers': 'skull-crusher',
   'plank': 'plank',
   'crunches': 'crunch',
   'crunch': 'crunch',
@@ -62,15 +67,18 @@ export const videoByExercise = {
   'hanging leg raises': 'hanging-leg-raise',
   'mountain climbers': 'mountain-climber',
   'kettlebell swings': 'kettlebell-swing',
+  'running': 'running',
+  'walking': 'walking',
+  'cycling': 'cycling',
+  'sprint intervals on bike': 'cycling',
+  'stretching': 'stretching',
+  'yoga': 'yoga',
 };
 
 // These share another exercise's instructions, but its photo would show the wrong equipment or position.
 const withoutVideo = new Set([
-  'incline dumbbell bench',
-  'incline dumbbell press',
   'seated leg curl',
-  'skull crusher',
-  'skull crushers',
+  'incline treadmill walk',
 ]);
 
 /** Clip id for an exercise name, or null when it has no photo or clip yet. */

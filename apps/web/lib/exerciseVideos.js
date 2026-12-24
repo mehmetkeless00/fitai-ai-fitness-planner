@@ -149,6 +149,27 @@ const videos = {
   'kettlebell-swing': {
     poster: new URL('../../../packages/core/media/kettlebell-swing.jpg', import.meta.url).href,
   },
+  'skull-crusher': {
+    poster: new URL('../../../packages/core/media/skull-crusher.jpg', import.meta.url).href,
+  },
+  'incline-dumbbell-press': {
+    poster: new URL('../../../packages/core/media/incline-dumbbell-press.jpg', import.meta.url).href,
+  },
+  'running': {
+    poster: new URL('../../../packages/core/media/running.jpg', import.meta.url).href,
+  },
+  'walking': {
+    poster: new URL('../../../packages/core/media/walking.jpg', import.meta.url).href,
+  },
+  'cycling': {
+    poster: new URL('../../../packages/core/media/cycling.jpg', import.meta.url).href,
+  },
+  'stretching': {
+    poster: new URL('../../../packages/core/media/stretching.jpg', import.meta.url).href,
+  },
+  'yoga': {
+    poster: new URL('../../../packages/core/media/yoga.jpg', import.meta.url).href,
+  },
 };
 
 export const getExerciseVideo = (name) => videos[getExerciseVideoId(name)] || null;

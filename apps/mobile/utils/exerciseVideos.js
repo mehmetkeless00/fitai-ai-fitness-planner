@@ -149,6 +149,27 @@ const videos = {
   'kettlebell-swing': {
     poster: require('../../../packages/core/media/kettlebell-swing.jpg'),
   },
+  'skull-crusher': {
+    poster: require('../../../packages/core/media/skull-crusher.jpg'),
+  },
+  'incline-dumbbell-press': {
+    poster: require('../../../packages/core/media/incline-dumbbell-press.jpg'),
+  },
+  'running': {
+    poster: require('../../../packages/core/media/running.jpg'),
+  },
+  'walking': {
+    poster: require('../../../packages/core/media/walking.jpg'),
+  },
+  'cycling': {
+    poster: require('../../../packages/core/media/cycling.jpg'),
+  },
+  'stretching': {
+    poster: require('../../../packages/core/media/stretching.jpg'),
+  },
+  'yoga': {
+    poster: require('../../../packages/core/media/yoga.jpg'),
+  },
 };
 
 export const getExerciseVideo = (name) => videos[getExerciseVideoId(name)] || null;
