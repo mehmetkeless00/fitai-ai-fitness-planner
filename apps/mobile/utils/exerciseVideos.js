@@ -248,6 +248,12 @@ const videos = {
   'machine-curl': {
     poster: require('../../../packages/core/media/machine-curl.jpg'),
   },
+  'incline-walk': {
+    poster: require('../../../packages/core/media/incline-walk.jpg'),
+  },
+  'seal-row': {
+    poster: require('../../../packages/core/media/seal-row.jpg'),
+  },
 };
 
 export const getExerciseVideo = (name) => videos[getExerciseVideoId(name)] || null;

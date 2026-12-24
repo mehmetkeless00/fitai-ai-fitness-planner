@@ -101,12 +101,13 @@ export const videoByExercise = {
   'dynamic stretching': 'dynamic-stretching',
   'mobility work': 'mobility',
   'machine curls': 'machine-curl',
+  'incline treadmill walk': 'incline-walk',
+  'seal row': 'seal-row',
 };
 
 // These share another exercise's instructions, but its photo would show the wrong equipment or position.
 const withoutVideo = new Set([
   'seated leg curl',
-  'incline treadmill walk',
 ]);
 
 /** Clip id for an exercise name, or null when it has no photo or clip yet. */

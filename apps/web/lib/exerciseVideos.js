@@ -248,6 +248,12 @@ const videos = {
   'machine-curl': {
     poster: new URL('../../../packages/core/media/machine-curl.jpg', import.meta.url).href,
   },
+  'incline-walk': {
+    poster: new URL('../../../packages/core/media/incline-walk.jpg', import.meta.url).href,
+  },
+  'seal-row': {
+    poster: new URL('../../../packages/core/media/seal-row.jpg', import.meta.url).href,
+  },
 };
 
 export const getExerciseVideo = (name) => videos[getExerciseVideoId(name)] || null;
