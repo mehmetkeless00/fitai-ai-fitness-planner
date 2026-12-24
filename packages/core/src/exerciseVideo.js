@@ -73,6 +73,12 @@ export const videoByExercise = {
   'sprint intervals on bike': 'cycling',
   'stretching': 'stretching',
   'yoga': 'yoga',
+  'cable curls': 'cable-curl',
+  'reverse pec deck': 'reverse-pec-deck',
+  'dead bug': 'dead-bug',
+  'elliptical': 'elliptical',
+  'rowing': 'rowing',
+  'rowing intervals': 'rowing',
 };
 
 // These share another exercise's instructions, but its photo would show the wrong equipment or position.

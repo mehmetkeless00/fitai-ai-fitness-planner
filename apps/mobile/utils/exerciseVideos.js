@@ -170,6 +170,21 @@ const videos = {
   'yoga': {
     poster: require('../../../packages/core/media/yoga.jpg'),
   },
+  'cable-curl': {
+    poster: require('../../../packages/core/media/cable-curl.jpg'),
+  },
+  'reverse-pec-deck': {
+    poster: require('../../../packages/core/media/reverse-pec-deck.jpg'),
+  },
+  'dead-bug': {
+    poster: require('../../../packages/core/media/dead-bug.jpg'),
+  },
+  'elliptical': {
+    poster: require('../../../packages/core/media/elliptical.jpg'),
+  },
+  'rowing': {
+    poster: require('../../../packages/core/media/rowing.jpg'),
+  },
 };
 
 export const getExerciseVideo = (name) => videos[getExerciseVideoId(name)] || null;
