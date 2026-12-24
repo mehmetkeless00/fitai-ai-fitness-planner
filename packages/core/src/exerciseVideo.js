@@ -21,11 +21,62 @@ export const videoByExercise = {
   'romanian deadlift': 'romanian-deadlift',
   'overhead press': 'overhead-press',
   'dumbbell shoulder press': 'dumbbell-shoulder-press',
+  'push ups': 'push-up',
+  'incline barbell bench press': 'incline-bench-press',
+  'dumbbell bench press': 'dumbbell-bench-press',
+  'dumbbell chest fly': 'dumbbell-fly',
+  'incline dumbbell flyes': 'incline-dumbbell-fly',
+  'cable chest fly': 'cable-fly',
+  'lat pulldown': 'lat-pulldown',
+  'single arm dumbbell row': 'one-arm-row',
+  'seated cable row': 'seated-cable-row',
+  'dumbbell squat': 'dumbbell-squat',
+  'sumo squat': 'sumo-squat',
+  'smith machine squat': 'smith-machine-squat',
+  'hack squat': 'hack-squat',
+  'bulgarian split squat': 'bulgarian-split-squat',
+  'lunges': 'lunge',
+  'lunge': 'lunge',
+  'dumbbell lunges': 'lunge',
+  'leg press': 'leg-press',
+  'leg extension': 'leg-extension',
+  'leg curl': 'lying-leg-curl',
+  'lying leg curl': 'lying-leg-curl',
+  'calf raises': 'calf-raise',
+  'hip thrust': 'hip-thrust',
+  'glute bridge': 'glute-bridge',
+  'step-ups': 'step-up',
+  'step ups': 'step-up',
+  'lateral raises': 'lateral-raise',
+  'cable lateral raise': 'cable-lateral-raise',
+  'face pulls': 'face-pull',
+  'barbell curls': 'barbell-curl',
+  'hammer curls': 'hammer-curl',
+  'concentration curls': 'concentration-curl',
+  'tricep dips': 'dip',
+  'tricep overhead extension': 'overhead-tricep-extension',
+  'plank': 'plank',
+  'crunches': 'crunch',
+  'crunch': 'crunch',
+  'ab wheel rollout': 'ab-wheel',
+  'hanging leg raises': 'hanging-leg-raise',
+  'mountain climbers': 'mountain-climber',
+  'kettlebell swings': 'kettlebell-swing',
 };
+
+// These share another exercise's instructions, but its photo would show the wrong equipment or position.
+const withoutVideo = new Set([
+  'incline dumbbell bench',
+  'incline dumbbell press',
+  'seated leg curl',
+  'skull crusher',
+  'skull crushers',
+]);
 
 /** Clip id for an exercise name, or null when it has no photo or clip yet. */
 export function getExerciseVideoId(exerciseName) {
   if (!exerciseName) return null;
   const name = exerciseName.toLowerCase().trim();
+  if (withoutVideo.has(name)) return null;
   return videoByExercise[name] || videoByExercise[exerciseAliases[name]] || null;
 }

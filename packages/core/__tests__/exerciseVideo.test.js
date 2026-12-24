@@ -16,7 +16,14 @@ describe('getExerciseVideoId', () => {
   it('returns null when there is no photo or clip', () => {
     expect(getExerciseVideoId('')).toBeNull();
     expect(getExerciseVideoId(null)).toBeNull();
-    expect(getExerciseVideoId('Leg Press')).toBeNull();
+    expect(getExerciseVideoId('Yoga')).toBeNull();
+  });
+
+  it('shows no photo when the alias would show a different exercise', () => {
+    expect(getExerciseVideoId('Incline Barbell Press')).toBe('incline-bench-press');
+    for (const name of ['Incline Dumbbell Press', 'Seated Leg Curl', 'Skull Crushers']) {
+      expect(getExerciseVideoId(name)).toBeNull();
+    }
   });
 
   it('every mapped name is a known exercise', () => {

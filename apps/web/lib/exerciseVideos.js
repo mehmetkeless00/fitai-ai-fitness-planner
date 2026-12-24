@@ -37,6 +37,114 @@ const videos = {
   'dumbbell-shoulder-press': {
     poster: new URL('../../../packages/core/media/dumbbell-shoulder-press.jpg', import.meta.url).href,
   },
+  'push-up': {
+    poster: new URL('../../../packages/core/media/push-up.jpg', import.meta.url).href,
+  },
+  'incline-bench-press': {
+    poster: new URL('../../../packages/core/media/incline-bench-press.jpg', import.meta.url).href,
+  },
+  'dumbbell-bench-press': {
+    poster: new URL('../../../packages/core/media/dumbbell-bench-press.jpg', import.meta.url).href,
+  },
+  'dumbbell-fly': {
+    poster: new URL('../../../packages/core/media/dumbbell-fly.jpg', import.meta.url).href,
+  },
+  'incline-dumbbell-fly': {
+    poster: new URL('../../../packages/core/media/incline-dumbbell-fly.jpg', import.meta.url).href,
+  },
+  'cable-fly': {
+    poster: new URL('../../../packages/core/media/cable-fly.jpg', import.meta.url).href,
+  },
+  'lat-pulldown': {
+    poster: new URL('../../../packages/core/media/lat-pulldown.jpg', import.meta.url).href,
+  },
+  'one-arm-row': {
+    poster: new URL('../../../packages/core/media/one-arm-row.jpg', import.meta.url).href,
+  },
+  'seated-cable-row': {
+    poster: new URL('../../../packages/core/media/seated-cable-row.jpg', import.meta.url).href,
+  },
+  'dumbbell-squat': {
+    poster: new URL('../../../packages/core/media/dumbbell-squat.jpg', import.meta.url).href,
+  },
+  'sumo-squat': {
+    poster: new URL('../../../packages/core/media/sumo-squat.jpg', import.meta.url).href,
+  },
+  'smith-machine-squat': {
+    poster: new URL('../../../packages/core/media/smith-machine-squat.jpg', import.meta.url).href,
+  },
+  'hack-squat': {
+    poster: new URL('../../../packages/core/media/hack-squat.jpg', import.meta.url).href,
+  },
+  'bulgarian-split-squat': {
+    poster: new URL('../../../packages/core/media/bulgarian-split-squat.jpg', import.meta.url).href,
+  },
+  'lunge': {
+    poster: new URL('../../../packages/core/media/lunge.jpg', import.meta.url).href,
+  },
+  'leg-press': {
+    poster: new URL('../../../packages/core/media/leg-press.jpg', import.meta.url).href,
+  },
+  'leg-extension': {
+    poster: new URL('../../../packages/core/media/leg-extension.jpg', import.meta.url).href,
+  },
+  'lying-leg-curl': {
+    poster: new URL('../../../packages/core/media/lying-leg-curl.jpg', import.meta.url).href,
+  },
+  'calf-raise': {
+    poster: new URL('../../../packages/core/media/calf-raise.jpg', import.meta.url).href,
+  },
+  'hip-thrust': {
+    poster: new URL('../../../packages/core/media/hip-thrust.jpg', import.meta.url).href,
+  },
+  'glute-bridge': {
+    poster: new URL('../../../packages/core/media/glute-bridge.jpg', import.meta.url).href,
+  },
+  'step-up': {
+    poster: new URL('../../../packages/core/media/step-up.jpg', import.meta.url).href,
+  },
+  'lateral-raise': {
+    poster: new URL('../../../packages/core/media/lateral-raise.jpg', import.meta.url).href,
+  },
+  'cable-lateral-raise': {
+    poster: new URL('../../../packages/core/media/cable-lateral-raise.jpg', import.meta.url).href,
+  },
+  'face-pull': {
+    poster: new URL('../../../packages/core/media/face-pull.jpg', import.meta.url).href,
+  },
+  'barbell-curl': {
+    poster: new URL('../../../packages/core/media/barbell-curl.jpg', import.meta.url).href,
+  },
+  'hammer-curl': {
+    poster: new URL('../../../packages/core/media/hammer-curl.jpg', import.meta.url).href,
+  },
+  'concentration-curl': {
+    poster: new URL('../../../packages/core/media/concentration-curl.jpg', import.meta.url).href,
+  },
+  'dip': {
+    poster: new URL('../../../packages/core/media/dip.jpg', import.meta.url).href,
+  },
+  'overhead-tricep-extension': {
+    poster: new URL('../../../packages/core/media/overhead-tricep-extension.jpg', import.meta.url).href,
+  },
+  'plank': {
+    poster: new URL('../../../packages/core/media/plank.jpg', import.meta.url).href,
+  },
+  'crunch': {
+    poster: new URL('../../../packages/core/media/crunch.jpg', import.meta.url).href,
+  },
+  'ab-wheel': {
+    poster: new URL('../../../packages/core/media/ab-wheel.jpg', import.meta.url).href,
+  },
+  'hanging-leg-raise': {
+    poster: new URL('../../../packages/core/media/hanging-leg-raise.jpg', import.meta.url).href,
+  },
+  'mountain-climber': {
+    poster: new URL('../../../packages/core/media/mountain-climber.jpg', import.meta.url).href,
+  },
+  'kettlebell-swing': {
+    poster: new URL('../../../packages/core/media/kettlebell-swing.jpg', import.meta.url).href,
+  },
 };
 
 export const getExerciseVideo = (name) => videos[getExerciseVideoId(name)] || null;

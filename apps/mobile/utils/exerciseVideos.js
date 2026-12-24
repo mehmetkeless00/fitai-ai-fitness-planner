@@ -37,6 +37,114 @@ const videos = {
   'dumbbell-shoulder-press': {
     poster: require('../../../packages/core/media/dumbbell-shoulder-press.jpg'),
   },
+  'push-up': {
+    poster: require('../../../packages/core/media/push-up.jpg'),
+  },
+  'incline-bench-press': {
+    poster: require('../../../packages/core/media/incline-bench-press.jpg'),
+  },
+  'dumbbell-bench-press': {
+    poster: require('../../../packages/core/media/dumbbell-bench-press.jpg'),
+  },
+  'dumbbell-fly': {
+    poster: require('../../../packages/core/media/dumbbell-fly.jpg'),
+  },
+  'incline-dumbbell-fly': {
+    poster: require('../../../packages/core/media/incline-dumbbell-fly.jpg'),
+  },
+  'cable-fly': {
+    poster: require('../../../packages/core/media/cable-fly.jpg'),
+  },
+  'lat-pulldown': {
+    poster: require('../../../packages/core/media/lat-pulldown.jpg'),
+  },
+  'one-arm-row': {
+    poster: require('../../../packages/core/media/one-arm-row.jpg'),
+  },
+  'seated-cable-row': {
+    poster: require('../../../packages/core/media/seated-cable-row.jpg'),
+  },
+  'dumbbell-squat': {
+    poster: require('../../../packages/core/media/dumbbell-squat.jpg'),
+  },
+  'sumo-squat': {
+    poster: require('../../../packages/core/media/sumo-squat.jpg'),
+  },
+  'smith-machine-squat': {
+    poster: require('../../../packages/core/media/smith-machine-squat.jpg'),
+  },
+  'hack-squat': {
+    poster: require('../../../packages/core/media/hack-squat.jpg'),
+  },
+  'bulgarian-split-squat': {
+    poster: require('../../../packages/core/media/bulgarian-split-squat.jpg'),
+  },
+  'lunge': {
+    poster: require('../../../packages/core/media/lunge.jpg'),
+  },
+  'leg-press': {
+    poster: require('../../../packages/core/media/leg-press.jpg'),
+  },
+  'leg-extension': {
+    poster: require('../../../packages/core/media/leg-extension.jpg'),
+  },
+  'lying-leg-curl': {
+    poster: require('../../../packages/core/media/lying-leg-curl.jpg'),
+  },
+  'calf-raise': {
+    poster: require('../../../packages/core/media/calf-raise.jpg'),
+  },
+  'hip-thrust': {
+    poster: require('../../../packages/core/media/hip-thrust.jpg'),
+  },
+  'glute-bridge': {
+    poster: require('../../../packages/core/media/glute-bridge.jpg'),
+  },
+  'step-up': {
+    poster: require('../../../packages/core/media/step-up.jpg'),
+  },
+  'lateral-raise': {
+    poster: require('../../../packages/core/media/lateral-raise.jpg'),
+  },
+  'cable-lateral-raise': {
+    poster: require('../../../packages/core/media/cable-lateral-raise.jpg'),
+  },
+  'face-pull': {
+    poster: require('../../../packages/core/media/face-pull.jpg'),
+  },
+  'barbell-curl': {
+    poster: require('../../../packages/core/media/barbell-curl.jpg'),
+  },
+  'hammer-curl': {
+    poster: require('../../../packages/core/media/hammer-curl.jpg'),
+  },
+  'concentration-curl': {
+    poster: require('../../../packages/core/media/concentration-curl.jpg'),
+  },
+  'dip': {
+    poster: require('../../../packages/core/media/dip.jpg'),
+  },
+  'overhead-tricep-extension': {
+    poster: require('../../../packages/core/media/overhead-tricep-extension.jpg'),
+  },
+  'plank': {
+    poster: require('../../../packages/core/media/plank.jpg'),
+  },
+  'crunch': {
+    poster: require('../../../packages/core/media/crunch.jpg'),
+  },
+  'ab-wheel': {
+    poster: require('../../../packages/core/media/ab-wheel.jpg'),
+  },
+  'hanging-leg-raise': {
+    poster: require('../../../packages/core/media/hanging-leg-raise.jpg'),
+  },
+  'mountain-climber': {
+    poster: require('../../../packages/core/media/mountain-climber.jpg'),
+  },
+  'kettlebell-swing': {
+    poster: require('../../../packages/core/media/kettlebell-swing.jpg'),
+  },
 };
 
 export const getExerciseVideo = (name) => videos[getExerciseVideoId(name)] || null;
