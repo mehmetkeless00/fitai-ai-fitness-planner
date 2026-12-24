@@ -254,6 +254,9 @@ const videos = {
   'seal-row': {
     poster: require('../../../packages/core/media/seal-row.jpg'),
   },
+  'machine-lateral-raise': {
+    poster: require('../../../packages/core/media/machine-lateral-raise.jpg'),
+  },
 };
 
 export const getExerciseVideo = (name) => videos[getExerciseVideoId(name)] || null;

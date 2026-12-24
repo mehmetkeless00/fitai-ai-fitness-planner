@@ -254,6 +254,9 @@ const videos = {
   'seal-row': {
     poster: new URL('../../../packages/core/media/seal-row.jpg', import.meta.url).href,
   },
+  'machine-lateral-raise': {
+    poster: new URL('../../../packages/core/media/machine-lateral-raise.jpg', import.meta.url).href,
+  },
 };
 
 export const getExerciseVideo = (name) => videos[getExerciseVideoId(name)] || null;
