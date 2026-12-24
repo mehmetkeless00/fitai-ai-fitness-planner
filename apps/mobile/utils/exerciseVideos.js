@@ -185,6 +185,69 @@ const videos = {
   'rowing': {
     poster: require('../../../packages/core/media/rowing.jpg'),
   },
+  'machine-row': {
+    poster: require('../../../packages/core/media/machine-row.jpg'),
+  },
+  'cable-crunch': {
+    poster: require('../../../packages/core/media/cable-crunch.jpg'),
+  },
+  'swimming': {
+    poster: require('../../../packages/core/media/swimming.jpg'),
+  },
+  'jump-rope': {
+    poster: require('../../../packages/core/media/jump-rope.jpg'),
+  },
+  'band-pull-up': {
+    poster: require('../../../packages/core/media/band-pull-up.jpg'),
+  },
+  'smith-machine-calf-raise': {
+    poster: require('../../../packages/core/media/smith-machine-calf-raise.jpg'),
+  },
+  'machine-fly': {
+    poster: require('../../../packages/core/media/machine-fly.jpg'),
+  },
+  'machine-incline-press': {
+    poster: require('../../../packages/core/media/machine-incline-press.jpg'),
+  },
+  'assisted-pull-up': {
+    poster: require('../../../packages/core/media/assisted-pull-up.jpg'),
+  },
+  'tricep-machine': {
+    poster: require('../../../packages/core/media/tricep-machine.jpg'),
+  },
+  'trap-bar-deadlift': {
+    poster: require('../../../packages/core/media/trap-bar-deadlift.jpg'),
+  },
+  'good-morning': {
+    poster: require('../../../packages/core/media/good-morning.jpg'),
+  },
+  'band-pull-apart': {
+    poster: require('../../../packages/core/media/band-pull-apart.jpg'),
+  },
+  'pilates': {
+    poster: require('../../../packages/core/media/pilates.jpg'),
+  },
+  'foam-rolling': {
+    poster: require('../../../packages/core/media/foam-rolling.jpg'),
+  },
+  'decline-sit-up': {
+    poster: require('../../../packages/core/media/decline-sit-up.jpg'),
+  },
+  'machine-shoulder-press': {
+    poster: require('../../../packages/core/media/machine-shoulder-press.jpg'),
+  },
+  'tai-chi': {
+    poster: require('../../../packages/core/media/tai-chi.jpg'),
+  },
+  'dynamic-stretching': {
+    poster: require('../../../packages/core/media/dynamic-stretching.jpg'),
+  },
+  'mobility': {
+    poster: require('../../../packages/core/media/mobility.jpg'),
+  },
+  'machine-curl': {
+    poster: require('../../../packages/core/media/machine-curl.jpg'),
+  },
 };
 
 export const getExerciseVideo = (name) => videos[getExerciseVideoId(name)] || null;

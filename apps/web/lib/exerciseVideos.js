@@ -185,6 +185,69 @@ const videos = {
   'rowing': {
     poster: new URL('../../../packages/core/media/rowing.jpg', import.meta.url).href,
   },
+  'machine-row': {
+    poster: new URL('../../../packages/core/media/machine-row.jpg', import.meta.url).href,
+  },
+  'cable-crunch': {
+    poster: new URL('../../../packages/core/media/cable-crunch.jpg', import.meta.url).href,
+  },
+  'swimming': {
+    poster: new URL('../../../packages/core/media/swimming.jpg', import.meta.url).href,
+  },
+  'jump-rope': {
+    poster: new URL('../../../packages/core/media/jump-rope.jpg', import.meta.url).href,
+  },
+  'band-pull-up': {
+    poster: new URL('../../../packages/core/media/band-pull-up.jpg', import.meta.url).href,
+  },
+  'smith-machine-calf-raise': {
+    poster: new URL('../../../packages/core/media/smith-machine-calf-raise.jpg', import.meta.url).href,
+  },
+  'machine-fly': {
+    poster: new URL('../../../packages/core/media/machine-fly.jpg', import.meta.url).href,
+  },
+  'machine-incline-press': {
+    poster: new URL('../../../packages/core/media/machine-incline-press.jpg', import.meta.url).href,
+  },
+  'assisted-pull-up': {
+    poster: new URL('../../../packages/core/media/assisted-pull-up.jpg', import.meta.url).href,
+  },
+  'tricep-machine': {
+    poster: new URL('../../../packages/core/media/tricep-machine.jpg', import.meta.url).href,
+  },
+  'trap-bar-deadlift': {
+    poster: new URL('../../../packages/core/media/trap-bar-deadlift.jpg', import.meta.url).href,
+  },
+  'good-morning': {
+    poster: new URL('../../../packages/core/media/good-morning.jpg', import.meta.url).href,
+  },
+  'band-pull-apart': {
+    poster: new URL('../../../packages/core/media/band-pull-apart.jpg', import.meta.url).href,
+  },
+  'pilates': {
+    poster: new URL('../../../packages/core/media/pilates.jpg', import.meta.url).href,
+  },
+  'foam-rolling': {
+    poster: new URL('../../../packages/core/media/foam-rolling.jpg', import.meta.url).href,
+  },
+  'decline-sit-up': {
+    poster: new URL('../../../packages/core/media/decline-sit-up.jpg', import.meta.url).href,
+  },
+  'machine-shoulder-press': {
+    poster: new URL('../../../packages/core/media/machine-shoulder-press.jpg', import.meta.url).href,
+  },
+  'tai-chi': {
+    poster: new URL('../../../packages/core/media/tai-chi.jpg', import.meta.url).href,
+  },
+  'dynamic-stretching': {
+    poster: new URL('../../../packages/core/media/dynamic-stretching.jpg', import.meta.url).href,
+  },
+  'mobility': {
+    poster: new URL('../../../packages/core/media/mobility.jpg', import.meta.url).href,
+  },
+  'machine-curl': {
+    poster: new URL('../../../packages/core/media/machine-curl.jpg', import.meta.url).href,
+  },
 };
 
 export const getExerciseVideo = (name) => videos[getExerciseVideoId(name)] || null;
