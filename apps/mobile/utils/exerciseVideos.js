@@ -11,15 +11,19 @@ const videos = {
     poster: require('../../../packages/core/media/bench-press.jpg'),
   },
   'tricep-pushdown': {
+    source: require('../../../packages/core/media/tricep-pushdown.mp4'),
     poster: require('../../../packages/core/media/tricep-pushdown.jpg'),
   },
   'barbell-row': {
+    source: require('../../../packages/core/media/barbell-row.mp4'),
     poster: require('../../../packages/core/media/barbell-row.jpg'),
   },
   'dumbbell-curl': {
+    source: require('../../../packages/core/media/dumbbell-curl.mp4'),
     poster: require('../../../packages/core/media/dumbbell-curl.jpg'),
   },
   'deadlift': {
+    source: require('../../../packages/core/media/deadlift.mp4'),
     poster: require('../../../packages/core/media/deadlift.jpg'),
   },
   'pull-up': {

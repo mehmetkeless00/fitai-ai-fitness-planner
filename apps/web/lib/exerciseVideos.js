@@ -11,15 +11,19 @@ const videos = {
     poster: new URL('../../../packages/core/media/bench-press.jpg', import.meta.url).href,
   },
   'tricep-pushdown': {
+    src: new URL('../../../packages/core/media/tricep-pushdown.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/tricep-pushdown.jpg', import.meta.url).href,
   },
   'barbell-row': {
+    src: new URL('../../../packages/core/media/barbell-row.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/barbell-row.jpg', import.meta.url).href,
   },
   'dumbbell-curl': {
+    src: new URL('../../../packages/core/media/dumbbell-curl.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/dumbbell-curl.jpg', import.meta.url).href,
   },
   'deadlift': {
+    src: new URL('../../../packages/core/media/deadlift.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/deadlift.jpg', import.meta.url).href,
   },
   'pull-up': {
