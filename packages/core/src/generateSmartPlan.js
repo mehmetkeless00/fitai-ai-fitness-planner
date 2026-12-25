@@ -13,19 +13,29 @@ import { toDateKey, daysAgoKey } from './dates.js';
 // adjustment may go lower, whatever the goal's deficit works out to.
 const MIN_DAILY_CALORIES = 1200;
 
+// Top of the 1.6-2.2 g/kg range the app recommends; more has no added benefit.
+const MAX_PROTEIN_PER_KG = 2.2;
+
+const MIN_WEIGHT_LOSS_AGE = 18;
+
+// A calorie deficit during growth belongs with a doctor, not an app.
+export function isGoalAllowed(goal, age) {
+  return goal !== 'lose-weight' || !(Number(age) < MIN_WEIGHT_LOSS_AGE);
+}
+
 export function generateSmartPlan(userProfile) {
   const {
     age,
     gender,
     height,
     weight,
-    fitnessGoal,
     experience,
     frequency,
     dietaryPreference,
     allergies = '',
     lang = 'en',
   } = userProfile;
+  const fitnessGoal = isGoalAllowed(userProfile.fitnessGoal, age) ? userProfile.fitnessGoal : 'general-fitness';
 
   const bmr = calculateBMR(age, gender, height, weight);
   const activityFactor = getActivityFactor(frequency);
@@ -134,7 +144,14 @@ function calculateMacros(calories, goal, weight) {
     fatPercentage = 0.22;
   }
 
-  const proteinCalories = Math.round(calories * proteinPercentage);
+  // Percentages alone overshoot at high calories, so the excess goes to carbs.
+  const maxProteinPercentage = (weight * MAX_PROTEIN_PER_KG * 4) / calories;
+  if (proteinPercentage > maxProteinPercentage) {
+    carbPercentage += proteinPercentage - maxProteinPercentage;
+    proteinPercentage = maxProteinPercentage;
+  }
+
+  const proteinCalories = Math.floor(calories * proteinPercentage);
   const carbCalories = Math.round(calories * carbPercentage);
   const fatCalories = calories - proteinCalories - carbCalories;
 
@@ -1371,10 +1388,10 @@ function generateMealPlan(dailyCalories, macros, dietaryPreference, allergies, w
     const isWorkoutDay = workoutDays.has(day);
 
     const meals = {
-      breakfast: buildMeal('breakfast', dealers.breakfast(), dailyCalories, isWorkoutDay, 0.25, lang),
-      lunch: buildMeal('lunch', dealers.lunch(), dailyCalories, isWorkoutDay, 0.35, lang),
-      dinner: buildMeal('dinner', dealers.dinner(), dailyCalories, isWorkoutDay, 0.3, lang),
-      snack: buildMeal('snack', dealers.snack(), dailyCalories, isWorkoutDay, 0.1, lang),
+      breakfast: buildMeal('breakfast', dealers.breakfast(), dailyCalories, macros, isWorkoutDay, lang),
+      lunch: buildMeal('lunch', dealers.lunch(), dailyCalories, macros, isWorkoutDay, lang),
+      dinner: buildMeal('dinner', dealers.dinner(), dailyCalories, macros, isWorkoutDay, lang),
+      snack: buildMeal('snack', dealers.snack(), dailyCalories, macros, isWorkoutDay, lang),
     };
 
     return {
@@ -1393,9 +1410,9 @@ function generateMealPlan(dailyCalories, macros, dietaryPreference, allergies, w
   });
 }
 
-function buildMeal(timeOfDay, selectedMeal, dailyCalories, isWorkoutDay, caloriePercent, lang = 'en') {
-  const mealCalories = Math.round(dailyCalories * caloriePercent);
-  const macroSplit = getMacroSplitForMeal(timeOfDay, isWorkoutDay);
+function buildMeal(timeOfDay, selectedMeal, dailyCalories, macros, isWorkoutDay, lang = 'en') {
+  const mealCalories = Math.round(dailyCalories * MEAL_SHARES[timeOfDay].calories);
+  const macroSplit = getMacroSplitForMeal(timeOfDay, macros, dailyCalories);
 
   const _timingKey = getTimingKey(timeOfDay, isWorkoutDay);
 
@@ -1437,11 +1454,24 @@ function buildMeal(timeOfDay, selectedMeal, dailyCalories, isWorkoutDay, calorie
   };
 }
 
-function getMacroSplitForMeal(timeOfDay, isWorkoutDay) {
-  if (timeOfDay === 'breakfast') return { protein: 0.3, carbs: 0.5, fat: 0.2 };
-  if (timeOfDay === 'lunch') return { protein: 0.35, carbs: 0.45, fat: 0.2 };
-  if (timeOfDay === 'dinner') return { protein: 0.4, carbs: 0.35, fat: 0.25 };
-  return { protein: 0.4, carbs: 0.4, fat: 0.2 };
+// Share of the day's calories per meal, and how protein- or fat-heavy it is.
+const MEAL_SHARES = {
+  breakfast: { calories: 0.25, protein: 0.3, fat: 0.2 },
+  lunch: { calories: 0.35, protein: 0.35, fat: 0.2 },
+  dinner: { calories: 0.3, protein: 0.4, fat: 0.25 },
+  snack: { calories: 0.1, protein: 0.4, fat: 0.2 },
+};
+
+// Scales a meal's typical split so that the day's meals add up to the plan's macros.
+function getMacroSplitForMeal(timeOfDay, macros, dailyCalories) {
+  const scaled = (key, kcalPerGram) => {
+    const typical = Object.values(MEAL_SHARES).reduce((sum, meal) => sum + meal.calories * meal[key], 0);
+    const planned = (macros[key].grams * kcalPerGram) / dailyCalories;
+    return MEAL_SHARES[timeOfDay][key] * (planned / typical);
+  };
+  const protein = scaled('protein', 4);
+  const fat = scaled('fat', 9);
+  return { protein, fat, carbs: 1 - protein - fat };
 }
 
 function getTimingKey(timeOfDay, isWorkoutDay) {
@@ -1458,8 +1488,14 @@ function getTiming(timeOfDay, isWorkoutDay, lang = 'en') {
 // Exported for the meal-swap UI so client-side rerolls honor identical allergy rules.
 // Each returned meal carries `_srcIdx` — its position in the full (pre-filter) array — so
 // callers can later look up the same meal in a different language via translateMealPlan.
+// "Gluten-free" is offered as a diet but has no meal list of its own: it is
+// every ordinary meal without gluten.
+function getAvoidedFoods(preference, allergies) {
+  return preference === 'gluten-free' ? `gluten, ${allergies || ''}` : allergies;
+}
+
 export function getMealOptions(preference, allergies, lang = 'en') {
-  const isUnsafe = createAllergenCheck(allergies);
+  const isUnsafe = createAllergenCheck(getAvoidedFoods(preference, allergies));
   const diet = getPlanStrings('en').meals[preference] ? preference : 'omnivore';
   const safeDiet = ['keto', 'paleo', 'low-carb'].includes(diet) ? 'safe-low-carb' : 'safe-plant';
 
@@ -1507,7 +1543,7 @@ export function translateMealPlan(plan, targetLang) {
 
   const pref = plan.dietaryPreference || plan._metadata?.dietaryPreference || 'omnivore';
   const strings = getPlanStrings(targetLang);
-  const isUnsafe = createAllergenCheck(plan.allergies);
+  const isUnsafe = createAllergenCheck(getAvoidedFoods(pref, plan.allergies));
 
   const translatedMealPlan = (plan.mealPlan || []).map((day) => ({
     ...day,
@@ -1752,7 +1788,10 @@ export function applyCalorieAdjustment(planData, deltaCalories) {
   const newCalories = Math.max(MIN_DAILY_CALORIES, planData.dailyCalories + deltaCalories);
   const next = JSON.parse(JSON.stringify(planData));
   next.dailyCalories = newCalories;
-  if (next.macros) {
+  const weight = parseFloat(planData.weight);
+  if (next.macros && weight > 0) {
+    next.macros = calculateMacros(newCalories, planData.fitnessGoal, weight);
+  } else if (next.macros) {
     for (const [key, perGram] of [['protein', 4], ['carbs', 4], ['fat', 9]]) {
       const macro = next.macros[key];
       if (macro?.percentage) {

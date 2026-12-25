@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   generateSmartPlan,
+  isGoalAllowed,
   recommendCalorieAdjustment,
   applyCalorieAdjustment,
   blendRecoveryScore,
@@ -59,6 +60,22 @@ describe('TDEE and goal-adjusted calories', () => {
   });
 });
 
+describe('Weight loss is for adults', () => {
+  it('is not offered under 18', () => {
+    expect(isGoalAllowed('lose-weight', 17)).toBe(false);
+    expect(isGoalAllowed('lose-weight', '17')).toBe(false);
+    expect(isGoalAllowed('lose-weight', 18)).toBe(true);
+    expect(isGoalAllowed('build-muscle', 13)).toBe(true);
+  });
+
+  it('never gives a minor a calorie deficit, even when asked directly', () => {
+    const teen = { age: 15, fitnessGoal: 'lose-weight' };
+    const plan = makePlan(teen);
+    expect(plan.dailyCalories).toBe(plan._metadata.tdee);
+    expect(plan.dailyCalories).toBe(makePlan({ ...teen, fitnessGoal: 'general-fitness' }).dailyCalories);
+  });
+});
+
 describe('Calorie floor', () => {
   it.each(['lose-weight', 'flexibility', 'general-fitness'])('%s: never plans below 1200 kcal (regression: small profiles got 946)', (fitnessGoal) => {
     const plan = makePlan({ age: 70, gender: 'female', height: 145, weight: 40, frequency: 3, fitnessGoal });
@@ -87,9 +104,37 @@ describe('Macro split', () => {
     expect(total).toBeLessThanOrEqual(102);
   });
 
-  it('uses a high-protein split for weight loss', () => {
-    const { macros } = makePlan({ fitnessGoal: 'lose-weight' });
-    expect(macros.protein.percentage).toBeGreaterThanOrEqual(35);
+  it('uses the most protein-heavy split for weight loss', () => {
+    const share = (fitnessGoal) => makePlan({ fitnessGoal }).macros.protein.percentage;
+    for (const goal of ['build-muscle', 'endurance', 'general-fitness']) {
+      expect(share('lose-weight')).toBeGreaterThan(share(goal));
+    }
+  });
+
+  it.each(['build-muscle', 'lose-weight', 'endurance', 'flexibility', 'performance', 'general-fitness'])(
+    '%s: protein stays within the 2.2 g/kg the app recommends (regression: 75 kg got 243 g)',
+    (fitnessGoal) => {
+      for (const weight of [42, 75, 120]) {
+        for (const frequency of [3, 7]) {
+          const { macros, dailyCalories } = makePlan({ fitnessGoal, weight, frequency });
+          expect(macros.protein.grams).toBeLessThanOrEqual(Math.round(weight * 2.2));
+          const kcal = macros.protein.grams * 4 + macros.carbs.grams * 4 + macros.fat.grams * 9;
+          expect(Math.abs(kcal - dailyCalories)).toBeLessThan(15);
+        }
+      }
+    }
+  );
+
+  it('the meals of a day add up to the daily macros', () => {
+    for (const fitnessGoal of ['build-muscle', 'lose-weight', 'endurance']) {
+      const { macros, mealPlan } = makePlan({ fitnessGoal, weight: 75 });
+      for (const day of mealPlan) {
+        for (const key of ['protein', 'carbs', 'fat']) {
+          const total = Object.values(day.meals).reduce((sum, meal) => sum + meal.macros[key], 0);
+          expect(Math.abs(total - macros[key].grams)).toBeLessThanOrEqual(4);
+        }
+      }
+    }
   });
 });
 
@@ -479,6 +524,13 @@ describe('applyCalorieAdjustment', () => {
     );
     // Original plan untouched
     expect(plan.calorieAdjustedAt).toBeUndefined();
+  });
+
+  it('keeps protein within 2.2 g/kg when calories go up', () => {
+    const plan = { ...baseProfile, weight: '75', fitnessGoal: 'build-muscle', ...makePlan({ weight: 75, fitnessGoal: 'build-muscle' }) };
+    const next = applyCalorieAdjustment(plan, 250);
+    expect(next.macros.protein.grams).toBeLessThanOrEqual(165);
+    expect(next.macros.carbs.grams).toBeGreaterThan(plan.macros.carbs.grams);
   });
 
   it('never drops below the 1200 kcal floor', () => {

@@ -1,4 +1,4 @@
-import { generateSmartPlan, translations } from '@fitflow/core';
+import { generateSmartPlan, isGoalAllowed, translations } from '@fitflow/core';
 
 export async function POST(request) {
   let lang = 'en';
@@ -29,6 +29,8 @@ export async function POST(request) {
     }
     if (!userProfile.fitnessGoal) {
       validationErrors.push(errs.goals.errors.fitnessGoal);
+    } else if (!isGoalAllowed(userProfile.fitnessGoal, age)) {
+      validationErrors.push(errs.goals.under18Note);
     }
     if (!userProfile.experience) {
       validationErrors.push(errs.goals.errors.experience);

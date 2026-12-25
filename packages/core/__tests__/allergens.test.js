@@ -69,6 +69,19 @@ describe('Allergens typed in either language', () => {
     expect(createAllergenCheck('yok')('anything')).toBe(false);
   });
 
+  it('the gluten-free diet leaves out gluten (regression: it served normal bread and pasta)', () => {
+    for (const lang of ['en', 'tr']) {
+      for (const meals of Object.values(getMealOptions('gluten-free', '', lang))) {
+        expect(meals.length).toBeGreaterThanOrEqual(2);
+        for (const meal of meals) {
+          for (const text of [meal.name, meal.description, ...meal.alternatives]) {
+            expect(text.replace(HARMLESS, '')).not.toMatch(FORBIDDEN.gluten);
+          }
+        }
+      }
+    }
+  });
+
   it('adds nothing to the options when no allergy is given', () => {
     for (const diet of DIETS) {
       for (const meals of Object.values(getMealOptions(diet, '', 'en'))) {

@@ -90,7 +90,7 @@ try { syncHandler(type, payload); } catch { }
 
 ### Mobile Strings (`apps/mobile/i18n/strings.js`)
 
-- Current count: **183 keys**, strictly matched between `en` and `tr`
+- Current count: **184 keys**, strictly matched between `en` and `tr`
 - File exports `mobileStrings = { en, tr }`
 - All UI text accessed via `t.<section>.<key>` from `useLanguage()`
 - **Never** use raw string literals in JSX for user-facing text
@@ -247,7 +247,7 @@ Always check `isCloudEnabled` before any Supabase call. The `syncHandler` regist
 | `packages/core/src/translations.js` | EN/TR plan content strings |
 | `apps/mobile/storage/asyncAdapter.js` | AsyncStorage ↔ synchronous core bridge |
 | `apps/mobile/i18n/LanguageContext.js` | lang, units, notifications state |
-| `apps/mobile/i18n/strings.js` | Mobile UI strings (183 keys EN + TR) |
+| `apps/mobile/i18n/strings.js` | Mobile UI strings (184 keys EN + TR) |
 | `apps/mobile/app/_layout.js` | Boot: storage init → LanguageProvider → Stack |
 | `apps/mobile/utils/formatDate.js` | Gregorian date formatter (iOS Hijri fix) |
 | `apps/web/lib/supabase.js` | Optional Supabase client singleton |

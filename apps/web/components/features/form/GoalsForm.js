@@ -6,6 +6,7 @@ import Select from '../../ui/Select';
 import FormGroup from '../../ui/FormGroup';
 import Button from '../../ui/Button';
 import { useLanguage } from '@/components/layout/LanguageProvider';
+import { isGoalAllowed } from '@fitflow/core';
 
 const GOAL_ICONS = {
   'lose-weight': '⚡',
@@ -28,10 +29,12 @@ export default function GoalsForm({ onNext, formData }) {
   const [errors, setErrors] = useState({});
   const { t } = useLanguage();
   const s = t.createPlan.goals;
+  const goalOptions = s.goalOptions.filter((opt) => isGoalAllowed(opt.value, data.age));
 
   const validate = () => {
     const newErrors = {};
-    if (!data.fitnessGoal) newErrors.fitnessGoal = s.errors.fitnessGoal;
+    // The age may have been changed after a goal was picked.
+    if (!data.fitnessGoal || !isGoalAllowed(data.fitnessGoal, data.age)) newErrors.fitnessGoal = s.errors.fitnessGoal;
     if (!data.experience) newErrors.experience = s.errors.experience;
     if (!data.frequency) newErrors.frequency = s.errors.frequency;
     setErrors(newErrors);
@@ -52,7 +55,7 @@ export default function GoalsForm({ onNext, formData }) {
         <p className="text-sm font-semibold text-ink-900 dark:text-white mb-1">{s.goalsLabel}</p>
         {s.goalsDesc && <p className="text-xs text-ink-500 dark:text-slate-400 mb-3">{s.goalsDesc}</p>}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="radiogroup" aria-label={s.primaryGoal}>
-          {s.goalOptions.map((opt) => (
+          {goalOptions.map((opt) => (
             <ChoiceCard
               key={opt.value}
               value={opt.value}
@@ -63,6 +66,9 @@ export default function GoalsForm({ onNext, formData }) {
             />
           ))}
         </div>
+        {goalOptions.length < s.goalOptions.length && (
+          <p className="text-xs text-ink-500 dark:text-slate-400 mt-2">{s.under18Note}</p>
+        )}
         {errors.fitnessGoal && <p className="text-xs text-semantic-danger mt-1">{errors.fitnessGoal}</p>}
       </div>
 

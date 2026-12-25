@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { View, Text, ScrollView, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { isGoalAllowed } from '@fitflow/core';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { useCreatePlan } from '../../contexts/createPlanContext';
 import Toggle from '../../components/ui/Toggle';
@@ -37,7 +38,7 @@ export default function Step2() {
     { value: 'lose-weight', label: c.loseWeight },
     { value: 'build-muscle', label: c.buildMuscle },
     { value: 'maintenance', label: c.maintain },
-  ];
+  ].filter((opt) => isGoalAllowed(opt.value, formData.age));
 
   const experienceOptions = [
     { value: 'beginner', label: c.beginner },
@@ -49,7 +50,8 @@ export default function Step2() {
 
   function validate() {
     const errs = {};
-    if (!formData.fitnessGoal) errs.fitnessGoal = c.errors.goal;
+    // The age may have been changed after a goal was picked.
+    if (!formData.fitnessGoal || !isGoalAllowed(formData.fitnessGoal, formData.age)) errs.fitnessGoal = c.errors.goal;
     if (!formData.experience) errs.experience = c.errors.experience;
     if (!formData.frequency || formData.frequency < 3 || formData.frequency > 7)
       errs.frequency = c.errors.frequency;
@@ -100,6 +102,9 @@ export default function Step2() {
               </Pressable>
             );
           })}
+          {!isGoalAllowed('lose-weight', formData.age) && (
+            <Text className="text-xs text-ink-500 dark:text-slate-400 mt-1">{c.under18Note}</Text>
+          )}
           {errors.fitnessGoal && <Text className="text-xs text-red-500 mt-1">{errors.fitnessGoal}</Text>}
         </View>
 

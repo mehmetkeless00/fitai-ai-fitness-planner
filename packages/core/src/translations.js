@@ -180,6 +180,7 @@ const en = {
     goals: {
       goalsLabel: 'Fitness Goals',
       goalsDesc: 'Choose the goals that matter most to you',
+      under18Note: 'Weight loss plans are for adults. Under 18, talk to a doctor or dietitian first.',
       goalOptions: [
         { value: 'lose-weight', label: 'Lose Weight' },
         { value: 'build-muscle', label: 'Build Muscle' },
@@ -683,6 +684,7 @@ const tr = {
     goals: {
       goalsLabel: 'Fitness Hedefleri',
       goalsDesc: 'Sana en önemli gelen hedefleri seç',
+      under18Note: 'Kilo verme planları yetişkinler içindir. 18 yaşından küçüksen önce bir doktora veya diyetisyene danış.',
       goalOptions: [
         { value: 'lose-weight', label: 'Kilo Ver' },
         { value: 'build-muscle', label: 'Kas Yap' },
