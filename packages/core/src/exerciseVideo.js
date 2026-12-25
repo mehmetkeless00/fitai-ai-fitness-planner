@@ -104,6 +104,9 @@ export const videoByExercise = {
   'incline treadmill walk': 'incline-walk',
   'seal row': 'seal-row',
   'machine lateral raises': 'machine-lateral-raise',
+  'front squats (light)': 'front-squat',
+  'machine press': 'machine-chest-press',
+  'smith machine hip thrusts': 'smith-machine-hip-thrust',
 };
 
 // These share another exercise's instructions, but its photo would show the wrong equipment or position.

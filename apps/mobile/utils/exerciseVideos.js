@@ -257,6 +257,15 @@ const videos = {
   'machine-lateral-raise': {
     poster: require('../../../packages/core/media/machine-lateral-raise.jpg'),
   },
+  'front-squat': {
+    poster: require('../../../packages/core/media/front-squat.jpg'),
+  },
+  'machine-chest-press': {
+    poster: require('../../../packages/core/media/machine-chest-press.jpg'),
+  },
+  'smith-machine-hip-thrust': {
+    poster: require('../../../packages/core/media/smith-machine-hip-thrust.jpg'),
+  },
 };
 
 export const getExerciseVideo = (name) => videos[getExerciseVideoId(name)] || null;

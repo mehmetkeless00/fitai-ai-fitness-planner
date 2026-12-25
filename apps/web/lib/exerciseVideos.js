@@ -257,6 +257,15 @@ const videos = {
   'machine-lateral-raise': {
     poster: new URL('../../../packages/core/media/machine-lateral-raise.jpg', import.meta.url).href,
   },
+  'front-squat': {
+    poster: new URL('../../../packages/core/media/front-squat.jpg', import.meta.url).href,
+  },
+  'machine-chest-press': {
+    poster: new URL('../../../packages/core/media/machine-chest-press.jpg', import.meta.url).href,
+  },
+  'smith-machine-hip-thrust': {
+    poster: new URL('../../../packages/core/media/smith-machine-hip-thrust.jpg', import.meta.url).href,
+  },
 };
 
 export const getExerciseVideo = (name) => videos[getExerciseVideoId(name)] || null;
