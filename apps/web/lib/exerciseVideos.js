@@ -266,6 +266,9 @@ const videos = {
   'smith-machine-hip-thrust': {
     poster: new URL('../../../packages/core/media/smith-machine-hip-thrust.jpg', import.meta.url).href,
   },
+  'sissy-squat': {
+    poster: new URL('../../../packages/core/media/sissy-squat.jpg', import.meta.url).href,
+  },
 };
 
 export const getExerciseVideo = (name) => videos[getExerciseVideoId(name)] || null;

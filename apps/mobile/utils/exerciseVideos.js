@@ -266,6 +266,9 @@ const videos = {
   'smith-machine-hip-thrust': {
     poster: require('../../../packages/core/media/smith-machine-hip-thrust.jpg'),
   },
+  'sissy-squat': {
+    poster: require('../../../packages/core/media/sissy-squat.jpg'),
+  },
 };
 
 export const getExerciseVideo = (name) => videos[getExerciseVideoId(name)] || null;

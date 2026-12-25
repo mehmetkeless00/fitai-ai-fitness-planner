@@ -107,6 +107,7 @@ export const videoByExercise = {
   'front squats (light)': 'front-squat',
   'machine press': 'machine-chest-press',
   'smith machine hip thrusts': 'smith-machine-hip-thrust',
+  'sissy squats': 'sissy-squat',
 };
 
 // These share another exercise's instructions, but its photo would show the wrong equipment or position.
