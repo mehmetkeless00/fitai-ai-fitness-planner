@@ -12,7 +12,7 @@ import GoalsForm from '@/components/features/form/GoalsForm';
 import PreferencesForm from '@/components/features/form/PreferencesForm';
 import PremiumLoadingScreen from '@/components/ui/PremiumLoadingScreen';
 import { useLanguage } from '@/components/layout/LanguageProvider';
-import { savePlan } from '@fitflow/core';
+import { generateSmartPlan, savePlan } from '@fitflow/core';
 
 export default function CreatePlan() {
   const router = useRouter();
@@ -32,28 +32,24 @@ export default function CreatePlan() {
     track('plan_generation_started', { goal: formData.fitnessGoal, lang });
 
     try {
-      const response = await fetch('/api/generate-plan', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ ...formData, lang }),
+      // Generated in the browser: age, weight and allergies never leave the
+      // device, and the form keeps working offline.
+      const plan = generateSmartPlan({
+        ...formData,
+        age: parseInt(formData.age),
+        height: parseInt(formData.height),
+        weight: parseFloat(formData.weight),
+        frequency: parseInt(formData.frequency),
+        allergies: formData.allergies || '',
+        lang,
       });
 
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || t.createPlan.genericError);
-      }
-
-      const data = await response.json();
-
-      if (!data.success) {
-        throw new Error(data.error || t.createPlan.genericError);
-      }
+      // Without a pause the loading screen would only flash.
+      await new Promise((resolve) => setTimeout(resolve, 1200));
 
       const planData = {
         ...formData,
-        ...data.plan,
+        ...plan,
         lang,
         generatedAt: new Date().toISOString(),
       };
@@ -63,7 +59,8 @@ export default function CreatePlan() {
       router.push('/result');
     } catch (err) {
       track('plan_generation_failed');
-      setError(err.message || t.createPlan.genericError);
+      console.error('Error generating plan:', err);
+      setError(t.createPlan.genericError);
       setIsGenerating(false);
     }
   };
