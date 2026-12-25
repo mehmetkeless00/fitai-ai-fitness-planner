@@ -31,5 +31,5 @@ The mobile app targets **Expo SDK 54** with **expo-router 6.x**. Read https://do
 - Bundle ID: `com.fitflow.app`
 - Contact: `support@fitflow.app`
 - Developer Apple ID: `mehmettkeles7@gmail.com`
-- Mobile i18n: 182 EN + TR keys (must stay equal)
+- Mobile i18n: 183 EN + TR keys (must stay equal)
 - Weight storage: always kg; lbs is display-only

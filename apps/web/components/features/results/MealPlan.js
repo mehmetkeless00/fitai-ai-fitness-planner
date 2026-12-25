@@ -26,6 +26,7 @@ export default function MealPlan({ plan, onPlanChange }) {
       name: pick.name,
       description: pick.description,
       _srcIdx: pick._srcIdx,
+      _srcDiet: pick._srcDiet,
       prepTime: pick.prepTime || current.prepTime,
       difficulty: pick.difficulty || 'Easy',
       alternatives: pick.alternatives || [],
@@ -55,7 +56,7 @@ export default function MealPlan({ plan, onPlanChange }) {
   };
 
   const getDifficultyClasses = (difficulty) => {
-    if (difficulty === 'Easy') return 'bg-accent-wash dark:bg-accent/10 text-accent-600 dark:text-accent border border-accent/20';
+    if (difficulty === 'Easy' || difficulty === 'Very Easy') return 'bg-accent-wash dark:bg-accent/10 text-accent-600 dark:text-accent border border-accent/20';
     if (difficulty === 'Medium') return 'bg-[#FEF3E2] dark:bg-amber-900/30 text-[#9A6000] dark:text-amber-300 border border-[#F5A524]/20';
     return 'bg-[#FDECEA] dark:bg-red-900/30 text-semantic-danger border border-semantic-danger/20';
   };

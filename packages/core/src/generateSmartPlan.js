@@ -6,7 +6,12 @@
  */
 
 import { getPlanStrings } from './planStrings.js';
+import { createAllergenCheck } from './allergens.js';
 import { toDateKey, daysAgoKey } from './dates.js';
+
+// Below this, a plan needs medical supervision, so neither the generator nor an
+// adjustment may go lower, whatever the goal's deficit works out to.
+const MIN_DAILY_CALORIES = 1200;
 
 export function generateSmartPlan(userProfile) {
   const {
@@ -25,11 +30,12 @@ export function generateSmartPlan(userProfile) {
   const bmr = calculateBMR(age, gender, height, weight);
   const activityFactor = getActivityFactor(frequency);
   const tdee = Math.round(bmr * activityFactor);
-  const { dailyCalories, goal } = adjustForGoal(tdee, fitnessGoal);
+  const { dailyCalories: goalCalories, goal } = adjustForGoal(tdee, fitnessGoal);
+  const dailyCalories = Math.max(MIN_DAILY_CALORIES, goalCalories);
   const macros = calculateMacros(dailyCalories, fitnessGoal, weight);
 
   const workoutPlan = generateWorkoutPlan(experience, frequency, fitnessGoal);
-  const mealPlan = generateMealPlan(dailyCalories, macros, dietaryPreference, allergies, frequency, lang);
+  const mealPlan = generateMealPlan(dailyCalories, macros, dietaryPreference, allergies, workoutPlan, lang);
   const hydration = generateHydrationRecommendation(weight, age, frequency);
 
   const recoveryScore = generateRecoveryScore(frequency, age, fitnessGoal, dailyCalories, tdee);
@@ -1200,11 +1206,20 @@ function generateElitePlan(frequency, goal) {
   }));
 }
 
-function generateEndurancePlan(experience, frequency) {
-  const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-  const workoutDays = frequency === 3 ? 3 : frequency === 4 ? 4 : frequency === 5 ? 5 : 6;
+// Rest days sit between sessions instead of piling up at the end of the week.
+const SESSION_DAYS = {
+  3: ['Monday', 'Wednesday', 'Friday'],
+  4: ['Monday', 'Tuesday', 'Thursday', 'Friday'],
+  5: ['Monday', 'Tuesday', 'Thursday', 'Friday', 'Saturday'],
+  6: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+};
 
-  const cardioFocusedDays = days.slice(0, Math.min(workoutDays, 7)).map((day, idx) => ({
+function getSessionDays(frequency, maxSessions) {
+  return SESSION_DAYS[Math.max(3, Math.min(frequency, maxSessions))];
+}
+
+function generateEndurancePlan(experience, frequency) {
+  const cardioFocusedDays = getSessionDays(frequency, 6).map((day, idx) => ({
     day,
     focus: idx % 2 === 0 ? 'Steady-State Cardio' : 'Interval Training',
     warmupMinutes: 5,
@@ -1253,10 +1268,7 @@ function generateEndurancePlan(experience, frequency) {
 }
 
 function generateFlexibilityPlan(experience, frequency) {
-  const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-  const workoutDays = Math.min(frequency, 4);
-
-  return days.slice(0, workoutDays).map((day, idx) => ({
+  return getSessionDays(frequency, 4).map((day, idx) => ({
     day,
     focus: ['Full Body Yoga', 'Hips & Hamstrings Focus', 'Shoulders & Spine', 'Restorative'][idx % 4],
     warmupMinutes: 2,
@@ -1284,15 +1296,27 @@ function generateFlexibilityPlan(experience, frequency) {
 
 function generatePerformancePlan(experience, frequency) {
   const beginnerPlan = generateBeginnerPlan(frequency, 'build-muscle');
-  return beginnerPlan.map((day, idx) => ({
-    ...day,
-    focus: ['Explosive Power', 'Strength & Speed', 'Endurance', 'Recovery'][idx % 4],
-    exercises: day.exercises.map((ex) => ({
-      ...ex,
-      rpe: 'RPE 8-9',
-      notes: (ex.notes || '') + ' [Performance: Focus on explosive movement]',
-    })),
-  }));
+  let liftingDays = 0;
+
+  return beginnerPlan.map((day) => {
+    // Rest, recovery and cardio days keep their own title and effort: pushing
+    // them to RPE 8-9 would remove the recovery the lifting days depend on.
+    if (!day.exercises.some((ex) => ex.exerciseType === 'Compound')) return day;
+
+    return {
+      ...day,
+      focus: ['Explosive Power', 'Strength & Speed'][liftingDays++ % 2],
+      exercises: day.exercises.map((ex) =>
+        ['Recovery', 'Cardio'].includes(ex.exerciseType)
+          ? ex
+          : {
+              ...ex,
+              rpe: 'RPE 8-9',
+              notes: (ex.notes || '') + ' [Performance: Focus on explosive movement]',
+            }
+      ),
+    };
+  });
 }
 
 // ============================================
@@ -1328,7 +1352,7 @@ function createMealDealer(meals) {
   };
 }
 
-function generateMealPlan(dailyCalories, macros, dietaryPreference, allergies, frequency, lang = 'en') {
+function generateMealPlan(dailyCalories, macros, dietaryPreference, allergies, workoutPlan, lang = 'en') {
   const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
   const mealOptions = getMealOptions(dietaryPreference, allergies, lang);
@@ -1339,8 +1363,12 @@ function generateMealPlan(dailyCalories, macros, dietaryPreference, allergies, f
     snack: createMealDealer(mealOptions.snack),
   };
 
-  return days.map((day, idx) => {
-    const isWorkoutDay = frequency >= 6 || (frequency === 5 && idx !== 2 && idx !== 6) || (frequency === 4 && idx !== 2 && idx !== 5) || (frequency === 3 && idx !== 2 && idx !== 5);
+  const workoutDays = new Set(
+    workoutPlan.filter((d) => d.exercises.some((ex) => ex.exerciseType !== 'Recovery')).map((d) => d.day)
+  );
+
+  return days.map((day) => {
+    const isWorkoutDay = workoutDays.has(day);
 
     const meals = {
       breakfast: buildMeal('breakfast', dealers.breakfast(), dailyCalories, isWorkoutDay, 0.25, lang),
@@ -1394,6 +1422,7 @@ function buildMeal(timeOfDay, selectedMeal, dailyCalories, isWorkoutDay, calorie
     name: selectedMeal.name,
     description: selectedMeal.description,
     _srcIdx: selectedMeal._srcIdx,
+    _srcDiet: selectedMeal._srcDiet,
     _timingKey,
     calories: mealCalories,
     macros: {
@@ -1430,28 +1459,36 @@ function getTiming(timeOfDay, isWorkoutDay, lang = 'en') {
 // Each returned meal carries `_srcIdx` — its position in the full (pre-filter) array — so
 // callers can later look up the same meal in a different language via translateMealPlan.
 export function getMealOptions(preference, allergies, lang = 'en') {
-  const strings = getPlanStrings(lang);
-  const allMeals = strings.meals;
-  const mealBase = allMeals[preference] || allMeals['omnivore'];
+  const isUnsafe = createAllergenCheck(allergies);
+  const diet = getPlanStrings('en').meals[preference] ? preference : 'omnivore';
+  const safeDiet = ['keto', 'paleo', 'low-carb'].includes(diet) ? 'safe-low-carb' : 'safe-plant';
 
-  const filterAllergies = (meals) => {
-    return meals
-      .map((meal, idx) => ({ ...meal, _srcIdx: idx }))
-      .filter((meal) => {
-        const allergenList = allergies.toLowerCase().split(',').map((a) => a.trim());
-        return !allergenList.some(
-          (allergen) =>
-            allergen && (meal.name.toLowerCase().includes(allergen) || meal.description.toLowerCase().includes(allergen))
-        );
-      });
+  const optionsFor = (slot) => {
+    const own = getSafeMeals(diet, slot, isUnsafe, lang);
+    // One option would mean the same meal seven days in a row.
+    return own.length >= 2 ? own : [...own, ...getSafeMeals(safeDiet, slot, isUnsafe, lang)];
   };
 
   return {
-    breakfast: filterAllergies(mealBase.breakfast),
-    lunch: filterAllergies(mealBase.lunch),
-    dinner: filterAllergies(mealBase.dinner),
-    snack: filterAllergies(mealBase.snack),
+    breakfast: optionsFor('breakfast'),
+    lunch: optionsFor('lunch'),
+    dinner: optionsFor('dinner'),
+    snack: optionsFor('snack'),
   };
+}
+
+function getSafeMeals(diet, slot, isUnsafe, lang) {
+  const localized = getPlanStrings(lang).meals[diet][slot];
+
+  return getPlanStrings('en').meals[diet][slot].flatMap((meal, idx) => {
+    const local = localized[idx];
+    if (isUnsafe(`${meal.name}, ${meal.description}`, `${local.name}, ${local.description}`)) return [];
+    return [{ ...local, alternatives: getSafeAlternatives(meal, local, isUnsafe), _srcIdx: idx, _srcDiet: diet }];
+  });
+}
+
+function getSafeAlternatives(meal, local, isUnsafe) {
+  return (local.alternatives || []).filter((alt, i) => !isUnsafe(meal.alternatives[i], alt));
 }
 
 /**
@@ -1470,14 +1507,15 @@ export function translateMealPlan(plan, targetLang) {
 
   const pref = plan.dietaryPreference || plan._metadata?.dietaryPreference || 'omnivore';
   const strings = getPlanStrings(targetLang);
-  const mealBase = strings.meals[pref] || strings.meals['omnivore'];
+  const isUnsafe = createAllergenCheck(plan.allergies);
 
   const translatedMealPlan = (plan.mealPlan || []).map((day) => ({
     ...day,
     meals: Object.fromEntries(
       Object.entries(day.meals).map(([slot, meal]) => {
         const idx = meal._srcIdx;
-        const alt = typeof idx === 'number' ? mealBase[slot]?.[idx] : null;
+        const diet = [meal._srcDiet, pref].find((key) => strings.meals[key]) || 'omnivore';
+        const alt = typeof idx === 'number' ? strings.meals[diet][slot]?.[idx] : null;
         if (!alt) return [slot, meal];
         return [
           slot,
@@ -1486,7 +1524,7 @@ export function translateMealPlan(plan, targetLang) {
             name: alt.name,
             description: alt.description,
             prepTime: alt.prepTime || meal.prepTime,
-            alternatives: alt.alternatives || meal.alternatives,
+            alternatives: getSafeAlternatives(getPlanStrings('en').meals[diet][slot][idx], alt, isUnsafe),
             timing: strings.timing[meal._timingKey] || meal.timing,
           },
         ];
@@ -1737,7 +1775,7 @@ export function recommendCalorieAdjustment(planData, checkins) {
  * goal's macro percentages. Returns a new planData object.
  */
 export function applyCalorieAdjustment(planData, deltaCalories) {
-  const newCalories = Math.max(1200, planData.dailyCalories + deltaCalories);
+  const newCalories = Math.max(MIN_DAILY_CALORIES, planData.dailyCalories + deltaCalories);
   const next = JSON.parse(JSON.stringify(planData));
   next.dailyCalories = newCalories;
   if (next.macros) {

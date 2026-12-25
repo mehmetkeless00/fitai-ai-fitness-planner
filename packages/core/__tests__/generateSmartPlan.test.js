@@ -59,6 +59,15 @@ describe('TDEE and goal-adjusted calories', () => {
   });
 });
 
+describe('Calorie floor', () => {
+  it.each(['lose-weight', 'flexibility', 'general-fitness'])('%s: never plans below 1200 kcal (regression: small profiles got 946)', (fitnessGoal) => {
+    const plan = makePlan({ age: 70, gender: 'female', height: 145, weight: 40, frequency: 3, fitnessGoal });
+    expect(plan.dailyCalories).toBeGreaterThanOrEqual(1200);
+    const { protein, carbs, fat } = plan.macros;
+    expect(Math.abs(protein.grams * 4 + carbs.grams * 4 + fat.grams * 9 - plan.dailyCalories)).toBeLessThan(15);
+  });
+});
+
 describe('Macro split', () => {
   it.each(['build-muscle', 'lose-weight', 'endurance', 'general-fitness'])(
     'macro calories sum to ~daily calories for %s',
@@ -125,6 +134,52 @@ describe('Workout plan frequency honesty', () => {
     expect(makePlan({ fitnessGoal: 'endurance', frequency: 5 }).workoutPlan.length).toBeGreaterThan(0);
     // Flexibility currently caps at 4 sessions regardless of frequency (documented behavior)
     expect(makePlan({ fitnessGoal: 'flexibility', frequency: 7 }).workoutPlan).toHaveLength(4);
+  });
+});
+
+describe('Performance plan day titles', () => {
+  const isLifting = (day) => day.exercises.some((ex) => ex.exerciseType === 'Compound');
+
+  it.each([3, 4, 5, 6, 7])('%i days/week: titles match the session (regression: rest days were called Endurance)', (frequency) => {
+    const { workoutPlan } = makePlan({ fitnessGoal: 'performance', frequency });
+    const base = makePlan({ fitnessGoal: 'build-muscle', frequency }).workoutPlan;
+    workoutPlan.forEach((day, i) => {
+      if (isLifting(day)) expect(['Explosive Power', 'Strength & Speed']).toContain(day.focus);
+      else expect(day.focus).toBe(base[i].focus);
+    });
+  });
+
+  it('keeps recovery and cardio sessions at their own effort (regression: a light walk was RPE 8-9)', () => {
+    const { workoutPlan } = makePlan({ fitnessGoal: 'performance', frequency: 7 });
+    const easy = workoutPlan.flatMap((d) => d.exercises).filter((ex) => ['Recovery', 'Cardio'].includes(ex.exerciseType));
+    expect(easy.length).toBeGreaterThan(0);
+    easy.forEach((ex) => {
+      expect(ex.rpe).not.toBe('RPE 8-9');
+      expect(ex.notes || '').not.toContain('explosive');
+    });
+  });
+});
+
+describe('Meal timing follows the training days', () => {
+  it.each(['general-fitness', 'endurance', 'flexibility', 'performance'])('%s: workout snacks fall on training days only (regression: 3 days/week marked 5)', (fitnessGoal) => {
+    for (const frequency of [3, 4, 5, 6, 7]) {
+      const { workoutPlan, mealPlan } = makePlan({ fitnessGoal, frequency });
+      const training = workoutPlan.filter((d) => d.exercises.some((ex) => ex.exerciseType !== 'Recovery')).map((d) => d.day);
+      const marked = mealPlan.filter((d) => d.meals.snack._timingKey === 'snackWorkout').map((d) => d.day);
+      expect(marked).toEqual(training);
+    }
+  });
+});
+
+describe('Endurance and flexibility spacing', () => {
+  it.each(['endurance', 'flexibility'])('%s: three sessions are spread over the week', (fitnessGoal) => {
+    const { workoutPlan } = makePlan({ fitnessGoal, frequency: 3 });
+    expect(workoutPlan.map((d) => d.day)).toEqual(['Monday', 'Wednesday', 'Friday']);
+  });
+
+  it('endurance: four sessions leave a break midweek', () => {
+    const { workoutPlan } = makePlan({ fitnessGoal: 'endurance', frequency: 4 });
+    expect(workoutPlan.map((d) => d.day)).toEqual(['Monday', 'Tuesday', 'Thursday', 'Friday']);
   });
 });
 
@@ -202,8 +257,8 @@ describe('Allergy filtering', () => {
   });
 
   it('falls back to an honest placeholder when every option is filtered out', () => {
-    // Vowels match every meal name/description, so all options are excluded
-    const { mealPlan } = makePlan({ allergies: 'a, e, i, o, u' });
+    // The last two rule out the allergy-friendly breakfasts as well
+    const { mealPlan } = makePlan({ allergies: 'gluten, dairy, nuts, egg, quinoa, avocado' });
     const breakfast = mealPlan[0].meals.breakfast;
     expect(breakfast.name).toBe(getPlanStrings('en').fallbackMeal.name);
     expect(breakfast.macros.protein).toBeGreaterThan(0);

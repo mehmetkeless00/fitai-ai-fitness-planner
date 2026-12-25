@@ -249,7 +249,7 @@ const enMeals = {
     breakfast: [
       {
         name: 'Oatmeal with Plant Protein & Berries',
-        description: '1 cup oats, plant-based protein powder, mixed berries, almond milk, honey',
+        description: '1 cup oats, plant-based protein powder, mixed berries, almond milk, maple syrup',
         prepTime: '15 minutes',
         difficulty: 'Easy',
         alternatives: ['Smoothie bowl', 'Tofu scramble'],
@@ -353,7 +353,7 @@ const enMeals = {
       },
       {
         name: 'Coconut Yogurt with Berries',
-        description: '150g coconut yogurt, 1/2 cup mixed berries, 1 tbsp honey/maple syrup',
+        description: '150g coconut yogurt, 1/2 cup mixed berries, 1 tbsp maple syrup',
         prepTime: '2 minutes',
         difficulty: 'Very Easy',
         alternatives: ['Almond yogurt', 'Oat yogurt'],
@@ -855,6 +855,139 @@ const enMeals = {
       },
     ],
   },
+  // Not diets people choose: they fill in when allergies rule out a diet's own meals.
+  'safe-plant': {
+    breakfast: [
+      {
+        name: 'Quinoa Fruit Bowl',
+        description: '1 cup cooked quinoa, 1 banana, 1/2 cup mixed berries, 2 tbsp pumpkin seeds, maple syrup',
+        prepTime: '15 minutes',
+        difficulty: 'Easy',
+        alternatives: ['Rice porridge with fruit', 'Millet with apple'],
+      },
+      {
+        name: 'Sweet Potato & Avocado Plate',
+        description: '200g roasted sweet potato, 1/2 avocado, spinach, tomato, olive oil',
+        prepTime: '20 minutes',
+        difficulty: 'Easy',
+        alternatives: ['Potato hash with peppers', 'Mushrooms with avocado'],
+      },
+    ],
+    lunch: [
+      {
+        name: 'Black Bean Rice Bowl',
+        description: '1 cup black beans, 1 cup brown rice, corn, tomato, avocado, lime',
+        prepTime: '15 minutes',
+        difficulty: 'Easy',
+        alternatives: ['Lentil rice bowl', 'Kidney bean salad'],
+      },
+      {
+        name: 'Quinoa & Roasted Vegetable Salad',
+        description: '1.5 cups cooked quinoa, roasted zucchini and peppers, spinach, olives, olive oil, lemon',
+        prepTime: '20 minutes',
+        difficulty: 'Easy',
+        alternatives: ['Rice salad with vegetables', 'Potato salad with herbs'],
+      },
+    ],
+    dinner: [
+      {
+        name: 'Lentil & Vegetable Stew with Rice',
+        description: '1.5 cups cooked lentils, carrots, tomato, spinach, 1 cup brown rice, olive oil',
+        prepTime: '30 minutes',
+        difficulty: 'Easy',
+        alternatives: ['White bean stew', 'Vegetable stew with potatoes'],
+      },
+      {
+        name: 'Stuffed Peppers with Rice & Mushrooms',
+        description: '3 bell peppers, 1 cup brown rice, mushrooms, tomato, herbs, olive oil',
+        prepTime: '40 minutes',
+        difficulty: 'Medium',
+        alternatives: ['Stuffed zucchini', 'Mushroom risotto without cheese'],
+      },
+    ],
+    snack: [
+      {
+        name: 'Fruit with Pumpkin Seeds',
+        description: '1 apple or banana, 2 tbsp pumpkin seeds',
+        prepTime: '2 minutes',
+        difficulty: 'Very Easy',
+        alternatives: ['Dried apricots', 'Fresh fruit salad'],
+      },
+      {
+        name: 'Guacamole with Vegetable Sticks',
+        description: '1/2 avocado, lime, tomato, carrots, cucumber, bell peppers',
+        prepTime: '5 minutes',
+        difficulty: 'Very Easy',
+        alternatives: ['Olives with vegetables', 'Rice cakes with avocado'],
+      },
+    ],
+  },
+  'safe-low-carb': {
+    breakfast: [
+      {
+        name: 'Turkey & Avocado Skillet',
+        description: '150g ground turkey, 1/2 avocado, spinach, mushrooms, olive oil',
+        prepTime: '15 minutes',
+        difficulty: 'Easy',
+        alternatives: ['Chicken with vegetables', 'Turkey with zucchini'],
+      },
+      {
+        name: 'Mushroom & Spinach Plate with Avocado',
+        description: '200g sautéed mushrooms, spinach, tomato, 1/2 avocado, olive oil',
+        prepTime: '10 minutes',
+        difficulty: 'Easy',
+        alternatives: ['Zucchini hash', 'Cauliflower hash'],
+      },
+    ],
+    lunch: [
+      {
+        name: 'Grilled Chicken & Avocado Salad',
+        description: '150g grilled chicken breast, mixed greens, avocado, cucumber, olive oil, lemon',
+        prepTime: '15 minutes',
+        difficulty: 'Easy',
+        alternatives: ['Turkey with greens', 'Chicken with zucchini'],
+      },
+      {
+        name: 'Turkey & Zucchini Skillet',
+        description: '150g ground turkey, zucchini, tomato, herbs, olive oil',
+        prepTime: '20 minutes',
+        difficulty: 'Easy',
+        alternatives: ['Chicken with cauliflower', 'Turkey with cabbage'],
+      },
+    ],
+    dinner: [
+      {
+        name: 'Roast Chicken with Cauliflower',
+        description: '200g roast chicken, roasted cauliflower, broccoli, olive oil, herbs',
+        prepTime: '35 minutes',
+        difficulty: 'Easy',
+        alternatives: ['Turkey breast with greens', 'Chicken with mushrooms'],
+      },
+      {
+        name: 'Turkey Breast with Roasted Vegetables',
+        description: '200g turkey breast, roasted zucchini, mushrooms and peppers, olive oil',
+        prepTime: '30 minutes',
+        difficulty: 'Easy',
+        alternatives: ['Chicken thighs with broccoli', 'Turkey with asparagus'],
+      },
+    ],
+    snack: [
+      {
+        name: 'Avocado & Olive Plate',
+        description: '1/2 avocado, 10 olives, cucumber, olive oil',
+        prepTime: '5 minutes',
+        difficulty: 'Very Easy',
+        alternatives: ['Celery with guacamole', 'Cucumber with olives'],
+      },
+      {
+        name: 'Pumpkin Seeds & Cucumber',
+        description: '3 tbsp pumpkin seeds, cucumber slices, sea salt',
+        prepTime: '2 minutes',
+        difficulty: 'Very Easy',
+        alternatives: ['Sunflower seeds', 'Bell pepper strips'],
+      },
+    ],
+  },
 };
 
 const trMeals = {
@@ -1106,7 +1239,7 @@ const trMeals = {
     breakfast: [
       {
         name: 'Bitkisel Protein & Meyveli Yulaf Ezmesi',
-        description: '1 su bardağı yulaf, bitkisel protein tozu, karışık meyve, badem sütü, bal',
+        description: '1 su bardağı yulaf, bitkisel protein tozu, karışık meyve, badem sütü, akçaağaç şurubu',
         prepTime: '15 dakika',
         difficulty: 'Easy',
         alternatives: ['Smoothie kasesi', 'Tofu karışımı'],
@@ -1210,7 +1343,7 @@ const trMeals = {
       },
       {
         name: 'Meyveli Hindistan Cevizi Yoğurdu',
-        description: '150g hindistan cevizi yoğurdu, 1/2 su bardağı karışık meyve, 1 yemek kaşığı bal/akçaağaç şurubu',
+        description: '150g hindistan cevizi yoğurdu, 1/2 su bardağı karışık meyve, 1 yemek kaşığı akçaağaç şurubu',
         prepTime: '2 dakika',
         difficulty: 'Very Easy',
         alternatives: ['Badem yoğurdu', 'Yulaf yoğurdu'],
@@ -1709,6 +1842,138 @@ const trMeals = {
         prepTime: '0 dakika',
         difficulty: 'Very Easy',
         alternatives: ['Salam ve peynir', 'Prosciutto ve peynir'],
+      },
+    ],
+  },
+  'safe-plant': {
+    breakfast: [
+      {
+        name: 'Meyveli Kinoa Kasesi',
+        description: '1 su bardağı pişmiş kinoa, 1 muz, 1/2 su bardağı karışık meyve, 2 yemek kaşığı kabak çekirdeği, akçaağaç şurubu',
+        prepTime: '15 dakika',
+        difficulty: 'Easy',
+        alternatives: ['Meyveli pirinç lapası', 'Elmalı darı'],
+      },
+      {
+        name: 'Tatlı Patates & Avokado Tabağı',
+        description: '200g fırında tatlı patates, 1/2 avokado, ıspanak, domates, zeytinyağı',
+        prepTime: '20 dakika',
+        difficulty: 'Easy',
+        alternatives: ['Biberli patates kavurması', 'Avokadolu mantar'],
+      },
+    ],
+    lunch: [
+      {
+        name: 'Siyah Fasulyeli Pirinç Kasesi',
+        description: '1 su bardağı siyah fasulye, 1 su bardağı esmer pirinç, mısır, domates, avokado, misket limonu',
+        prepTime: '15 dakika',
+        difficulty: 'Easy',
+        alternatives: ['Mercimekli pirinç kasesi', 'Barbunya salatası'],
+      },
+      {
+        name: 'Fırın Sebzeli Kinoa Salatası',
+        description: '1.5 su bardağı pişmiş kinoa, fırında kabak ve biber, ıspanak, zeytin, zeytinyağı, limon',
+        prepTime: '20 dakika',
+        difficulty: 'Easy',
+        alternatives: ['Sebzeli pirinç salatası', 'Otlu patates salatası'],
+      },
+    ],
+    dinner: [
+      {
+        name: 'Pirinçli Mercimek & Sebze Yahnisi',
+        description: '1.5 su bardağı pişmiş mercimek, havuç, domates, ıspanak, 1 su bardağı esmer pirinç, zeytinyağı',
+        prepTime: '30 dakika',
+        difficulty: 'Easy',
+        alternatives: ['Kuru fasulye yahnisi', 'Patatesli sebze yahnisi'],
+      },
+      {
+        name: 'Pirinç & Mantarlı Biber Dolması',
+        description: '3 dolmalık biber, 1 su bardağı esmer pirinç, mantar, domates, otlar, zeytinyağı',
+        prepTime: '40 dakika',
+        difficulty: 'Medium',
+        alternatives: ['Kabak dolması', 'Mantarlı pilav'],
+      },
+    ],
+    snack: [
+      {
+        name: 'Kabak Çekirdekli Meyve',
+        description: '1 elma veya muz, 2 yemek kaşığı kabak çekirdeği',
+        prepTime: '2 dakika',
+        difficulty: 'Very Easy',
+        alternatives: ['Kuru kayısı', 'Taze meyve salatası'],
+      },
+      {
+        name: 'Sebze Çubuklu Guacamole',
+        description: '1/2 avokado, misket limonu, domates, havuç, salatalık, biber',
+        prepTime: '5 dakika',
+        difficulty: 'Very Easy',
+        alternatives: ['Zeytinli sebze tabağı', 'Avokadolu pirinç patlağı'],
+      },
+    ],
+  },
+  'safe-low-carb': {
+    breakfast: [
+      {
+        name: 'Avokadolu Hindi Tava',
+        description: '150g hindi kıyma, 1/2 avokado, ıspanak, mantar, zeytinyağı',
+        prepTime: '15 dakika',
+        difficulty: 'Easy',
+        alternatives: ['Sebzeli tavuk', 'Kabaklı hindi'],
+      },
+      {
+        name: 'Avokadolu Mantar & Ispanak Tabağı',
+        description: '200g sote mantar, ıspanak, domates, 1/2 avokado, zeytinyağı',
+        prepTime: '10 dakika',
+        difficulty: 'Easy',
+        alternatives: ['Kabak kavurması', 'Karnabahar kavurması'],
+      },
+    ],
+    lunch: [
+      {
+        name: 'Izgara Tavuk & Avokado Salatası',
+        description: '150g ızgara tavuk göğsü, karışık yeşillik, avokado, salatalık, zeytinyağı, limon',
+        prepTime: '15 dakika',
+        difficulty: 'Easy',
+        alternatives: ['Yeşillikli hindi', 'Kabaklı tavuk'],
+      },
+      {
+        name: 'Kabaklı Hindi Tava',
+        description: '150g hindi kıyma, kabak, domates, otlar, zeytinyağı',
+        prepTime: '20 dakika',
+        difficulty: 'Easy',
+        alternatives: ['Karnabaharlı tavuk', 'Lahanalı hindi'],
+      },
+    ],
+    dinner: [
+      {
+        name: 'Karnabaharlı Fırın Tavuk',
+        description: '200g fırında tavuk, fırında karnabahar, brokoli, zeytinyağı, otlar',
+        prepTime: '35 dakika',
+        difficulty: 'Easy',
+        alternatives: ['Yeşillikli hindi göğsü', 'Mantarlı tavuk'],
+      },
+      {
+        name: 'Fırın Sebzeli Hindi Göğsü',
+        description: '200g hindi göğsü, fırında kabak, mantar ve biber, zeytinyağı',
+        prepTime: '30 dakika',
+        difficulty: 'Easy',
+        alternatives: ['Brokolili tavuk budu', 'Kuşkonmazlı hindi'],
+      },
+    ],
+    snack: [
+      {
+        name: 'Avokado & Zeytin Tabağı',
+        description: '1/2 avokado, 10 zeytin, salatalık, zeytinyağı',
+        prepTime: '5 dakika',
+        difficulty: 'Very Easy',
+        alternatives: ['Guacamoleli kereviz', 'Zeytinli salatalık'],
+      },
+      {
+        name: 'Kabak Çekirdeği & Salatalık',
+        description: '3 yemek kaşığı kabak çekirdeği, salatalık dilimleri, deniz tuzu',
+        prepTime: '2 dakika',
+        difficulty: 'Very Easy',
+        alternatives: ['Ayçiçek çekirdeği', 'Biber dilimleri'],
       },
     ],
   },

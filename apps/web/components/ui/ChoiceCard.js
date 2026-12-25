@@ -5,7 +5,8 @@ export default function ChoiceCard({ value, selected, onSelect, icon, heading, d
     <button
       type="button"
       onClick={() => onSelect(value)}
-      aria-pressed={selected}
+      role="radio"
+      aria-checked={!!selected}
       className={`w-full text-left p-4 rounded-[14px] border-2 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
         selected
           ? 'border-accent bg-accent-wash dark:bg-accent/10'

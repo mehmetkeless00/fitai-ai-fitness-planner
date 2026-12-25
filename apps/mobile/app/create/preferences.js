@@ -121,6 +121,7 @@ export default function Step3() {
           value={formData.allergies}
           onChangeText={(v) => update({ allergies: v })}
         />
+        <Text className="text-xs text-ink-500 dark:text-slate-400 -mt-4">{c.allergiesHint}</Text>
 
         <Toggle
           label={c.language}
