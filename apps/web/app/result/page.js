@@ -131,13 +131,14 @@ export default function Result() {
             </p>
           </div>
 
-          {/* Tab bar */}
-          <div className="flex justify-center mb-8 overflow-x-auto pb-2 px-2">
+          {/* Centred with auto margins: justify-center would push the first tab
+              out of reach once the bar is wider than the screen. */}
+          <div className="flex mb-8 overflow-x-auto pb-2 px-2">
             <div
               role="tablist"
               ref={tabListRef}
               onKeyDown={handleTabKeyDown}
-              className="inline-flex gap-1 p-1 bg-canvas dark:bg-slate-800 border border-line dark:border-dark-border rounded-[14px]"
+              className="inline-flex shrink-0 mx-auto gap-1 p-1 bg-canvas dark:bg-slate-800 border border-line dark:border-dark-border rounded-[14px]"
             >
               {tabs.map(({ key, label }) => (
                 <button

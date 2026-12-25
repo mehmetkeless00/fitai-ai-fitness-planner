@@ -1627,6 +1627,24 @@ function generateRiskFlags(frequency, dailyCalories, tdee, age, fitnessGoal) {
   return flags.length > 0 ? flags : ['✅ Plan looks sustainable!'];
 }
 
+// Turkish entries are stems, because endings change the last letter:
+// "ekmek" → "ekmeği", "yoğurt" → "yoğurdu". The first match wins, so narrower
+// groups come first ("kabak çekirdeği" is a seed, "badem sütü" is a nut milk).
+const GROCERY_CATEGORIES = [
+  ['Vegetables', /lettuce|marul|green beans|taze fasulye|veggies/],
+  ['Nuts & Seeds', /\bnuts?\b|seed|almond|walnut|cashew|pecan|macadamia|peanut|tahini|fıstı|badem|tohum|çekirde|ceviz(?!i)|kaju|pekan|kuruyemiş|tahin/],
+  ['Proteins', /chicken|beef|turkey|pork|fish|salmon|tuna|shrimp|lamb|steak|ribeye|bacon|sausage|pepperoni|sea bass|\begg|tofu|tempeh|lentil|chickpea|beans?\b|tavuk|dana|hindi(?!stan)|domuz|balı[kğ]|somon|karides|kuzu|biftek|bekon|sosis|levrek|yumurta|nohut|mercime|siyah fasulye/],
+  ['Oils & Dairy', /\boils?\b|butter|cheese|yogurt|\bmilk|cream|feta|mozzarella|parmesan|ghee|yağ(?!sız)|peynir|yoğur|krema|süt/],
+  ['Grains & Carbs', /rice|pasta|bread|toast|\boat|quinoa|tortilla|granola|wrap|flour|farro|cracker|pirin|makarna|ekme|yulaf|kinoa|dürüm|\bunu?\b|kraker/],
+  ['Fruits', /berr|apple|banana|orange|lemon|lime|mango|dates|figs?\b|raisin|avocado|fruit|meyve|elma|muz|mersini|ahududu|incir|hurma|portakal|limon|kızılcık|üzüm|avokado/],
+  ['Vegetables', /broccoli|spinach|vegetable|carrot|lettuce|tomato|mushroom|zucchini|pepper|onion|celery|cucumber|asparagus|cabbage|cauliflower|potato|greens|sprout|\bcorn\b|brokoli|ıspana|sebze|havu|marul|karnabahar|kaba[kğ]|mantar|domates|biber|soğan|kereviz|salatalı|kuşkonmaz|lahana|patates|yeşillik|mısır|fasulye/],
+];
+
+function getGroceryCategory(item) {
+  const text = item.toLocaleLowerCase('tr');
+  return GROCERY_CATEGORIES.find(([, pattern]) => pattern.test(text))?.[0] || 'Other';
+}
+
 function generateGroceryList(mealPlan) {
   const ingredients = {};
 
@@ -1636,51 +1654,7 @@ function generateGroceryList(mealPlan) {
       const words = description.split(',').map((w) => w.trim());
 
       words.forEach((item) => {
-        const i = item.toLowerCase();
-        let category = 'Other';
-        if (
-          i.includes('chicken') || i.includes('beef') || i.includes('turkey') ||
-          i.includes('pork') || i.includes('fish') || i.includes('salmon') || i.includes('egg') ||
-          i.includes('tavuk') || i.includes('dana') || i.includes('hindi') ||
-          i.includes('domuz') || i.includes('balık') || i.includes('somon') ||
-          i.includes('yumurta') || i.includes('tofu') || i.includes('tempeh') ||
-          i.includes('nohut') || i.includes('mercimek') || i.includes('karides') || i.includes('kuzu')
-        ) {
-          category = 'Proteins';
-        } else if (
-          i.includes('rice') || i.includes('pasta') || i.includes('bread') || i.includes('oat') ||
-          i.includes('pirinç') || i.includes('makarna') || i.includes('ekmek') ||
-          i.includes('yulaf') || i.includes('kinoa') || i.includes('tortilla') || i.includes('granola')
-        ) {
-          category = 'Grains & Carbs';
-        } else if (
-          i.includes('broccoli') || i.includes('spinach') || i.includes('vegetable') ||
-          i.includes('carrot') || i.includes('lettuce') ||
-          i.includes('brokoli') || i.includes('ıspanak') || i.includes('sebze') ||
-          i.includes('havuç') || i.includes('marul') || i.includes('karnabahar') ||
-          i.includes('kabak') || i.includes('mantar') || i.includes('domates')
-        ) {
-          category = 'Vegetables';
-        } else if (
-          i.includes('berry') || i.includes('apple') || i.includes('banana') ||
-          i.includes('meyve') || i.includes('elma') || i.includes('muz') ||
-          i.includes('mersini') || i.includes('incir') || i.includes('hurma') ||
-          i.includes('mango') || i.includes('portakal')
-        ) {
-          category = 'Fruits';
-        } else if (
-          i.includes('oil') || i.includes('butter') || i.includes('cheese') ||
-          i.includes('yağ') || i.includes('tereyağ') || i.includes('peynir') ||
-          i.includes('yoğurt') || i.includes('krem')
-        ) {
-          category = 'Oils & Dairy';
-        } else if (
-          i.includes('nut') || i.includes('seed') || i.includes('almond') ||
-          i.includes('fıstık') || i.includes('badem') || i.includes('tohum') ||
-          i.includes('ceviz') || i.includes('kaju')
-        ) {
-          category = 'Nuts & Seeds';
-        }
+        const category = getGroceryCategory(item);
 
         if (!ingredients[category]) ingredients[category] = [];
         if (!ingredients[category].includes(item) && item.length > 2) {

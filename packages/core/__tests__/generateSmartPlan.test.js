@@ -160,6 +160,24 @@ describe('Performance plan day titles', () => {
   });
 });
 
+describe('Grocery list groups', () => {
+  const categoryOf = (description, lang) => {
+    const plan = { lang: lang === 'en' ? 'tr' : 'en', mealPlan: [{ day: 'Monday', meals: { lunch: { description } } }] };
+    return Object.keys(translateMealPlan(plan, lang).groceryList)[0];
+  };
+
+  it.each([
+    ['150g Yunan yoğurdu', 'Oils & Dairy'], ['2 dilim tam tahıl ekmeği', 'Grains & Carbs'], ['kabak çekirdeği', 'Nuts & Seeds'],
+    ['kabak', 'Vegetables'], ['120g yağsız dana kıyma', 'Proteins'], ['Tereyağı marulu sarması', 'Vegetables'],
+    ['hindistan cevizi yağı', 'Oils & Dairy'], ['100g ton balığı (yağda)', 'Proteins'], ['30g pepperoni', 'Proteins'],
+  ])('tr: %s → %s', (item, category) => expect(categoryOf(item, 'tr')).toBe(category));
+
+  it.each([
+    ['1.5 cups Greek yogurt', 'Oils & Dairy'], ['almond milk', 'Nuts & Seeds'], ['veggies', 'Vegetables'],
+    ['3 large eggs', 'Proteins'], ['steamed green beans', 'Vegetables'], ['1 oz pepperoni', 'Proteins'],
+  ])('en: %s → %s', (item, category) => expect(categoryOf(item, 'en')).toBe(category));
+});
+
 describe('Meal timing follows the training days', () => {
   it.each(['general-fitness', 'endurance', 'flexibility', 'performance'])('%s: workout snacks fall on training days only (regression: 3 days/week marked 5)', (fitnessGoal) => {
     for (const frequency of [3, 4, 5, 6, 7]) {

@@ -47,6 +47,7 @@ export default function NutritionSummary({ plan }) {
   };
 
   const recoveryColor = getRecoveryColor(recoveryScore ?? 75);
+  const hasWarnings = plan.riskFlags?.some((flag) => !flag.startsWith('✅'));
 
   return (
     <div className="space-y-4">
@@ -147,12 +148,12 @@ export default function NutritionSummary({ plan }) {
       )}
 
       {plan.riskFlags && plan.riskFlags.length > 0 && (
-        <Card className="bg-[#FDECEA] dark:bg-red-900/20 border-semantic-danger/20">
-          <h3 className="font-semibold text-semantic-danger mb-3">{s.importantNotes}</h3>
+        <Card className={hasWarnings ? 'bg-[#FDECEA] dark:bg-red-900/20 border-semantic-danger/20' : ''}>
+          <h3 className={`font-semibold mb-3 ${hasWarnings ? 'text-semantic-danger' : 'text-accent-600 dark:text-accent'}`}>{s.importantNotes}</h3>
           <ul className="space-y-2">
             {plan.riskFlags.map((flag, idx) => (
               <li key={idx} className="text-sm text-ink-700 dark:text-slate-200 flex items-start gap-2">
-                <span className="text-semantic-danger mt-0.5 flex-shrink-0">•</span>
+                <span className={`mt-0.5 flex-shrink-0 ${hasWarnings ? 'text-semantic-danger' : 'text-accent'}`}>•</span>
                 <span>{m.riskFlags[flag] || flag}</span>
               </li>
             ))}
