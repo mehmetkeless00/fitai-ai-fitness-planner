@@ -27,6 +27,7 @@ const videos = {
     poster: require('../../../packages/core/media/deadlift.jpg'),
   },
   'pull-up': {
+    source: require('../../../packages/core/media/pull-up.mp4'),
     poster: require('../../../packages/core/media/pull-up.jpg'),
   },
   'goblet-squat': {
@@ -90,6 +91,7 @@ const videos = {
     poster: require('../../../packages/core/media/leg-press.jpg'),
   },
   'leg-extension': {
+    source: require('../../../packages/core/media/leg-extension.mp4'),
     poster: require('../../../packages/core/media/leg-extension.jpg'),
   },
   'lying-leg-curl': {
@@ -153,6 +155,7 @@ const videos = {
     poster: require('../../../packages/core/media/skull-crusher.jpg'),
   },
   'incline-dumbbell-press': {
+    source: require('../../../packages/core/media/incline-dumbbell-press.mp4'),
     poster: require('../../../packages/core/media/incline-dumbbell-press.jpg'),
   },
   'running': {

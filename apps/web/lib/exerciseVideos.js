@@ -27,6 +27,7 @@ const videos = {
     poster: new URL('../../../packages/core/media/deadlift.jpg', import.meta.url).href,
   },
   'pull-up': {
+    src: new URL('../../../packages/core/media/pull-up.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/pull-up.jpg', import.meta.url).href,
   },
   'goblet-squat': {
@@ -90,6 +91,7 @@ const videos = {
     poster: new URL('../../../packages/core/media/leg-press.jpg', import.meta.url).href,
   },
   'leg-extension': {
+    src: new URL('../../../packages/core/media/leg-extension.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/leg-extension.jpg', import.meta.url).href,
   },
   'lying-leg-curl': {
@@ -153,6 +155,7 @@ const videos = {
     poster: new URL('../../../packages/core/media/skull-crusher.jpg', import.meta.url).href,
   },
   'incline-dumbbell-press': {
+    src: new URL('../../../packages/core/media/incline-dumbbell-press.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/incline-dumbbell-press.jpg', import.meta.url).href,
   },
   'running': {
