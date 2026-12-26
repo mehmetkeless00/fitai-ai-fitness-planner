@@ -49,6 +49,7 @@ const videos = {
     poster: new URL('../../../packages/core/media/incline-bench-press.jpg', import.meta.url).href,
   },
   'dumbbell-bench-press': {
+    src: new URL('../../../packages/core/media/dumbbell-bench-press.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/dumbbell-bench-press.jpg', import.meta.url).href,
   },
   'dumbbell-fly': {
@@ -64,6 +65,7 @@ const videos = {
     poster: new URL('../../../packages/core/media/lat-pulldown.jpg', import.meta.url).href,
   },
   'one-arm-row': {
+    src: new URL('../../../packages/core/media/one-arm-row.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/one-arm-row.jpg', import.meta.url).href,
   },
   'seated-cable-row': {
@@ -88,6 +90,7 @@ const videos = {
     poster: new URL('../../../packages/core/media/lunge.jpg', import.meta.url).href,
   },
   'leg-press': {
+    src: new URL('../../../packages/core/media/leg-press.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/leg-press.jpg', import.meta.url).href,
   },
   'leg-extension': {
@@ -140,6 +143,7 @@ const videos = {
     poster: new URL('../../../packages/core/media/crunch.jpg', import.meta.url).href,
   },
   'ab-wheel': {
+    src: new URL('../../../packages/core/media/ab-wheel.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/ab-wheel.jpg', import.meta.url).href,
   },
   'hanging-leg-raise': {

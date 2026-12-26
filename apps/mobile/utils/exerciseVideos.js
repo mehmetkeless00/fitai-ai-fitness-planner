@@ -49,6 +49,7 @@ const videos = {
     poster: require('../../../packages/core/media/incline-bench-press.jpg'),
   },
   'dumbbell-bench-press': {
+    source: require('../../../packages/core/media/dumbbell-bench-press.mp4'),
     poster: require('../../../packages/core/media/dumbbell-bench-press.jpg'),
   },
   'dumbbell-fly': {
@@ -64,6 +65,7 @@ const videos = {
     poster: require('../../../packages/core/media/lat-pulldown.jpg'),
   },
   'one-arm-row': {
+    source: require('../../../packages/core/media/one-arm-row.mp4'),
     poster: require('../../../packages/core/media/one-arm-row.jpg'),
   },
   'seated-cable-row': {
@@ -88,6 +90,7 @@ const videos = {
     poster: require('../../../packages/core/media/lunge.jpg'),
   },
   'leg-press': {
+    source: require('../../../packages/core/media/leg-press.mp4'),
     poster: require('../../../packages/core/media/leg-press.jpg'),
   },
   'leg-extension': {
@@ -140,6 +143,7 @@ const videos = {
     poster: require('../../../packages/core/media/crunch.jpg'),
   },
   'ab-wheel': {
+    source: require('../../../packages/core/media/ab-wheel.mp4'),
     poster: require('../../../packages/core/media/ab-wheel.jpg'),
   },
   'hanging-leg-raise': {
