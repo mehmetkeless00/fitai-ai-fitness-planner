@@ -4,10 +4,11 @@ import { useEffect, useState } from 'react';
 import Card from '../../ui/Card';
 import EnergyRing from '../../ui/EnergyRing';
 import MacroBar from '../../ui/MacroBar';
+import ShoppingList from './ShoppingList';
 import { useLanguage } from '@/components/layout/LanguageProvider';
 import { blendRecoveryScore, listCheckins } from '@fitflow/core';
 
-export default function NutritionSummary({ plan }) {
+export default function NutritionSummary({ plan, onPlanChange }) {
   const { lang, t } = useLanguage();
   const s = t.nutritionSummary;
   const m = t.maps;
@@ -162,34 +163,7 @@ export default function NutritionSummary({ plan }) {
       )}
 
       {plan.groceryList && Object.keys(plan.groceryList).length > 0 && (
-        <Card>
-          <h3 className="font-semibold text-accent-600 dark:text-accent mb-3">{s.shoppingList}</h3>
-          <div className="space-y-3">
-            {Object.entries(plan.groceryList).map(([category, items]) => (
-              <div key={category}>
-                <p className="text-xs font-semibold text-accent-600 dark:text-accent mb-1.5">
-                  {m.groceryCategories[category] || category}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {items.slice(0, 5).map((item, idx) => (
-                    <span
-                      key={idx}
-                      className="text-xs bg-accent-wash dark:bg-accent/10 text-accent-600 dark:text-accent border border-accent/20 px-2 py-1 rounded-[6px]"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                  {items.length > 5 && (
-                    <span className="text-xs text-ink-500 dark:text-slate-400 px-2 py-1">
-                      +{items.length - 5} {s.more}
-                    </span>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="text-xs text-ink-500 dark:text-slate-400 mt-3">{s.shoppingTip}</p>
-        </Card>
+        <ShoppingList plan={plan} onPlanChange={onPlanChange} />
       )}
     </div>
   );

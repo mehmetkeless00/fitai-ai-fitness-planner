@@ -19,18 +19,18 @@ export default function HomeFooter() {
             </div>
             <span className="font-display font-bold text-[14px] text-ink-900 dark:text-white">FitFlow</span>
             <span className="text-[13px] text-ink-300 dark:text-slate-600">
-              · Web Design System · v1.0 · {new Date().getFullYear()}
+              · v1.0
             </span>
           </div>
 
           {/* Links */}
           <div className="flex items-center gap-4 text-[13px] text-ink-500">
             <Link href="/privacy" className="hover:text-ink-900 transition-colors">
-              Privacy Policy
+              {t.footer.privacy}
             </Link>
             <span className="text-line dark:text-dark-border">·</span>
             <a href="mailto:support@fitflow.app" className="hover:text-ink-900 transition-colors">
-              Contact
+              {t.footer.contact}
             </a>
             <span className="text-line dark:text-dark-border">·</span>
             <span className="text-ink-300 text-[12px]">

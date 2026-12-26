@@ -1,5 +1,5 @@
 import { jsPDF } from 'jspdf';
-import { translations } from '@fitflow/core';
+import { getExerciseVolume, translations } from '@fitflow/core';
 
 // Looks up the display label for an enum value (e.g. 'lose-weight' -> 'Kilo Ver')
 // from the translated option lists. Falls back to the raw value.
@@ -167,7 +167,7 @@ export async function generatePlanPDF(planData, lang = 'en') {
         doc.setFontSize(10);
         doc.setTextColor(...colors.text);
         setFont('normal');
-        doc.text(`• ${exercise.name} — ${exercise.sets}x${exercise.reps}`, 30, yPosition);
+        doc.text(`• ${exercise.name} — ${getExerciseVolume(exercise, lang).text}`, 30, yPosition);
         yPosition += 5;
       });
     } else {
@@ -208,7 +208,7 @@ export async function generatePlanPDF(planData, lang = 'en') {
           const p = meal.macros?.protein ?? meal.protein ?? 0;
           const c = meal.macros?.carbs ?? meal.carbs ?? 0;
           const f = meal.macros?.fat ?? meal.fat ?? 0;
-          mealText = `${meal.name || '-'} (${meal.calories || 0} kcal, P:${p}g C:${c}g F:${f}g)`;
+          mealText = `${meal.name || '-'} (${meal.calories || 0} kcal, ${L.protein.charAt(0)}:${p}g ${L.carbs.charAt(0)}:${c}g ${L.fat.charAt(0)}:${f}g)`;
         } else {
           mealText = '-';
         }
@@ -252,7 +252,9 @@ export async function generatePlanPDF(planData, lang = 'en') {
   }
 
   // ---- Footer ----
-  checkPageBreak(18);
+  checkPageBreak(40);
+  yPosition += 5;
+  addWrappedText(`${t.result.disclaimerLabel}: ${t.result.disclaimer}`, 20, pageWidth - 40, 9, colors.mutedText);
   yPosition += 5;
   doc.setFontSize(9);
   doc.setTextColor(...colors.mutedText);

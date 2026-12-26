@@ -47,7 +47,12 @@ export default function Step1() {
 
   return (
     <SafeAreaView className="flex-1 bg-canvas dark:bg-slate-900">
-      <ScrollView className="flex-1" contentContainerClassName="px-6 py-8 gap-6">
+      <ScrollView
+        className="flex-1"
+        contentContainerClassName="px-6 py-8 gap-6"
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
+      >
         <StepStrip current={1} total={3} />
         <View>
           <Text className="text-2xl font-bold text-slate-900 dark:text-white">{c.step1Title}</Text>

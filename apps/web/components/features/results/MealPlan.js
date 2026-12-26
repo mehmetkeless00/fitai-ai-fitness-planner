@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Card from '../../ui/Card';
 import { useLanguage } from '@/components/layout/LanguageProvider';
-import { getMealOptions } from '@fitflow/core';
+import { swapMeal } from '@fitflow/core';
 
 export default function MealPlan({ plan, onPlanChange }) {
   const [expandedDay, setExpandedDay] = useState(0);
@@ -11,28 +11,7 @@ export default function MealPlan({ plan, onPlanChange }) {
   const { t, lang } = useLanguage();
   const s = t.mealPlan;
   const m = t.maps;
-
-  const swapMeal = (dayIdx, mealType) => {
-    if (!onPlanChange) return;
-    const options = getMealOptions(plan.dietaryPreference, plan.allergies || '', lang)[mealType] || [];
-    const current = plan.mealPlan[dayIdx].meals[mealType];
-    const pool = options.filter((o) => o.name !== current.name);
-    if (pool.length === 0) return;
-
-    const pick = pool[Math.floor(Math.random() * pool.length)];
-    const next = JSON.parse(JSON.stringify(plan));
-    next.mealPlan[dayIdx].meals[mealType] = {
-      ...current,
-      name: pick.name,
-      description: pick.description,
-      _srcIdx: pick._srcIdx,
-      _srcDiet: pick._srcDiet,
-      prepTime: pick.prepTime || current.prepTime,
-      difficulty: pick.difficulty || 'Easy',
-      alternatives: pick.alternatives || [],
-    };
-    onPlanChange(next);
-  };
+  const { protein, carbs, fat } = t.nutritionSummary;
 
   if (!plan || !plan.mealPlan) {
     return <div className="text-center text-ink-500 dark:text-slate-400 py-8">{s.loading}</div>;
@@ -63,6 +42,7 @@ export default function MealPlan({ plan, onPlanChange }) {
 
   return (
     <div className="space-y-4">
+      <p className="text-sm text-ink-500 dark:text-slate-400">{s.targetNote}</p>
       {plan.mealPlan.map((dayPlan, dayIdx) => (
         <Card
           key={dayIdx}
@@ -114,11 +94,11 @@ export default function MealPlan({ plan, onPlanChange }) {
                     {meal.macros && (
                       <div className="bg-canvas dark:bg-slate-700/60 rounded-[8px] p-2 space-y-1.5">
                         <div className="flex justify-between text-xs">
-                          <span className="text-ink-500 dark:text-slate-400 font-medium">P</span>
+                          <span className="text-ink-500 dark:text-slate-400 font-medium" title={protein}>{protein.charAt(0)}</span>
                           <span className="font-semibold text-[#14C06A] tabular-nums">{meal.macros.protein}g</span>
-                          <span className="text-ink-500 dark:text-slate-400 font-medium">C</span>
+                          <span className="text-ink-500 dark:text-slate-400 font-medium" title={carbs}>{carbs.charAt(0)}</span>
                           <span className="font-semibold text-[#9A6000] dark:text-amber-300 tabular-nums">{meal.macros.carbs}g</span>
-                          <span className="text-ink-500 dark:text-slate-400 font-medium">F</span>
+                          <span className="text-ink-500 dark:text-slate-400 font-medium" title={fat}>{fat.charAt(0)}</span>
                           <span className="font-semibold text-[#7C8CFF] tabular-nums">{meal.macros.fat}g</span>
                         </div>
                         <div className="w-full bg-line dark:bg-slate-600 rounded-full h-1 overflow-hidden flex gap-0.5">
@@ -155,7 +135,7 @@ export default function MealPlan({ plan, onPlanChange }) {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          swapMeal(dayIdx, mealType);
+                          onPlanChange(swapMeal(plan, dayIdx, mealType, lang));
                         }}
                         className="text-xs text-accent-600 dark:text-accent hover:text-accent transition-colors font-medium"
                       >

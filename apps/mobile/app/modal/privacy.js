@@ -6,7 +6,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 const POLICY = {
   en: {
     title: 'Privacy Policy',
-    effective: 'Effective: June 2025',
+    effective: 'Effective: December 2026',
     sections: [
       {
         heading: 'Overview',
@@ -14,7 +14,7 @@ const POLICY = {
       },
       {
         heading: 'Data We Store (On-Device Only)',
-        body: 'FitFlow stores the following data locally using your device\'s secure storage:\n\n• Personal profile (age, weight, height, fitness goal)\n• Generated workout and meal plans\n• Daily check-in logs (weight, workouts completed)\n• App preferences (language, units, notification settings)\n\nThis data never leaves your device unless you explicitly use the optional Cloud Sync feature (coming soon).',
+        body: 'FitFlow stores the following data in the app\'s own storage on your device:\n\n• Personal profile (age, weight, height, fitness goal)\n• Generated workout and meal plans\n• Daily check-in logs (weight, workouts completed)\n• App preferences (language, units, notification settings)\n\nThis data never leaves your device unless you explicitly use the optional Cloud Sync feature (coming soon).',
       },
       {
         heading: 'Data We Do Not Collect',
@@ -44,7 +44,7 @@ const POLICY = {
   },
   tr: {
     title: 'Gizlilik Politikası',
-    effective: 'Geçerlilik: Haziran 2025',
+    effective: 'Geçerlilik: Aralık 2026',
     sections: [
       {
         heading: 'Genel Bakış',
@@ -52,7 +52,7 @@ const POLICY = {
       },
       {
         heading: 'Sakladığımız Veriler (Yalnızca Cihazda)',
-        body: 'FitFlow aşağıdaki verileri cihazınızın güvenli depolama alanında yerel olarak saklar:\n\n• Kişisel profil (yaş, kilo, boy, fitness hedefi)\n• Oluşturulan antrenman ve beslenme planları\n• Günlük takip kayıtları (kilo, tamamlanan antrenmanlar)\n• Uygulama tercihleri (dil, birimler, bildirim ayarları)\n\nİsteğe bağlı Bulut Senkronizasyonunu (yakında) açıkça kullanmadığınız sürece bu veriler cihazınızdan çıkmaz.',
+        body: 'FitFlow aşağıdaki verileri cihazınızda, uygulamanın kendi depolama alanında saklar:\n\n• Kişisel profil (yaş, kilo, boy, fitness hedefi)\n• Oluşturulan antrenman ve beslenme planları\n• Günlük takip kayıtları (kilo, tamamlanan antrenmanlar)\n• Uygulama tercihleri (dil, birimler, bildirim ayarları)\n\nİsteğe bağlı Bulut Senkronizasyonunu (yakında) açıkça kullanmadığınız sürece bu veriler cihazınızdan çıkmaz.',
       },
       {
         heading: 'Toplamadığımız Veriler',

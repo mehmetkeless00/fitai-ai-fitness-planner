@@ -38,12 +38,16 @@ export default function Step2() {
     { value: 'lose-weight', label: c.loseWeight },
     { value: 'build-muscle', label: c.buildMuscle },
     { value: 'maintenance', label: c.maintain },
+    { value: 'endurance', label: c.endurance },
+    { value: 'flexibility', label: c.flexibility },
+    { value: 'performance', label: c.performance },
   ].filter((opt) => isGoalAllowed(opt.value, formData.age));
 
   const experienceOptions = [
     { value: 'beginner', label: c.beginner },
     { value: 'intermediate', label: c.intermediate },
     { value: 'advanced', label: c.advanced },
+    { value: 'elite', label: c.elite },
   ];
 
   const freqOptions = [3, 4, 5, 6, 7].map((n) => ({ value: n, label: String(n) }));

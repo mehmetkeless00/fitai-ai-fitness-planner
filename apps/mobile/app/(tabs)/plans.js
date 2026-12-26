@@ -8,6 +8,7 @@ import { listPlans, deletePlan, renamePlan } from '@fitflow/core';
 import { usePlan } from '../../hooks/usePlan';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { formatDate } from '../../utils/formatDate';
+import { goalLabel } from '../../utils/goalLabel';
 
 function RenameModal({ visible, currentName, onSave, onCancel, pl }) {
   const [name, setName] = useState(currentName || '');
@@ -73,7 +74,7 @@ function RenameModal({ visible, currentName, onSave, onCancel, pl }) {
 
 export default function PlansTab() {
   const router = useRouter();
-  const { plan: activePlan, activatePlan } = usePlan();
+  const { plan: activePlan, activatePlan, refreshPlan } = usePlan();
   const { t, lang } = useLanguage();
   const pl = t.plans;
 
@@ -81,11 +82,13 @@ export default function PlansTab() {
   const [plans, setPlans] = useState([]);
   const [renameTarget, setRenameTarget] = useState(null);
 
-  function refresh() {
+  // Deleting the active plan hands the role to another one, so both change together.
+  const refresh = useCallback(() => {
     setPlans(listPlans());
-  }
+    refreshPlan();
+  }, [refreshPlan]);
 
-  useFocusEffect(useCallback(() => { refresh(); }, []));
+  useFocusEffect(refresh);
 
   function handleActivate(id) {
     activatePlan(id);
@@ -109,7 +112,7 @@ export default function PlansTab() {
   }
 
   function confirmDelete(id, name) {
-    Alert.alert(pl.deleteConfirmTitle, `"${name}" ${pl.deleteConfirmMsg}`, [
+    Alert.alert(pl.deleteConfirmTitle, `"${name || pl.unnamed}" ${pl.deleteConfirmMsg}`, [
       { text: pl.cancel, style: 'cancel' },
       {
         text: pl.delete,
@@ -208,9 +211,9 @@ export default function PlansTab() {
                       <Text className="text-xs text-ink-300 dark:text-slate-500">
                         {pl.created} {formatDate(item.createdAt, lang)}
                       </Text>
-                      {item.data?.goal && (
+                      {item.data?.fitnessGoal && (
                         <View className="px-1.5 py-0.5 rounded-full bg-canvas dark:bg-slate-700">
-                          <Text className="text-xs text-ink-300 dark:text-slate-400">{item.data.goal}</Text>
+                          <Text className="text-xs text-ink-300 dark:text-slate-400">{goalLabel(item.data.fitnessGoal, t)}</Text>
                         </View>
                       )}
                     </View>

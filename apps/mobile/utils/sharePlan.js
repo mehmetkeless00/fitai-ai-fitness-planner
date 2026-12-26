@@ -1,6 +1,6 @@
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
-import { translations, translateMealPlan } from '@fitflow/core';
+import { getExerciseVolume, translations, translateMealPlan } from '@fitflow/core';
 import { formatDate } from './formatDate';
 
 const GOAL_LABELS = {
@@ -37,7 +37,7 @@ function buildHTML(plan, lang) {
     const isRest = !day.exercises || day.exercises.length === 0;
     const exerciseList = isRest
       ? `<em>${pdf.restDay}</em>`
-      : day.exercises.map((ex) => `${ex.name} — ${ex.sets}×${ex.reps}`).join('<br>');
+      : day.exercises.map((ex) => `${ex.name} — ${getExerciseVolume(ex, lang).text}`).join('<br>');
     return `<tr>
       <td style="min-width:90px"><b>${dayLabel}</b><br><small style="color:#64748b">${focusLabel}</small></td>
       <td>${exerciseList}</td>

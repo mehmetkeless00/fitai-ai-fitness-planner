@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { View, Text, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { getExerciseVolume } from '@fitflow/core';
 import Card from '../ui/Card';
 
 const REST_FOCUSES = new Set([
@@ -10,7 +11,7 @@ const REST_FOCUSES = new Set([
   'Complete Rest',
 ]);
 
-export default function WorkoutDay({ day, t, maps, onExercisePress, isToday, defaultOpen }) {
+export default function WorkoutDay({ day, t, maps, lang, onExercisePress, onSwap, isToday, defaultOpen }) {
   const [open, setOpen] = useState(() => defaultOpen ?? !!isToday);
   const isRest = !day.exercises || day.exercises.length === 0;
   const isRestType = REST_FOCUSES.has(day.focus);
@@ -54,23 +55,38 @@ export default function WorkoutDay({ day, t, maps, onExercisePress, isToday, def
 
       {open && !isRest && (
         <View className="mt-3 gap-2">
-          {day.exercises.map((ex, i) => (
-            <Pressable
-              key={i}
-              onPress={() => onExercisePress && onExercisePress(ex)}
-              className="bg-canvas dark:bg-slate-700 rounded-[11px] px-3 py-2.5 flex-row items-center justify-between active:opacity-80"
-              accessibilityRole="button"
-              accessibilityLabel={ex.name}
-            >
-              <View className="flex-1 mr-2">
-                <Text className="text-sm font-semibold text-ink-900 dark:text-white">{ex.name}</Text>
-                <Text className="text-sm text-ink-500 dark:text-slate-400 mt-0.5">
-                  {ex.sets} {t.sets} × {ex.reps} {t.reps}
-                </Text>
+          {day.exercises.map((ex, i) => {
+            const volume = getExerciseVolume(ex, lang);
+            return (
+              <View key={i} className="bg-canvas dark:bg-slate-700 rounded-[11px] flex-row items-center">
+                <Pressable
+                  onPress={() => onExercisePress(ex)}
+                  className="flex-1 pl-3 pr-2 py-2.5 flex-row items-center justify-between active:opacity-80"
+                  accessibilityRole="button"
+                  accessibilityLabel={ex.name}
+                >
+                  <View className="flex-1 mr-2">
+                    <Text className="text-sm font-semibold text-ink-900 dark:text-white">{ex.name}</Text>
+                    <Text className="text-sm text-ink-500 dark:text-slate-400 mt-0.5">
+                      {volume.timed ? volume.text : `${ex.sets} ${t.sets} × ${ex.reps} ${t.reps}`}
+                    </Text>
+                  </View>
+                  <Ionicons name="chevron-forward" size={14} color="#CBD5E1" />
+                </Pressable>
+                {ex.alternatives?.length > 0 && (
+                  <Pressable
+                    onPress={() => onSwap(day, i)}
+                    className="items-center justify-center active:opacity-60"
+                    style={{ width: 44, height: 44 }}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${t.swap}: ${ex.name}`}
+                  >
+                    <Ionicons name="swap-horizontal" size={18} color="#14C06A" />
+                  </Pressable>
+                )}
               </View>
-              <Ionicons name="chevron-forward" size={14} color="#CBD5E1" />
-            </Pressable>
-          ))}
+            );
+          })}
         </View>
       )}
     </Card>

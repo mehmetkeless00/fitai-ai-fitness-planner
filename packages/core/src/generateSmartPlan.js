@@ -7,7 +7,7 @@
 
 import { getPlanStrings } from './planStrings.js';
 import { createAllergenCheck } from './allergens.js';
-import { toDateKey, daysAgoKey } from './dates.js';
+import { toDateKey, daysAgoKey, parseDateKey } from './dates.js';
 
 // Below this, a plan needs medical supervision, so neither the generator nor an
 // adjustment may go lower, whatever the goal's deficit works out to.
@@ -42,7 +42,7 @@ export function generateSmartPlan(userProfile) {
   const tdee = Math.round(bmr * activityFactor);
   const { dailyCalories: goalCalories, goal } = adjustForGoal(tdee, fitnessGoal);
   const dailyCalories = Math.max(MIN_DAILY_CALORIES, goalCalories);
-  const macros = calculateMacros(dailyCalories, fitnessGoal, weight);
+  const macros = calculateMacros(dailyCalories, fitnessGoal, weight, dietaryPreference);
 
   const workoutPlan = generateWorkoutPlan(experience, frequency, fitnessGoal);
   const mealPlan = generateMealPlan(dailyCalories, macros, dietaryPreference, allergies, workoutPlan, lang);
@@ -115,7 +115,14 @@ function adjustForGoal(tdee, goal) {
   }
 }
 
-function calculateMacros(calories, goal, weight) {
+// Diets that are defined by their carbs. Keto also has an absolute limit,
+// because a share of a high calorie target would be too much for ketosis.
+const DIET_CARBS = {
+  keto: { share: 0.08, maxGrams: 50 },
+  'low-carb': { share: 0.25, maxGrams: Infinity },
+};
+
+function calculateMacros(calories, goal, weight, dietaryPreference) {
   let proteinPercentage, carbPercentage, fatPercentage;
 
   if (goal === 'build-muscle') {
@@ -149,6 +156,11 @@ function calculateMacros(calories, goal, weight) {
   if (proteinPercentage > maxProteinPercentage) {
     carbPercentage += proteinPercentage - maxProteinPercentage;
     proteinPercentage = maxProteinPercentage;
+  }
+
+  const dietCarbs = DIET_CARBS[dietaryPreference];
+  if (dietCarbs) {
+    carbPercentage = Math.min(dietCarbs.share, (dietCarbs.maxGrams * 4) / calories);
   }
 
   const proteinCalories = Math.floor(calories * proteinPercentage);
@@ -1184,43 +1196,53 @@ function extendFiveDayPlan(fiveDayPlan, frequency) {
   });
 }
 
-function generateIntermediatePlan(frequency, goal) {
-  const beginnerPlan = generateBeginnerPlan(frequency, goal);
-  return beginnerPlan.map((day) => ({
+const EASY_TYPES = ['Recovery', 'Cardio', 'Flexibility'];
+
+// Turns a day into a harder version of itself. Recovery, cardio and mobility
+// stay as they are: their "reps" are minutes, and pushing them would remove the
+// recovery that the lifting days depend on.
+function harden(day, change) {
+  const exercises = day.exercises.map((ex) => {
+    if (EASY_TYPES.includes(ex.exerciseType)) return ex;
+    const next = { ...ex, ...change(ex) };
+    return { ...next, estimatedDuration: Math.round((ex.estimatedDuration * next.sets) / ex.sets) };
+  });
+  const minutes = (list) => list.reduce((sum, ex) => sum + (ex.estimatedDuration || 0), 0);
+  return {
     ...day,
-    exercises: day.exercises.map((ex) => ({
-      ...ex,
+    exercises,
+    totalEstimatedTime: day.totalEstimatedTime + minutes(exercises) - minutes(day.exercises),
+  };
+}
+
+function generateIntermediatePlan(frequency, goal) {
+  return generateBeginnerPlan(frequency, goal).map((day) =>
+    harden(day, (ex) => ({
       sets: Math.min(ex.sets + 1, 5),
       reps: Math.max(ex.reps - 2, 3),
       intensity: ex.intensity === 'Light' ? 'Moderate' : 'High',
       rpe: ex.rpe === 'RPE 5-6' ? 'RPE 6-7' : 'RPE 7-8',
-    })),
-  }));
+    }))
+  );
 }
 
 function generateAdvancedPlan(frequency, goal) {
-  const intermediatePlan = generateIntermediatePlan(frequency, goal);
-  return intermediatePlan.map((day) => ({
-    ...day,
-    exercises: day.exercises.map((ex) => ({
-      ...ex,
+  return generateIntermediatePlan(frequency, goal).map((day) =>
+    harden(day, (ex) => ({
       sets: Math.min(ex.sets + 1, 6),
       intensity: 'Very High',
       rpe: 'RPE 8-9',
-    })),
-  }));
+    }))
+  );
 }
 
 function generateElitePlan(frequency, goal) {
-  const advancedPlan = generateAdvancedPlan(frequency, goal);
-  return advancedPlan.map((day) => ({
-    ...day,
-    exercises: day.exercises.map((ex) => ({
-      ...ex,
+  return generateAdvancedPlan(frequency, goal).map((day) =>
+    harden(day, (ex) => ({
       sets: Math.min(ex.sets + 1, 7),
       notes: (ex.notes || '') + ' [Elite: Consider drop sets or supersets]',
-    })),
-  }));
+    }))
+  );
 }
 
 // Rest days sit between sessions instead of piling up at the end of the week.
@@ -1285,7 +1307,7 @@ function generateEndurancePlan(experience, frequency) {
 }
 
 function generateFlexibilityPlan(experience, frequency) {
-  return getSessionDays(frequency, 4).map((day, idx) => ({
+  return getSessionDays(frequency, 6).map((day, idx) => ({
     day,
     focus: ['Full Body Yoga', 'Hips & Hamstrings Focus', 'Shoulders & Spine', 'Restorative'][idx % 4],
     warmupMinutes: 2,
@@ -1324,7 +1346,7 @@ function generatePerformancePlan(experience, frequency) {
       ...day,
       focus: ['Explosive Power', 'Strength & Speed'][liftingDays++ % 2],
       exercises: day.exercises.map((ex) =>
-        ['Recovery', 'Cardio'].includes(ex.exerciseType)
+        EASY_TYPES.includes(ex.exerciseType)
           ? ex
           : {
               ...ex,
@@ -1411,24 +1433,18 @@ function generateMealPlan(dailyCalories, macros, dietaryPreference, allergies, w
 }
 
 function buildMeal(timeOfDay, selectedMeal, dailyCalories, macros, isWorkoutDay, lang = 'en') {
-  const mealCalories = Math.round(dailyCalories * MEAL_SHARES[timeOfDay].calories);
-  const macroSplit = getMacroSplitForMeal(timeOfDay, macros, dailyCalories);
-
-  const _timingKey = getTimingKey(timeOfDay, isWorkoutDay);
+  const shared = {
+    ...getMealTargets(timeOfDay, dailyCalories, macros),
+    timing: getTiming(timeOfDay, isWorkoutDay, lang),
+    _timingKey: getTimingKey(timeOfDay, isWorkoutDay),
+  };
 
   if (!selectedMeal) {
     const fallback = getPlanStrings(lang).fallbackMeal;
     return {
+      ...shared,
       name: fallback.name,
       description: fallback.description,
-      calories: mealCalories,
-      macros: {
-        protein: Math.round((mealCalories * macroSplit.protein) / 4),
-        carbs: Math.round((mealCalories * macroSplit.carbs) / 4),
-        fat: Math.round((mealCalories * macroSplit.fat) / 9),
-      },
-      timing: getTiming(timeOfDay, isWorkoutDay, lang),
-      _timingKey,
       prepTime: '',
       difficulty: 'Easy',
       alternatives: [],
@@ -1436,18 +1452,11 @@ function buildMeal(timeOfDay, selectedMeal, dailyCalories, macros, isWorkoutDay,
   }
 
   return {
+    ...shared,
     name: selectedMeal.name,
     description: selectedMeal.description,
     _srcIdx: selectedMeal._srcIdx,
     _srcDiet: selectedMeal._srcDiet,
-    _timingKey,
-    calories: mealCalories,
-    macros: {
-      protein: Math.round((mealCalories * macroSplit.protein) / 4),
-      carbs: Math.round((mealCalories * macroSplit.carbs) / 4),
-      fat: Math.round((mealCalories * macroSplit.fat) / 9),
-    },
-    timing: getTiming(timeOfDay, isWorkoutDay, lang),
     prepTime: selectedMeal.prepTime || '15 minutes',
     difficulty: selectedMeal.difficulty || 'Easy',
     alternatives: selectedMeal.alternatives || [],
@@ -1464,14 +1473,34 @@ const MEAL_SHARES = {
 
 // Scales a meal's typical split so that the day's meals add up to the plan's macros.
 function getMacroSplitForMeal(timeOfDay, macros, dailyCalories) {
+  const planned = (key, kcalPerGram) => (macros[key].grams * kcalPerGram) / dailyCalories;
+  // With this few carbs there is no room to vary the split: a protein-heavy
+  // dinner would end up with less than zero carbs.
+  if (planned('carbs', 4) < 0.3) {
+    const split = { protein: planned('protein', 4), carbs: planned('carbs', 4) };
+    return { ...split, fat: 1 - split.protein - split.carbs };
+  }
+
   const scaled = (key, kcalPerGram) => {
     const typical = Object.values(MEAL_SHARES).reduce((sum, meal) => sum + meal.calories * meal[key], 0);
-    const planned = (macros[key].grams * kcalPerGram) / dailyCalories;
-    return MEAL_SHARES[timeOfDay][key] * (planned / typical);
+    return MEAL_SHARES[timeOfDay][key] * (planned(key, kcalPerGram) / typical);
   };
   const protein = scaled('protein', 4);
   const fat = scaled('fat', 9);
   return { protein, fat, carbs: 1 - protein - fat };
+}
+
+function getMealTargets(timeOfDay, dailyCalories, macros) {
+  const calories = Math.round(dailyCalories * MEAL_SHARES[timeOfDay].calories);
+  const split = getMacroSplitForMeal(timeOfDay, macros, dailyCalories);
+  return {
+    calories,
+    macros: {
+      protein: Math.round((calories * split.protein) / 4),
+      carbs: Math.round((calories * split.carbs) / 4),
+      fat: Math.round((calories * split.fat) / 9),
+    },
+  };
 }
 
 function getTimingKey(timeOfDay, isWorkoutDay) {
@@ -1681,7 +1710,7 @@ function getGroceryCategory(item) {
   return GROCERY_CATEGORIES.find(([, pattern]) => pattern.test(text))?.[0] || 'Other';
 }
 
-function generateGroceryList(mealPlan) {
+export function generateGroceryList(mealPlan) {
   const ingredients = {};
 
   mealPlan.forEach((day) => {
@@ -1738,28 +1767,62 @@ const KCAL_PER_KG = 7700;
 const MIN_ADJUSTMENT = 100;
 const MAX_ADJUSTMENT = 250;
 
+const TREND_DAYS = 28;
+
+function getWeighIns(checkins) {
+  return (checkins || [])
+    .filter((c) => typeof c.weight === 'number' && c.weight > 0)
+    .sort((a, b) => (a.date < b.date ? -1 : 1));
+}
+
+function getPlanStartKey(planData) {
+  const createdAt = planData.generatedAt || planData._metadata?.calculatedAt;
+  return createdAt ? toDateKey(new Date(createdAt)) : '';
+}
+
+// Only weigh-ins made on the current calories say something about them: an
+// older plan, or the weeks before the last adjustment, would distort the trend.
+function getTrendWeighIns(planData, checkins) {
+  const all = getWeighIns(checkins);
+  if (all.length === 0) return all;
+  const windowStart = parseDateKey(all[all.length - 1].date);
+  windowStart.setDate(windowStart.getDate() - TREND_DAYS);
+  const adjusted = planData.calorieAdjustedAt ? toDateKey(new Date(planData.calorieAdjustedAt)) : '';
+  const from = [toDateKey(windowStart), getPlanStartKey(planData), adjusted].sort().pop();
+  return all.filter((c) => c.date >= from);
+}
+
+// Least-squares slope in kg/week. Weight swings by a kilo from day to day, so
+// comparing only the first and last weigh-in would let one odd day decide.
+function getWeeklyChange(weighIns) {
+  const days = weighIns.map((c) => (new Date(c.date) - new Date(weighIns[0].date)) / 86400000);
+  const mean = (list) => list.reduce((sum, n) => sum + n, 0) / list.length;
+  const [meanDay, meanWeight] = [mean(days), mean(weighIns.map((c) => c.weight))];
+  const covariance = weighIns.reduce((sum, c, i) => sum + (days[i] - meanDay) * (c.weight - meanWeight), 0);
+  const variance = days.reduce((sum, d) => sum + (d - meanDay) ** 2, 0);
+  return (covariance / variance) * 7;
+}
+
 /**
  * Compares actual weekly weight change (from check-ins) against the goal's
  * target rate and recommends a daily calorie adjustment.
  * Pure function: needs >=2 weigh-ins spanning >=10 days to say anything.
+ * Status 'hold': the trend asks for fewer calories, but eating less is not safe
+ * to suggest (a minor, or already at the calorie floor).
  */
 export function recommendCalorieAdjustment(planData, checkins) {
-  const weighIns = (checkins || [])
-    .filter((c) => typeof c.weight === 'number' && c.weight > 0)
-    .sort((a, b) => (a.date < b.date ? -1 : 1));
+  const weighIns = getTrendWeighIns(planData, checkins);
 
   if (weighIns.length < 2) {
     return { status: 'insufficient-data' };
   }
 
-  const first = weighIns[0];
-  const last = weighIns[weighIns.length - 1];
-  const days = (new Date(last.date) - new Date(first.date)) / 86400000;
+  const days = (new Date(weighIns[weighIns.length - 1].date) - new Date(weighIns[0].date)) / 86400000;
   if (days < 10) {
     return { status: 'insufficient-data' };
   }
 
-  const weeklyChange = ((last.weight - first.weight) / days) * 7;
+  const weeklyChange = getWeeklyChange(weighIns);
   const target = WEEKLY_TARGETS_KG[planData.fitnessGoal] || 0;
   const gap = weeklyChange - target; // positive = trending heavier than target
 
@@ -1772,6 +1835,13 @@ export function recommendCalorieAdjustment(planData, checkins) {
   const sign = delta < 0 ? -1 : 1;
   delta = sign * Math.min(MAX_ADJUSTMENT, Math.max(MIN_ADJUSTMENT, Math.abs(delta)));
 
+  if (delta < 0) {
+    delta = Math.max(delta, MIN_DAILY_CALORIES - planData.dailyCalories);
+    if (parseInt(planData.age) < MIN_WEIGHT_LOSS_AGE || delta >= 0) {
+      return { status: 'hold', weeklyChange: Number(weeklyChange.toFixed(2)) };
+    }
+  }
+
   return {
     status: 'adjust',
     deltaCalories: delta,
@@ -1781,8 +1851,8 @@ export function recommendCalorieAdjustment(planData, checkins) {
 }
 
 /**
- * Applies a calorie delta to a plan, rescaling macro grams while keeping the
- * goal's macro percentages. Returns a new planData object.
+ * Applies a calorie delta to a plan, rescaling the macros and every meal while
+ * keeping the goal's macro percentages. Returns a new planData object.
  */
 export function applyCalorieAdjustment(planData, deltaCalories) {
   const newCalories = Math.max(MIN_DAILY_CALORIES, planData.dailyCalories + deltaCalories);
@@ -1790,12 +1860,19 @@ export function applyCalorieAdjustment(planData, deltaCalories) {
   next.dailyCalories = newCalories;
   const weight = parseFloat(planData.weight);
   if (next.macros && weight > 0) {
-    next.macros = calculateMacros(newCalories, planData.fitnessGoal, weight);
+    next.macros = calculateMacros(newCalories, planData.fitnessGoal, weight, planData.dietaryPreference);
   } else if (next.macros) {
     for (const [key, perGram] of [['protein', 4], ['carbs', 4], ['fat', 9]]) {
       const macro = next.macros[key];
       if (macro?.percentage) {
         macro.grams = Math.round((newCalories * macro.percentage) / 100 / perGram);
+      }
+    }
+  }
+  if (next.macros) {
+    for (const day of next.mealPlan || []) {
+      for (const [slot, meal] of Object.entries(day.meals || {})) {
+        if (meal && MEAL_SHARES[slot]) Object.assign(meal, getMealTargets(slot, newCalories, next.macros));
       }
     }
   }
@@ -1832,9 +1909,9 @@ export function countRecentWorkouts(checkins, days) {
  */
 export function generateCoachNarrative(planData, checkins, coachT) {
   const all = checkins || [];
-  const weighIns = all
-    .filter((c) => typeof c.weight === 'number' && c.weight > 0)
-    .sort((a, b) => (a.date < b.date ? -1 : 1));
+  // Weight from before this plan belongs to an older goal.
+  const planStart = getPlanStartKey(planData);
+  const weighIns = getWeighIns(all).filter((c) => c.date >= planStart);
 
   const fill = (tpl, vars) =>
     Object.entries(vars).reduce((s, [k, v]) => s.replace(`{${k}}`, v), tpl);
@@ -1930,6 +2007,8 @@ export function generateCoachNarrative(planData, checkins, coachT) {
     recommendation = coachT.recNoData;
   } else if (rec.status === 'on-track') {
     recommendation = coachT.recOnTrack;
+  } else if (rec.status === 'hold') {
+    recommendation = coachT.recHold;
   } else if (rec.direction === 'reduce') {
     recommendation = fill(coachT.recReduce, { delta: Math.abs(rec.deltaCalories) });
   } else {

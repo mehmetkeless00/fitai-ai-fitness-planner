@@ -138,6 +138,8 @@ const en = {
   },
   footer: {
     copyright: 'FitFlow. All rights reserved. Built with 💪 and ❤️',
+    privacy: 'Privacy Policy',
+    contact: 'Contact',
   },
   createPlan: {
     pageTitle: 'Create Your Plan',
@@ -227,6 +229,7 @@ const en = {
         { value: 'paleo', label: 'Paleo' },
         { value: 'mediterranean', label: 'Mediterranean' },
         { value: 'low-carb', label: 'Low Carb' },
+        { value: 'gluten-free', label: 'Gluten-free' },
       ],
       allergiesLabel: 'Allergies & Restrictions',
       allergiesDesc: 'We leave out meals containing these foods. The filter can miss hidden ingredients, so always check labels.',
@@ -332,6 +335,7 @@ const en = {
     recOnTrack: '✅ On track — your weekly change is {rate} kg. Keep your calories as they are.',
     recReduce: 'Your weekly change is {rate} kg. To stay on target, reduce daily calories by {delta} kcal.',
     recIncrease: 'Your weekly change is {rate} kg. To stay on target, increase daily calories by {delta} kcal.',
+    recHold: "We don't suggest eating less right now. If your weight worries you, talk to a doctor or dietitian.",
     applyBtn: 'Apply to my plan',
     recentlyAdjusted: 'Calories were adjusted recently — recommendations resume after a few days of new data.',
   },
@@ -355,6 +359,7 @@ const en = {
     recOnTrack: 'Trend and adherence look solid. No adjustment needed this week.',
     recReduce: 'Weight trend suggests −{delta} kcal/day to stay on target. Use "Apply" below.',
     recIncrease: 'Weight trend suggests +{delta} kcal/day to stay on target. Use "Apply" below.',
+    recHold: "We don't suggest eating less right now. If your weight worries you, talk to a doctor or dietitian.",
   },
   errorPage: {
     title: 'Something went wrong',
@@ -385,6 +390,8 @@ const en = {
     importantNotes: '📌 Important Notes',
     shoppingList: '🛒 Shopping List',
     shoppingTip: '💡 Tip: Use this list to prep for the week. Buy in bulk for savings.',
+    showAll: 'Show all',
+    showLess: 'Show less',
     more: 'more',
   },
   workoutPlan: {
@@ -407,6 +414,7 @@ const en = {
     swap: 'Swap meal',
     loading: 'Loading meal plan...',
     hydrationReminders: '💧 Hydration Reminders',
+    targetNote: 'Calories and macros are the target for each meal. Adjust the portions to match.',
     hideAlternatives: '▼ Hide alternatives',
     showAlternatives: '▶ Alternatives',
   },
@@ -642,6 +650,8 @@ const tr = {
   },
   footer: {
     copyright: 'FitFlow. Tüm hakları saklıdır. 💪 ve ❤️ ile yapıldı',
+    privacy: 'Gizlilik Politikası',
+    contact: 'İletişim',
   },
   createPlan: {
     pageTitle: 'Planını Oluştur',
@@ -731,6 +741,7 @@ const tr = {
         { value: 'paleo', label: 'Paleo' },
         { value: 'mediterranean', label: 'Akdeniz' },
         { value: 'low-carb', label: 'Düşük Karbonhidrat' },
+        { value: 'gluten-free', label: 'Glutensiz' },
       ],
       allergiesLabel: 'Alerjiler & Kısıtlamalar',
       allergiesDesc: 'Bu yiyecekleri içeren öğünleri plana koymayız. Filtre gizli içerikleri kaçırabilir; etiketleri her zaman kontrol et.',
@@ -836,6 +847,7 @@ const tr = {
     recOnTrack: '✅ Hedefteyiz — haftalık değişim {rate} kg. Kalorilerini olduğu gibi koru.',
     recReduce: 'Haftalık değişim {rate} kg. Hedefte kalmak için günlük kalorini {delta} kcal azalt.',
     recIncrease: 'Haftalık değişim {rate} kg. Hedefte kalmak için günlük kalorini {delta} kcal artır.',
+    recHold: 'Şu an daha az yemeni önermiyoruz. Kilon seni endişelendiriyorsa bir doktora veya diyetisyene danış.',
     applyBtn: 'Planıma uygula',
     recentlyAdjusted: 'Kaloriler yakın zamanda ayarlandı — öneriler birkaç günlük yeni veriden sonra devam eder.',
   },
@@ -859,6 +871,7 @@ const tr = {
     recOnTrack: 'Trend ve uyum iyi görünüyor. Bu hafta ayarlama gerekmez.',
     recReduce: 'Trend, hedefte kalmak için günlük −{delta} kcal öneriyor. Aşağıdaki "Uygula"yı kullan.',
     recIncrease: 'Trend, hedefte kalmak için günlük +{delta} kcal öneriyor. Aşağıdaki "Uygula"yı kullan.',
+    recHold: 'Şu an daha az yemeni önermiyoruz. Kilon seni endişelendiriyorsa bir doktora veya diyetisyene danış.',
   },
   errorPage: {
     title: 'Bir şeyler ters gitti',
@@ -889,6 +902,8 @@ const tr = {
     importantNotes: '📌 Önemli Notlar',
     shoppingList: '🛒 Alışveriş Listesi',
     shoppingTip: '💡 İpucu: Haftaya hazırlanmak için bu listeyi kullan. Toplu alımla tasarruf et.',
+    showAll: 'Tümünü göster',
+    showLess: 'Daha az göster',
     more: 'daha fazla',
   },
   workoutPlan: {
@@ -911,6 +926,7 @@ const tr = {
     swap: 'Öğünü değiştir',
     loading: 'Beslenme planı yükleniyor...',
     hydrationReminders: '💧 Su Hatırlatıcıları',
+    targetNote: 'Kalori ve makrolar her öğünün hedefidir. Porsiyonları buna göre ayarla.',
     hideAlternatives: '▼ Alternatifleri gizle',
     showAlternatives: '▶ Alternatifler',
   },

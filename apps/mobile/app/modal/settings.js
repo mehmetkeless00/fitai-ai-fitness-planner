@@ -1,4 +1,4 @@
-import { View, Text, ScrollView, Pressable, Switch, Linking } from 'react-native';
+import { View, Text, ScrollView, Pressable, Linking } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -38,7 +38,7 @@ function OptionRow({ label, selected, onPress }) {
 
 export default function SettingsModal() {
   const router = useRouter();
-  const { lang, setLang, t, units, setUnits, notifications, setNotifications } = useLanguage();
+  const { lang, setLang, t, units, setUnits } = useLanguage();
   const s = t.settings;
 
   return (
@@ -81,15 +81,11 @@ export default function SettingsModal() {
                 {s.notificationsDesc}
               </Text>
             </View>
-            <Switch
-              value={notifications}
-              onValueChange={setNotifications}
-              trackColor={{ false: '#E7E6E1', true: '#14C06A' }}
-              thumbColor="#ffffff"
-              accessibilityRole="switch"
-              accessibilityState={{ checked: notifications }}
-              accessibilityLabel={s.notifications}
-            />
+            <View className="bg-canvas dark:bg-slate-700 px-2.5 py-1 rounded-md border border-line dark:border-slate-600">
+              <Text className="text-xs font-semibold text-ink-300 dark:text-slate-400">
+                {s.comingSoon}
+              </Text>
+            </View>
           </View>
         </View>
 

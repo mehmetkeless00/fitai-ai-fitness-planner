@@ -1434,7 +1434,7 @@ const trMeals = {
         alternatives: ['NY Strip', 'Fileto mignon'],
       },
       {
-        name: 'Kabak Eriştelı Karides Scampi',
+        name: 'Kabak Erişteli Karides Scampi',
         description: '200g karides, sarımsaklı tereyağı, kabak erişte, limon, maydanoz',
         prepTime: '15 dakika',
         difficulty: 'Easy',

@@ -4,8 +4,9 @@ import Svg, { Circle } from 'react-native-svg';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { blendRecoveryScore, translations, listCheckins, toDateKey } from '@fitflow/core';
+import { blendRecoveryScore, getExerciseVolume, translations, listCheckins, toDateKey } from '@fitflow/core';
 import Card from '../../components/ui/Card';
+import NoPlan from '../../components/features/NoPlan';
 import { usePlan } from '../../hooks/usePlan';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { formatDate } from '../../utils/formatDate';
@@ -96,18 +97,7 @@ export default function OverviewTab() {
 
   useFocusEffect(useCallback(() => { refreshPlan(); }, [refreshPlan]));
 
-  if (!plan) {
-    return (
-      <SafeAreaView className="flex-1 bg-canvas dark:bg-slate-900 items-center justify-center px-8">
-        <View className="items-center gap-3">
-          <View className="w-16 h-16 rounded-[20px] bg-paper dark:bg-slate-800 border border-line dark:border-slate-700 items-center justify-center">
-            <Ionicons name="stats-chart-outline" size={28} color="#A7A8AD" />
-          </View>
-          <Text className="text-base font-semibold text-ink-900 dark:text-white text-center">{o.noActivePlan}</Text>
-        </View>
-      </SafeAreaView>
-    );
-  }
+  if (!plan) return <NoPlan icon="stats-chart-outline" />;
 
   const { data } = plan;
   const macros = data?.macros || {};
@@ -286,7 +276,7 @@ export default function OverviewTab() {
                   <Text className="flex-1 text-sm font-medium text-ink-900 dark:text-white" numberOfLines={1}>
                     {ex.name}
                   </Text>
-                  <Text className="text-xs text-ink-300">{ex.sets} × {ex.reps}</Text>
+                  <Text className="text-xs text-ink-300">{getExerciseVolume(ex, lang).text}</Text>
                 </View>
               ))}
               {todayExercises.length > 3 && (

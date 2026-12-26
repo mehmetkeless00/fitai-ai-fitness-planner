@@ -2,11 +2,13 @@ import { useState, useCallback } from 'react';
 import { View, Text, ScrollView, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
+import * as Haptics from 'expo-haptics';
 import MealRow from '../../components/features/MealRow';
+import NoPlan from '../../components/features/NoPlan';
 import { usePlan } from '../../hooks/usePlan';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { translateMealPlan } from '@fitflow/core';
+import { swapMeal, translateMealPlan, updatePlanData } from '@fitflow/core';
 
 function sumMacros(day) {
   const slots = ['breakfast', 'lunch', 'dinner', 'snack'];
@@ -23,6 +25,7 @@ function sumMacros(day) {
 }
 
 export default function MealsTab() {
+  const router = useRouter();
   const { plan, refreshPlan } = usePlan();
   const { t, lang } = useLanguage();
   const [dayIndex, setDayIndex] = useState(0);
@@ -33,20 +36,7 @@ export default function MealsTab() {
     setDayIndex(today === 0 ? 6 : today - 1);
   }, [refreshPlan]));
 
-  if (!plan) {
-    return (
-      <SafeAreaView className="flex-1 bg-canvas dark:bg-slate-900 items-center justify-center px-8">
-        <View className="items-center gap-3">
-          <View className="w-16 h-16 rounded-[20px] bg-paper dark:bg-slate-800 border border-line dark:border-slate-700 items-center justify-center">
-            <Ionicons name="restaurant-outline" size={28} color="#A7A8AD" />
-          </View>
-          <Text className="text-base font-semibold text-ink-900 dark:text-white text-center">
-            {t.meals.noActivePlan}
-          </Text>
-        </View>
-      </SafeAreaView>
-    );
-  }
+  if (!plan) return <NoPlan icon="restaurant-outline" />;
 
   const mealPlan = (translateMealPlan(plan.data, lang) || plan.data)?.mealPlan || [];
   const shortDays = t.days?.short || {};
@@ -59,12 +49,30 @@ export default function MealsTab() {
   const currentDay = mealPlan[dayIndex];
   const totals = sumMacros(currentDay);
 
+  function handleSwap(slot) {
+    updatePlanData(plan.id, swapMeal(plan.data, dayIndex, slot, lang));
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    refreshPlan();
+  }
+
   return (
     <SafeAreaView className="flex-1 bg-canvas dark:bg-slate-900">
       <View className="px-4 pt-6 pb-2">
-        <Text className="text-xl font-bold text-ink-900 dark:text-white mb-3" accessibilityRole="header">
-          {t.tabs.meals}
-        </Text>
+        <View className="flex-row items-center justify-between mb-3">
+          <Text className="text-xl font-bold text-ink-900 dark:text-white" accessibilityRole="header">
+            {t.tabs.meals}
+          </Text>
+          <Pressable
+            onPress={() => router.push('/modal/shopping')}
+            className="flex-row items-center gap-2 px-4 rounded-full bg-paper dark:bg-slate-800 border border-line dark:border-slate-700 active:opacity-70"
+            style={{ minHeight: 44 }}
+            accessibilityRole="button"
+            accessibilityLabel={t.meals.shoppingList}
+          >
+            <Ionicons name="cart-outline" size={18} color="#0E8A4C" />
+            <Text className="text-sm font-semibold text-accent-600 dark:text-accent">{t.meals.shoppingList}</Text>
+          </Pressable>
+        </View>
 
         {/* Day chips */}
         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
@@ -115,9 +123,9 @@ export default function MealsTab() {
                   </View>
                   <View style={{ flexDirection: 'row', gap: 16 }}>
                     {[
-                      { value: totals.protein, color: '#3FE08C', label: 'P' },
-                      { value: totals.carbs,   color: '#F5A524', label: 'C' },
-                      { value: totals.fat,     color: '#7C8CFF', label: 'F' },
+                      { value: totals.protein, color: '#3FE08C', label: t.overview.protein.charAt(0) },
+                      { value: totals.carbs,   color: '#F5A524', label: t.overview.carbs.charAt(0) },
+                      { value: totals.fat,     color: '#7C8CFF', label: t.overview.fat.charAt(0) },
                     ].map((m) => (
                       <View key={m.label} style={{ alignItems: 'center' }}>
                         <Text style={{ fontWeight: '700', fontSize: 15, color: m.color }}>
@@ -134,8 +142,15 @@ export default function MealsTab() {
             )}
 
             {['breakfast', 'lunch', 'dinner', 'snack'].map((slot) => (
-              <MealRow key={slot} slot={slot} meal={currentDay.meals?.[slot]} t={t} />
+              <MealRow
+                key={slot}
+                slot={slot}
+                meal={currentDay.meals?.[slot]}
+                t={t}
+                onSwap={() => handleSwap(slot)}
+              />
             ))}
+            <Text className="text-xs text-ink-500 dark:text-slate-400 px-1">{t.meals.targetNote}</Text>
           </>
         ) : (
           <Text className="text-ink-300 text-center mt-8">{t.meals.noMealData}</Text>

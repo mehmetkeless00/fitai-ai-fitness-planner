@@ -175,6 +175,8 @@ export default function ProgressTracker({ plan, onPlanChange }) {
           <p className="text-sm text-ink-700 dark:text-slate-200">{s.recentlyAdjusted}</p>
         ) : rec.status === 'insufficient-data' ? (
           <p className="text-sm text-ink-700 dark:text-slate-200">{s.recInsufficient}</p>
+        ) : rec.status === 'hold' ? (
+          <p className="text-sm text-ink-700 dark:text-slate-200">{s.recHold}</p>
         ) : rec.status === 'on-track' ? (
           <p className="text-sm text-ink-700 dark:text-slate-200">
             {fmt(s.recOnTrack, { rate: rec.weeklyChange.toLocaleString(locale) })}

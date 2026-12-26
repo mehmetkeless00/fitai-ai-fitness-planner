@@ -62,18 +62,19 @@ export function getCheckin(date) {
 }
 
 // Upserts by calendar date ('YYYY-MM-DD'): one check-in per day.
-export function saveCheckin({ date, weight = null, workoutsDone = [] }) {
+// Leaving `weight` out keeps the saved one; null removes it (a mistyped weight).
+export function saveCheckin({ date, weight, workoutsDone = [] }) {
   if (!date) return null;
   const store = readStore();
   const existing = store.entries.find((e) => e.date === date);
 
   let entry;
   if (existing) {
-    existing.weight = weight ?? existing.weight;
+    if (weight !== undefined) existing.weight = weight;
     existing.workoutsDone = workoutsDone;
     entry = existing;
   } else {
-    entry = { id: makeUuid(), date, weight, workoutsDone };
+    entry = { id: makeUuid(), date, weight: weight ?? null, workoutsDone };
     store.entries.push(entry);
   }
 

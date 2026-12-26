@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { getPlanText } from '@fitflow/core';
+import { getExerciseVolume, getPlanText, swapExercise } from '@fitflow/core';
 import Card from '../../ui/Card';
 import ExerciseDemo from './ExerciseDemo';
 import { useLanguage } from '@/components/layout/LanguageProvider';
@@ -12,22 +12,6 @@ export default function WorkoutPlan({ plan, onPlanChange }) {
   const { lang, t } = useLanguage();
   const s = t.workoutPlan;
   const m = t.maps;
-
-  // Promotes a random alternative to the main exercise and demotes the
-  // current one into the alternatives list, so swapping is always reversible.
-  const swapExercise = (dayIdx, exIdx) => {
-    if (!onPlanChange) return;
-    const current = plan.workoutPlan[dayIdx].exercises[exIdx];
-    if (!current.alternatives || current.alternatives.length === 0) return;
-
-    const next = JSON.parse(JSON.stringify(plan));
-    const target = next.workoutPlan[dayIdx].exercises[exIdx];
-    const i = Math.floor(Math.random() * target.alternatives.length);
-    const [newName] = target.alternatives.splice(i, 1);
-    target.alternatives.push(target.name);
-    target.name = newName;
-    onPlanChange(next);
-  };
 
   if (!plan || !plan.workoutPlan) {
     return <div className="text-center text-ink-500 dark:text-slate-400 py-8">{s.loading}</div>;
@@ -139,8 +123,8 @@ export default function WorkoutPlan({ plan, onPlanChange }) {
 
                           <div className="text-sm space-y-1">
                             <p className="text-ink-700 dark:text-slate-200">
-                              <span className="font-semibold text-ink-900 dark:text-white">{exercise.sets}×{exercise.reps}</span>
-                              {exercise.restTime && (
+                              <span className="font-semibold text-ink-900 dark:text-white">{getExerciseVolume(exercise, lang).text}</span>
+                              {exercise.restTime > 0 && (
                                 <> · {s.rest} <span className="font-medium text-ink-700 dark:text-slate-200">{exercise.restTime}s</span></>
                               )}
                               {exercise.rpe && (
@@ -165,7 +149,7 @@ export default function WorkoutPlan({ plan, onPlanChange }) {
                                     type="button"
                                     onClick={(e) => {
                                       e.stopPropagation();
-                                      swapExercise(dayIdx, exIdx);
+                                      onPlanChange(swapExercise(plan, dayIdx, exIdx));
                                     }}
                                     className="text-xs text-accent-600 dark:text-accent hover:text-accent transition-colors font-medium"
                                   >

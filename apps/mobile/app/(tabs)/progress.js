@@ -41,8 +41,6 @@ function parseWeightInput(str) {
 
 function CalorieAdjustCard({ plan, checkins, p, onApplied, onDismiss }) {
   const rec = recommendCalorieAdjustment(plan.data, checkins);
-  if (rec.status === 'insufficient-data') return null;
-
   const adjustedDays =
     plan.data.calorieAdjustedAt
       ? Math.round((Date.now() - new Date(plan.data.calorieAdjustedAt)) / 86400000)
@@ -62,6 +60,17 @@ function CalorieAdjustCard({ plan, checkins, p, onApplied, onDismiss }) {
         <Text className="text-sm text-ink-500 dark:text-slate-400">
           {p.adjustCooldown.replace('{days}', adjustedDays).replace('{remaining}', 7 - adjustedDays)}
         </Text>
+      </Card>
+    );
+  }
+
+  if (rec.status === 'insufficient-data') return null;
+
+  if (rec.status === 'hold') {
+    return (
+      <Card>
+        <Text className="text-sm font-semibold text-ink-700 dark:text-slate-200 mb-1">{p.adjustTitle}</Text>
+        <Text className="text-sm text-ink-500 dark:text-slate-300">{p.adjustHold}</Text>
       </Card>
     );
   }
@@ -187,7 +196,12 @@ export default function ProgressTab() {
 
   return (
     <SafeAreaView className="flex-1 bg-canvas dark:bg-slate-900">
-      <ScrollView className="flex-1" contentContainerClassName="px-4 py-6 gap-4">
+      <ScrollView
+        className="flex-1"
+        contentContainerClassName="px-4 py-6 gap-4"
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
+      >
         <Text className="text-xl font-bold text-ink-900 dark:text-white" accessibilityRole="header">
           {t.tabs.progress}
         </Text>

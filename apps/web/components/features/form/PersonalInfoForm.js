@@ -17,7 +17,7 @@ export default function PersonalInfoForm({ onNext, formData }) {
     const newErrors = {};
     const age = parseInt(data.age);
     const height = parseInt(data.height);
-    const weight = parseInt(data.weight);
+    const weight = parseFloat(data.weight);
 
     if (!data.age || isNaN(age) || age < 13 || age > 100) {
       newErrors.age = s.errors.age;
@@ -72,7 +72,7 @@ export default function PersonalInfoForm({ onNext, formData }) {
               label={s.age}
               type="number"
               min="13"
-              max="120"
+              max="100"
               value={data.age || ''}
               onChange={(e) => setData({ ...data, age: e.target.value })}
               error={errors.age}
@@ -110,6 +110,7 @@ export default function PersonalInfoForm({ onNext, formData }) {
               type="number"
               min="30"
               max="300"
+              step="0.1"
               value={data.weight || ''}
               onChange={(e) => setData({ ...data, weight: e.target.value })}
               error={errors.weight}

@@ -59,6 +59,7 @@ export default function RootLayout() {
       >
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="modal/exercise" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="modal/shopping" options={{ presentation: 'modal' }} />
           <Stack.Screen name="modal/settings" options={{ presentation: 'modal' }} />
           <Stack.Screen name="modal/privacy" options={{ presentation: 'modal' }} />
         </Stack>

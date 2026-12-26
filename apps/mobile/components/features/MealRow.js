@@ -1,7 +1,8 @@
-import { View, Text } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import Card from '../ui/Card';
 
-export default function MealRow({ slot, meal, t }) {
+export default function MealRow({ slot, meal, t, onSwap }) {
   if (!meal) return null;
 
   const slotLabel = t.meals[slot] || slot;
@@ -32,10 +33,20 @@ export default function MealRow({ slot, meal, t }) {
       )}
 
       {/* Macro chips */}
-      <View className="flex-row gap-3">
-        <MacroChip prefix="P" value={meal.macros?.protein} color="text-accent" />
-        <MacroChip prefix="C" value={meal.macros?.carbs}   color="text-[#F5A524]" />
-        <MacroChip prefix="F" value={meal.macros?.fat}     color="text-[#7C8CFF]" />
+      <View className="flex-row items-center gap-3">
+        <MacroChip prefix={t.overview.protein.charAt(0)} value={meal.macros?.protein} color="text-accent" />
+        <MacroChip prefix={t.overview.carbs.charAt(0)} value={meal.macros?.carbs} color="text-[#F5A524]" />
+        <MacroChip prefix={t.overview.fat.charAt(0)} value={meal.macros?.fat} color="text-[#7C8CFF]" />
+        <Pressable
+          onPress={onSwap}
+          className="flex-row items-center gap-1.5 ml-auto active:opacity-60"
+          style={{ minHeight: 44 }}
+          accessibilityRole="button"
+          accessibilityLabel={`${t.meals.swapTitle}: ${meal.name}`}
+        >
+          <Ionicons name="swap-horizontal" size={16} color="#0E8A4C" />
+          <Text className="text-xs font-semibold text-accent-600 dark:text-accent">{t.meals.swapTitle}</Text>
+        </Pressable>
       </View>
     </Card>
   );

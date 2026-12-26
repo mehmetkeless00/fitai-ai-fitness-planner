@@ -3,7 +3,7 @@ import { View, Text, Image, ScrollView, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { getExerciseDemo, getPlanText, translations } from '@fitflow/core';
+import { getExerciseDemo, getExerciseVolume, getPlanText, translations } from '@fitflow/core';
 import Card from '../../components/ui/Card';
 import ExerciseAnimation from '../../components/features/ExerciseAnimation';
 import ExerciseVideo from '../../components/features/ExerciseVideo';
@@ -70,6 +70,8 @@ export default function ExerciseModal() {
     );
   }
 
+  const volume = getExerciseVolume(exercise, lang);
+
   return (
     <SafeAreaView className="flex-1 bg-canvas dark:bg-slate-900">
       <ScrollView className="flex-1" contentContainerClassName="px-5 py-6 gap-4">
@@ -123,8 +125,14 @@ export default function ExerciseModal() {
 
         {/* Stats card */}
         <Card>
-          <Row label={w.setsLabel} value={`${exercise.sets}`} />
-          <Row label={w.repsLabel} value={`${exercise.reps}`} />
+          {volume.timed ? (
+            <Row label={w.durationLabel} value={volume.text} />
+          ) : (
+            <>
+              <Row label={w.setsLabel} value={`${exercise.sets}`} />
+              <Row label={w.repsLabel} value={`${exercise.reps}`} />
+            </>
+          )}
           {exercise.restTime ? <Row label={w.restLabel} value={`${exercise.restTime}s`} /> : null}
           {exercise.rpe ? <Row label={w.intensityLabel} value={exercise.rpe} /> : null}
           {(demo?.equipment || []).length > 0 && (

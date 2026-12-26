@@ -3,7 +3,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { useCallback } from 'react';
-import { translations, listCheckins, toDateKey } from '@fitflow/core';
+import * as Haptics from 'expo-haptics';
+import { translations, listCheckins, toDateKey, swapExercise, updatePlanData } from '@fitflow/core';
+import NoPlan from '../../components/features/NoPlan';
 import WorkoutDay from '../../components/features/WorkoutDay';
 import { usePlan } from '../../hooks/usePlan';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -42,13 +44,7 @@ export default function WorkoutTab() {
 
   const maps = (translations[lang] || translations.en).maps;
 
-  if (!plan) {
-    return (
-      <SafeAreaView className="flex-1 bg-canvas dark:bg-slate-900 items-center justify-center">
-        <Text className="text-slate-500">{t.workout.noActivePlan}</Text>
-      </SafeAreaView>
-    );
-  }
+  if (!plan) return <NoPlan icon="barbell-outline" />;
 
   const workoutPlan = plan.data?.workoutPlan || [];
   const todayName = todayDayName();
@@ -75,6 +71,12 @@ export default function WorkoutTab() {
     (d) => !REST_FOCUSES.has(d.focus) && d.exercises?.length > 0
   ).length;
   const doneCount = weekCells.filter((c) => c.isDone).length;
+
+  function handleSwap(day, exIdx) {
+    updatePlanData(plan.id, swapExercise(plan.data, workoutPlan.indexOf(day), exIdx));
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    refreshPlan();
+  }
 
   function handleExercisePress(exercise) {
     router.push({ pathname: '/modal/exercise', params: { ex: JSON.stringify(exercise) } });
@@ -150,7 +152,9 @@ export default function WorkoutTab() {
               day={todayDay}
               t={t.workout}
               maps={maps}
+              lang={lang}
               onExercisePress={handleExercisePress}
+              onSwap={handleSwap}
               isToday={true}
               defaultOpen={true}
             />
@@ -169,7 +173,9 @@ export default function WorkoutTab() {
                 day={day}
                 t={t.workout}
                 maps={maps}
+                lang={lang}
                 onExercisePress={handleExercisePress}
+                onSwap={handleSwap}
                 isToday={false}
                 defaultOpen={false}
               />

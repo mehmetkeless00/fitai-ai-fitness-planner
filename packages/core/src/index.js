@@ -1,4 +1,5 @@
 export { generateSmartPlan, isGoalAllowed, getMealOptions, translateMealPlan, recommendCalorieAdjustment, applyCalorieAdjustment, blendRecoveryScore, countRecentWorkouts, generateCoachNarrative } from './generateSmartPlan.js';
+export { getExerciseVolume, swapMeal, swapExercise, toggleGroceryItem } from './planEdits.js';
 export * from './planStorage.js';
 export * from './progressStorage.js';
 export { default as translations } from './translations.js';

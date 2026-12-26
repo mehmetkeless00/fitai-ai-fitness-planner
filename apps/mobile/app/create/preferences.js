@@ -6,6 +6,7 @@ import { generateSmartPlan, savePlan, setActivePlan } from '@fitflow/core';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { useCreatePlan } from '../../contexts/createPlanContext';
 import { formatDate } from '../../utils/formatDate';
+import { goalLabel } from '../../utils/goalLabel';
 import Toggle from '../../components/ui/Toggle';
 import Input from '../../components/ui/Input';
 import Button from '../../components/ui/Button';
@@ -26,6 +27,9 @@ export default function Step3() {
     { value: 'vegan', label: c.vegan },
     { value: 'gluten-free', label: c.glutenFree },
     { value: 'keto', label: c.keto },
+    { value: 'paleo', label: c.paleo },
+    { value: 'mediterranean', label: c.mediterranean },
+    { value: 'low-carb', label: c.lowCarb },
   ];
 
   const langOptions = [
@@ -68,13 +72,7 @@ export default function Step3() {
       const plan = generateSmartPlan(profile);
       const merged = { ...profile, ...plan, generatedAt: new Date().toISOString() };
 
-      const goalLabels = {
-        'lose-weight': c.loseWeight,
-        'build-muscle': c.buildMuscle,
-        maintenance: c.maintain,
-      };
-      const goalStr = goalLabels[profile.fitnessGoal] || profile.fitnessGoal;
-      const autoName = `${goalStr} — ${formatDate(new Date().toISOString(), uiLang)}`;
+      const autoName = `${goalLabel(profile.fitnessGoal, t)} — ${formatDate(new Date().toISOString(), uiLang)}`;
       const id = savePlan(merged, autoName);
       setActivePlan(id);
       router.replace('/(tabs)/overview');
@@ -100,7 +98,12 @@ export default function Step3() {
         </View>
       </Modal>
 
-      <ScrollView className="flex-1" contentContainerClassName="px-6 py-8 gap-6">
+      <ScrollView
+        className="flex-1"
+        contentContainerClassName="px-6 py-8 gap-6"
+        keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
+      >
         <StepStrip current={3} total={3} />
         <View>
           <Text className="text-2xl font-bold text-slate-900 dark:text-white">{c.step3Title}</Text>

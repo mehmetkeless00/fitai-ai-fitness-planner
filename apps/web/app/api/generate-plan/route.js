@@ -10,7 +10,7 @@ export async function POST(request) {
     // Validate and parse numeric fields
     const age = parseInt(userProfile.age);
     const height = parseInt(userProfile.height);
-    const weight = parseInt(userProfile.weight);
+    const weight = parseFloat(userProfile.weight);
     const frequency = parseInt(userProfile.frequency);
 
     const validationErrors = [];

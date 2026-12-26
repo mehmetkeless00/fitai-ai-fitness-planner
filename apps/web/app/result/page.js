@@ -46,11 +46,11 @@ export default function Result() {
   const displayPlan = useMemo(() => translateMealPlan(planData, lang), [planData, lang]);
 
   const handlePlanChange = (next) => {
-    // Keep lang consistent with content so round-trip re-translation works correctly.
-    const normalized = { ...next, lang };
-    setPlanData(normalized);
+    // `next.lang` already names the language its meals are written in; stamping the
+    // UI language on it would freeze the meals in the old one.
+    setPlanData(next);
     if (planId) {
-      updatePlanData(planId, normalized);
+      updatePlanData(planId, next);
     }
   };
 
@@ -60,7 +60,7 @@ export default function Result() {
     setIsDownloading(true);
     setPdfError(false);
     try {
-      await generatePlanPDF(planData, lang);
+      await generatePlanPDF(displayPlan, lang);
       track('pdf_downloaded', { lang });
     } catch (error) {
       console.error('Error generating PDF:', error);
@@ -164,7 +164,7 @@ export default function Result() {
               {/* Nutrition heading + EnergyRing hero */}
               <div>
                 <h2 className="text-xl font-bold text-ink-900 dark:text-white mb-4">{r.nutritionHeading}</h2>
-                <NutritionSummary plan={displayPlan} />
+                <NutritionSummary plan={displayPlan} onPlanChange={handlePlanChange} />
               </div>
 
               {/* Today's workout summary (uses existing i18n keys) */}

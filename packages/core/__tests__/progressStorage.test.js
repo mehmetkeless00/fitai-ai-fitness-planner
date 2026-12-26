@@ -53,8 +53,14 @@ describe('saveCheckin / listCheckins', () => {
 
   it('keeps an existing weight when a later save omits it', () => {
     saveCheckin({ date: '2026-06-12', weight: 80, workoutsDone: [] });
-    saveCheckin({ date: '2026-06-12', weight: null, workoutsDone: ['Friday'] });
+    saveCheckin({ date: '2026-06-12', workoutsDone: ['Friday'] });
     expect(getCheckin('2026-06-12').weight).toBe(80);
+  });
+
+  it('removes the weight when it was cleared (regression: a mistyped weight came back)', () => {
+    saveCheckin({ date: '2026-06-12', weight: 8.2, workoutsDone: [] });
+    saveCheckin({ date: '2026-06-12', weight: null, workoutsDone: ['Friday'] });
+    expect(getCheckin('2026-06-12').weight).toBeNull();
   });
 
   it(`caps at ${MAX_ENTRIES} entries, dropping the oldest`, () => {

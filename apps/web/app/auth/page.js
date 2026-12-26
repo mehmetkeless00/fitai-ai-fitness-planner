@@ -58,10 +58,12 @@ export default function AuthPage() {
     if (!supabase) return;
     setError(null);
     try {
-      await supabase.auth.signInWithOAuth({
+      // Supabase reports a failure in the result; it does not throw.
+      const { error: err } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: { redirectTo: `${window.location.origin}/plans` },
       });
+      if (err) throw err;
     } catch (err) {
       setError(s.errors[authErrorKey(err)]);
     }

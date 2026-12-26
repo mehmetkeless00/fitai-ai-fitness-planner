@@ -177,8 +177,9 @@ describe('Workout plan frequency honesty', () => {
 
   it('endurance and flexibility goals produce plans without crashing', () => {
     expect(makePlan({ fitnessGoal: 'endurance', frequency: 5 }).workoutPlan.length).toBeGreaterThan(0);
-    // Flexibility currently caps at 4 sessions regardless of frequency (documented behavior)
-    expect(makePlan({ fitnessGoal: 'flexibility', frequency: 7 }).workoutPlan).toHaveLength(4);
+    // One day a week always stays free (regression: flexibility stopped at 4 sessions)
+    expect(makePlan({ fitnessGoal: 'flexibility', frequency: 5 }).workoutPlan).toHaveLength(5);
+    expect(makePlan({ fitnessGoal: 'flexibility', frequency: 7 }).workoutPlan).toHaveLength(6);
   });
 });
 
@@ -597,7 +598,7 @@ describe('generateCoachNarrative', () => {
   };
 
   // Production plan data spreads formData over the generated plan, so fitnessGoal is always present.
-  const losePlan = { ...makePlan({ fitnessGoal: 'lose-weight' }), fitnessGoal: 'lose-weight' };
+  const losePlan = { ...makePlan({ fitnessGoal: 'lose-weight' }), fitnessGoal: 'lose-weight', generatedAt: '2026-06-01T09:00:00.000Z' };
   const weigh = (date, weight) => ({ date, weight, workoutsDone: [] });
 
   it('day-0: no data variants across all fields', () => {
