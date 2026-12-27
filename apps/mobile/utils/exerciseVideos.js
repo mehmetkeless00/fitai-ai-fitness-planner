@@ -31,15 +31,18 @@ const videos = {
     poster: require('../../../packages/core/media/pull-up.jpg'),
   },
   'goblet-squat': {
+    source: require('../../../packages/core/media/goblet-squat.mp4'),
     poster: require('../../../packages/core/media/goblet-squat.jpg'),
   },
   'romanian-deadlift': {
+    source: require('../../../packages/core/media/romanian-deadlift.mp4'),
     poster: require('../../../packages/core/media/romanian-deadlift.jpg'),
   },
   'overhead-press': {
     poster: require('../../../packages/core/media/overhead-press.jpg'),
   },
   'dumbbell-shoulder-press': {
+    source: require('../../../packages/core/media/dumbbell-shoulder-press.mp4'),
     poster: require('../../../packages/core/media/dumbbell-shoulder-press.jpg'),
   },
   'push-up': {

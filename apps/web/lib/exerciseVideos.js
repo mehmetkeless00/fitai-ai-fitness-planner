@@ -31,15 +31,18 @@ const videos = {
     poster: new URL('../../../packages/core/media/pull-up.jpg', import.meta.url).href,
   },
   'goblet-squat': {
+    src: new URL('../../../packages/core/media/goblet-squat.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/goblet-squat.jpg', import.meta.url).href,
   },
   'romanian-deadlift': {
+    src: new URL('../../../packages/core/media/romanian-deadlift.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/romanian-deadlift.jpg', import.meta.url).href,
   },
   'overhead-press': {
     poster: new URL('../../../packages/core/media/overhead-press.jpg', import.meta.url).href,
   },
   'dumbbell-shoulder-press': {
+    src: new URL('../../../packages/core/media/dumbbell-shoulder-press.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/dumbbell-shoulder-press.jpg', import.meta.url).href,
   },
   'push-up': {
