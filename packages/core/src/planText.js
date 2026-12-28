@@ -147,6 +147,7 @@ const tr = {
   Dumbbell: 'Dambıl',
   Dumbbells: 'Dambıl',
   'Dumbbell or EZ Bar': 'Dambıl veya EZ Bar',
+  'Barbell or EZ Bar': 'Halter veya EZ Bar',
   'Dumbbell or Kettlebell': 'Dambıl veya Kettlebell',
   'Dumbbells or Barbell': 'Dambıl veya Halter',
   Kettlebell: 'Kettlebell',

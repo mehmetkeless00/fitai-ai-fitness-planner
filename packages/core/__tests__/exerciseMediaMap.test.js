@@ -77,6 +77,18 @@ describe('getExerciseDemo', () => {
     expect(Array.isArray(demo.equipment)).toBe(true);
   });
 
+  it('describes the equipment and position the clip shows', () => {
+    for (const name of ['Incline Dumbbell Bench', 'Incline Dumbbell Press']) {
+      expect(getExerciseDemo(name, 'en').equipment).toContain('Dumbbells');
+      expect(getExerciseDemo(name, 'en').setup).not.toMatch(/\bbar\b/);
+      expect(getExerciseDemo(name, 'tr').setup).toMatch(/dumbbell/);
+    }
+    for (const name of ['Skull Crusher', 'Skull Crushers']) {
+      expect(getExerciseDemo(name, 'en').setup).toMatch(/^Lie flat on bench/);
+    }
+    expect(getExerciseDemo('Incline Barbell Bench Press', 'en').equipment).toContain('Barbell');
+  });
+
   it('every alias points at a real map key (lookup is one hop)', () => {
     const dangling = Object.entries(exerciseAliases)
       .filter(([, target]) => !exerciseMediaMap[target])

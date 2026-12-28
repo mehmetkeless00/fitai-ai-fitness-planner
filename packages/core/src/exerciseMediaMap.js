@@ -1263,6 +1263,48 @@ export const exerciseMediaMap = {
       },
     },
   },
+  'incline dumbbell press': {
+    category: 'chest',
+    icon: 'fitness-outline',
+    equipment: ['Dumbbells', 'Incline Bench'],
+    instructions: {
+      en: {
+        setup: 'Set bench to 30-45 degrees, lie back with a dumbbell in each hand beside your upper chest, feet planted on floor',
+        movement: 'Press both dumbbells up over your upper chest until arms are extended, lower with control to chest level',
+        breathing: 'Inhale while lowering, exhale while pressing',
+        commonMistake: 'Setting the bench too steep, which shifts the work to the shoulders, or lowering too fast',
+        safety: 'Keep wrists stacked over elbows and shoulder blades pulled back and down; start light to master the balance',
+      },
+      tr: {
+        setup: 'Bankı 30-45 dereceye ayarlayın, her elde üst göğsün yanında bir dumbbell ile uzanın, ayaklar yere basılı olsun',
+        movement: 'İki dumbbell\'ı kollar uzanana kadar üst göğsün üzerine itin, kontrollü şekilde göğüs hizasına indirin',
+        breathing: 'İndirirken nefes alın, iterken nefes verin',
+        commonMistake: 'Bankı fazla dik ayarlayıp yükü omuzlara kaydırmak veya ağırlıkları hızlı indirmek',
+        safety: 'Bilekleri dirseklerin üzerinde hizalı, kürek kemiklerini geri ve aşağıda tutun; dengeyi öğrenmek için hafif başlayın',
+      },
+    },
+  },
+  'skull crusher': {
+    category: 'arms',
+    icon: 'fitness-outline',
+    equipment: ['Barbell or EZ Bar', 'Bench'],
+    instructions: {
+      en: {
+        setup: 'Lie flat on bench holding the bar above your shoulders with arms extended, hands about shoulder-width apart',
+        movement: 'Bend only the elbows to lower the bar toward your forehead, then extend arms back to start',
+        breathing: 'Inhale while lowering, exhale while extending',
+        commonMistake: 'Letting the elbows flare wide or moving the upper arms',
+        safety: 'Lower slowly and with control, start light, and use a spotter for heavy weights',
+      },
+      tr: {
+        setup: 'Sırtüstü bankta uzanın, barı kollar uzanmış halde omuzların üstünde, yaklaşık omuz genişliğinde tutun',
+        movement: 'Yalnızca dirsekleri bükerek barı alnınıza doğru indirin, sonra kolları uzatarak başlangıca dönün',
+        breathing: 'İndirirken nefes alın, uzatırken nefes verin',
+        commonMistake: 'Dirseklerin dışa açılması veya üst kolların oynaması',
+        safety: 'Yavaş ve kontrollü indirin, hafif başlayın, ağır yüklerde refakatçi kullanın',
+      },
+    },
+  },
   ...alternativeExercises,
 };
 
@@ -1286,8 +1328,7 @@ export const exerciseAliases = {
   'incline bench press': 'incline barbell bench press',
   'incline press': 'incline barbell bench press',
   'bulgarian split squats': 'bulgarian split squat',
-  'skull crusher': 'tricep overhead extension',
-  'skull crushers': 'tricep overhead extension',
+  'skull crushers': 'skull crusher',
   'tricep overhead press': 'tricep overhead extension',
   'step up': 'step-ups',
   'barbell squat': 'barbell back squat',
@@ -1301,8 +1342,7 @@ export const exerciseAliases = {
   'barbell deadlift': 'deadlift',
   'goblet squats': 'goblet squat',
   'dumbbell rows': 'single arm dumbbell row',
-  'incline dumbbell bench': 'incline barbell bench press',
-  'incline dumbbell press': 'incline barbell bench press',
+  'incline dumbbell bench': 'incline dumbbell press',
   'cable flyes': 'cable chest fly',
   'hip thrusts or glute bridges': 'hip thrust',
   'pull-ups or lat pulldown': 'pull-ups',
