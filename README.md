@@ -108,7 +108,7 @@ npm test            # run the suite once
 npm run test:watch  # watch mode
 ```
 
-341 unit tests cover the plan engine (BMR/TDEE/macro math, calorie floor, training schedules, meal variety, risk flags, localization fallbacks), the allergen filter in both languages, the versioned plan store (including legacy migration and corruption recovery), the cloud sync adapter (with a stubbed Supabase client), and EN/TR dictionary parity — every key must exist in both languages or the suite fails. CI runs tests + build on every push.
+The suite has 361 tests: 332 for the shared engine and 29 for the web app (CI run of 28 December 2026). They cover the plan engine (BMR/TDEE/macro math, calorie floor, training schedules, meal variety, risk flags, localization fallbacks), the allergen filter in both languages, the versioned plan store (including legacy migration and corruption recovery), the cloud sync adapter (with a stubbed Supabase client), and EN/TR dictionary parity — every key must exist in both languages or the suite fails. CI runs tests + build on every push.
 
 ## Roadmap
 
@@ -142,6 +142,6 @@ Honest notes on the current state:
 
 ## Author
 
-**Mehmet Keleş** — Computer Engineering graduate, full-stack & AI development enthusiast
+**Mehmet Keleş** — Backend & AI Engineer, Computer Engineering graduate
 
 GitHub: [@mehmetkeless00](https://github.com/mehmetkeless00)
