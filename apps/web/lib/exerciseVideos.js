@@ -101,12 +101,15 @@ const videos = {
     poster: new URL('../../../packages/core/media/leg-extension.jpg', import.meta.url).href,
   },
   'lying-leg-curl': {
+    src: new URL('../../../packages/core/media/lying-leg-curl.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/lying-leg-curl.jpg', import.meta.url).href,
   },
   'calf-raise': {
+    src: new URL('../../../packages/core/media/calf-raise.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/calf-raise.jpg', import.meta.url).href,
   },
   'hip-thrust': {
+    src: new URL('../../../packages/core/media/hip-thrust.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/hip-thrust.jpg', import.meta.url).href,
   },
   'glute-bridge': {

@@ -101,12 +101,15 @@ const videos = {
     poster: require('../../../packages/core/media/leg-extension.jpg'),
   },
   'lying-leg-curl': {
+    source: require('../../../packages/core/media/lying-leg-curl.mp4'),
     poster: require('../../../packages/core/media/lying-leg-curl.jpg'),
   },
   'calf-raise': {
+    source: require('../../../packages/core/media/calf-raise.mp4'),
     poster: require('../../../packages/core/media/calf-raise.jpg'),
   },
   'hip-thrust': {
+    source: require('../../../packages/core/media/hip-thrust.mp4'),
     poster: require('../../../packages/core/media/hip-thrust.jpg'),
   },
   'glute-bridge': {
