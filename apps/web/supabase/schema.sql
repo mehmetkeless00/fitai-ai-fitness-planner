@@ -1,5 +1,9 @@
 -- FitFlow cloud plans schema
--- Run this in the Supabase SQL editor (Dashboard → SQL Editor → New query).
+-- Run this in the Supabase SQL editor (Dashboard → SQL Editor → New query),
+-- then run the files in migrations/ in order.
+--
+-- A deleted plan stays as an empty row with data = {"deleted": true, "deletedAt": "..."},
+-- so that other devices learn about the deletion.
 
 create table if not exists public.plans (
   id uuid primary key,
