@@ -65,6 +65,7 @@ const videos = {
     poster: new URL('../../../packages/core/media/cable-fly.jpg', import.meta.url).href,
   },
   'lat-pulldown': {
+    src: new URL('../../../packages/core/media/lat-pulldown.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/lat-pulldown.jpg', import.meta.url).href,
   },
   'one-arm-row': {
@@ -72,6 +73,7 @@ const videos = {
     poster: new URL('../../../packages/core/media/one-arm-row.jpg', import.meta.url).href,
   },
   'seated-cable-row': {
+    src: new URL('../../../packages/core/media/seated-cable-row.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/seated-cable-row.jpg', import.meta.url).href,
   },
   'dumbbell-squat': {
@@ -119,6 +121,7 @@ const videos = {
     poster: new URL('../../../packages/core/media/step-up.jpg', import.meta.url).href,
   },
   'lateral-raise': {
+    src: new URL('../../../packages/core/media/lateral-raise.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/lateral-raise.jpg', import.meta.url).href,
   },
   'cable-lateral-raise': {
