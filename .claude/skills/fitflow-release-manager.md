@@ -102,11 +102,11 @@ npx eas build --platform ios --profile production --auto-submit
 `app.json` controls the user-visible version:
 ```json
 "version": "1.0.0"       // shown in Settings About
-"ios": { "buildNumber": "1" }   // increment for every build submitted to TestFlight
+"ios": { "buildNumber": "1" }   // starting value; EAS raises it on every build
 "android": { "versionCode": 1 } // increment for every Play Store build
 ```
 
-After each TestFlight build, increment `buildNumber` before the next submission.
+EAS raises the build number by itself (`autoIncrement` with `appVersionSource: remote`).
 
 ### app.json Compliance Fields
 
@@ -117,7 +117,7 @@ Current configuration (Phase 17.5):
     "bundleIdentifier": "com.fitflow.app",
     "buildNumber": "1",
     "infoPlist": {
-      "NSPhotoLibraryUsageDescription": "FitFlow uses your photo library to let you share your plan as a PDF.",
+      "NSPhotoLibraryUsageDescription": "FitFlow does not access your photo library.",
       "ITSAppUsesNonExemptEncryption": false
     }
   }
@@ -150,7 +150,7 @@ Requires `apps/mobile/google-service-account.json` (from Google Play Console).
 - [ ] `npm run build --workspace=apps/web` passes
 - [ ] `npm test` passes
 - [ ] EN/TR key parity: 170+ keys matched
-- [ ] `buildNumber` (iOS) incremented
+- [ ] `version` raised if this is a new release
 - [ ] `versionCode` (Android) incremented
 - [ ] Privacy policy URL live at `/privacy`
 - [ ] Changelog written

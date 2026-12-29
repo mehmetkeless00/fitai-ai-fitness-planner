@@ -40,7 +40,18 @@ export const privacyPolicy = {
           'Your plans, including the profile details in them',
           'Your check-ins',
         ],
-        note: 'This data is sent over an encrypted connection and is used only for signing in and syncing. Deleting a plan while you are signed in also deletes its synced copy. To delete your account and everything in it, email us.',
+        note: 'This data is sent over an encrypted connection and is used only for signing in and syncing. To delete your account and everything in it, email us.',
+      },
+      {
+        heading: 'What happens when you sign in, delete or sign out',
+        body: 'If you use an account on the website:',
+        list: [
+          'Plans and check-ins already in the browser without an account move into the first account that signs in there and are uploaded. If someone else made them, clear the website data before you sign in',
+          'Each account’s data is kept separately in the browser',
+          'The app shows your newest 10 plans. Older plans can remain in your account',
+          'Deleting a plan removes its content from your account. Only its ID and its creation and deletion dates remain, so that your other devices delete it too. Offline devices do this the next time they sync',
+          'Signing out hides your data but does not erase it from the browser, and it is not encrypted there. On a shared computer, clear the website data as well. Changes that have not been synced yet are then lost',
+        ],
       },
       {
         heading: 'Sharing your plan',
@@ -101,7 +112,18 @@ export const privacyPolicy = {
           'İçindeki profil bilgileriyle birlikte planların',
           'Takip kayıtların',
         ],
-        note: 'Bu veriler şifreli bağlantıyla gönderilir ve yalnızca giriş ve eşitleme için kullanılır. Giriş yapmışken bir planı silersen eşitlenen kopyası da silinir. Hesabını ve içindeki her şeyi silmek için bize e-posta gönder.',
+        note: 'Bu veriler şifreli bağlantıyla gönderilir ve yalnızca giriş ve eşitleme için kullanılır. Hesabını ve içindeki her şeyi silmek için bize e-posta gönder.',
+      },
+      {
+        heading: 'Giriş yaptığında, sildiğinde ve çıkış yaptığında ne olur?',
+        body: 'Web sitesinde hesap kullanıyorsan:',
+        list: [
+          'Tarayıcıda hesap olmadan oluşturulmuş planlar ve takip kayıtları, orada ilk giriş yapan hesaba geçer ve yüklenir. Bunları başka biri oluşturduysa giriş yapmadan önce site verilerini temizle',
+          'Her hesabın verisi tarayıcıda ayrı tutulur',
+          'Uygulama en yeni 10 planını gösterir. Daha eski planların hesabında kalabilir',
+          'Bir planı sildiğinde içeriği hesabından kaldırılır. Yalnızca kimlik numarası ile oluşturulma ve silinme tarihleri kalır; böylece diğer cihazların da planı siler. Çevrimdışı cihazlar bunu bir sonraki eşitlemede yapar',
+          'Çıkış yapmak verilerini gizler ama tarayıcıdan silmez; veriler orada şifrelenmez. Ortak bir bilgisayarda site verilerini de temizle. Henüz eşitlenmemiş değişiklikler o zaman kaybolur',
+        ],
       },
       {
         heading: 'Planını paylaşma',

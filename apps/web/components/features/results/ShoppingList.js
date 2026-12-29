@@ -49,7 +49,7 @@ export default function ShoppingList({ plan, onPlanChange }) {
                       type="checkbox"
                       className="accent-[#14C06A]"
                       checked={isChecked}
-                      onChange={() => onPlanChange(toggleGroceryItem(plan, item))}
+                      onChange={() => onPlanChange((stored) => toggleGroceryItem(stored, item))}
                     />
                     {item}
                   </label>

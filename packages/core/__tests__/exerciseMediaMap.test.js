@@ -114,3 +114,37 @@ describe('getExerciseColor', () => {
     expect(getExerciseColor('nonexistent')).toBe('#64748b');
   });
 });
+
+// The text must describe what the photo or clip of the same exercise shows.
+describe('text matches the visuals', () => {
+  const texts = (name) => ['en', 'tr'].map((lang) => JSON.stringify(getExerciseDemo(name, lang)).toLowerCase());
+
+  it('overhead press uses an overhand grip', () => {
+    const [en, tr] = texts('Overhead Press');
+    expect(en).toContain('overhand grip');
+    expect(tr).toContain('üstten tutuş');
+    expect(en + tr).not.toMatch(/neutral grip|nötr tutuş/);
+  });
+
+  it('calf raises are done on a flat floor with dumbbells', () => {
+    const [en, tr] = texts('Calf Raises');
+    expect(getExerciseDemo('Calf Raises').equipment).toEqual(['Optional Dumbbells']);
+    expect(en).toContain('flat floor');
+    expect(tr).toContain('düz zemin');
+    expect(en + tr).not.toMatch(/\bstep\b|basama/);
+  });
+
+  it('incline treadmill walk has its own text and equipment', () => {
+    const [en, tr] = texts('Incline treadmill walk');
+    expect(getExerciseDemo('Incline treadmill walk').equipment).toEqual(['Treadmill']);
+    expect(en).toContain('incline');
+    expect(tr).toContain('eğim');
+  });
+
+  it('leg curl is the lying version', () => {
+    const [en, tr] = texts('Leg Curl');
+    expect(en).toContain('face down');
+    expect(tr).toContain('yüzüstü');
+    expect(en + tr).not.toMatch(/\bsit\b|oturun/);
+  });
+});

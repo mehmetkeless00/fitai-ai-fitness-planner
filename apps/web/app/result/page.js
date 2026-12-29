@@ -13,7 +13,8 @@ import WorkoutPlan from '@/components/features/results/WorkoutPlan';
 import MealPlan from '@/components/features/results/MealPlan';
 import ProgressTracker from '@/components/features/results/ProgressTracker';
 import { generatePlanPDF } from '@/utils/pdf-generator';
-import { getActivePlan, updatePlanData, translateMealPlan } from '@fitflow/core';
+import { getActivePlan, getPlan, updatePlanData, translateMealPlan } from '@fitflow/core';
+import { useAuth } from '@/components/layout/AuthProvider';
 import { useLanguage } from '@/components/layout/LanguageProvider';
 
 export default function Result() {
@@ -23,6 +24,7 @@ export default function Result() {
   const [pdfError, setPdfError] = useState(false);
   const tabListRef = useRef(null);
   const { t, lang } = useLanguage();
+  const { syncVersion } = useAuth();
   const r = t.result;
   const wt = t.workoutPlan;
   const m = t.maps;
@@ -33,26 +35,41 @@ export default function Result() {
 
   const [planId, setPlanId] = useState(null);
 
-  useEffect(() => {
-    const entry = getActivePlan();
-    if (entry) {
-      setPlanData(entry.data);
-      setPlanId(entry.id);
-    }
-  }, []);
+  // The version on screen when it could not be saved, so that the next edit builds on it.
+  const unsaved = useRef(null);
+
+  // Stays on the plan that is open, even if another tab made a different one active.
+  const showStoredPlan = () => {
+    const entry = getPlan(planId) || getActivePlan();
+    if (unsaved.current && entry?.id === planId) return;
+    unsaved.current = null;
+    setPlanData(entry?.data || null);
+    setPlanId(entry?.id || null);
+  };
+
+  useEffect(showStoredPlan, [syncVersion]);
 
   // displayPlan is the plan translated to the current UI language for rendering.
   // planData in state always holds the authoritative stored version.
   const displayPlan = useMemo(() => translateMealPlan(planData, lang), [planData, lang]);
 
-  const handlePlanChange = (next) => {
-    // `next.lang` already names the language its meals are written in; stamping the
-    // UI language on it would freeze the meals in the old one.
-    setPlanData(next);
-    if (planId) {
-      updatePlanData(planId, next);
+  // `edit` turns the stored plan into the changed one. It gets the stored version, not
+  // the one on screen: a sync or another tab may have brought a newer one since.
+  const handlePlanChange = (edit) => {
+    const stored = getPlan(planId);
+    if (!stored) {
+      showStoredPlan();
+      return;
     }
+    // The result's `lang` already names the language its meals are written in; stamping
+    // the UI language on it would freeze the meals in the old one.
+    const next = edit(unsaved.current || stored.data);
+    setPlanData(next);
+    unsaved.current = updatePlanData(planId, next) ? null : next;
   };
+
+  const handleDisplayPlanChange = (edit) =>
+    handlePlanChange((stored) => edit(translateMealPlan(stored, lang)));
 
   const handleDownloadPDF = async () => {
     if (!planData) return;
@@ -164,7 +181,7 @@ export default function Result() {
               {/* Nutrition heading + EnergyRing hero */}
               <div>
                 <h2 className="text-xl font-bold text-ink-900 dark:text-white mb-4">{r.nutritionHeading}</h2>
-                <NutritionSummary plan={displayPlan} onPlanChange={handlePlanChange} />
+                <NutritionSummary plan={displayPlan} onPlanChange={handleDisplayPlanChange} />
               </div>
 
               {/* Today's workout summary (uses existing i18n keys) */}
@@ -260,7 +277,7 @@ export default function Result() {
           {activeTab === 'meals' && (
             <div>
               <h2 className="text-xl font-bold text-ink-900 dark:text-white mb-4">{r.mealHeading}</h2>
-              <MealPlan plan={displayPlan} onPlanChange={handlePlanChange} />
+              <MealPlan plan={displayPlan} onPlanChange={handleDisplayPlanChange} />
             </div>
           )}
 

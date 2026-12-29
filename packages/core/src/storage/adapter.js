@@ -16,4 +16,9 @@ export function setStorageAdapter(adapter) {
   _adapter = adapter;
 }
 
+/** The object the data lives in: the injected adapter or the browser's localStorage. */
+export function getStorageObject() {
+  return _adapter || (typeof localStorage !== 'undefined' ? localStorage : null);
+}
+
 export { getAdapter };

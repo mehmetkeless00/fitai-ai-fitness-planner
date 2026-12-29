@@ -5,6 +5,7 @@ import Card from '../../ui/Card';
 import EnergyRing from '../../ui/EnergyRing';
 import MacroBar from '../../ui/MacroBar';
 import ShoppingList from './ShoppingList';
+import { useAuth } from '@/components/layout/AuthProvider';
 import { useLanguage } from '@/components/layout/LanguageProvider';
 import { blendRecoveryScore, listCheckins } from '@fitflow/core';
 
@@ -13,10 +14,11 @@ export default function NutritionSummary({ plan, onPlanChange }) {
   const s = t.nutritionSummary;
   const m = t.maps;
 
+  const { syncVersion } = useAuth();
   const [checkins, setCheckins] = useState([]);
   useEffect(() => {
     setCheckins(listCheckins());
-  }, []);
+  }, [syncVersion]);
 
   const recoveryScore =
     plan?.recoveryScore !== undefined

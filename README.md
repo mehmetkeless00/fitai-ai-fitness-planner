@@ -66,7 +66,7 @@ apps/
   web/                    # Next.js 14: landing, 3-step wizard, result dashboard, saved plans
     components/           # ui, layout and feature components
     utils/                # Localized PDF export, Supabase mirroring
-    supabase/schema.sql   # plans table + Row Level Security policies
+    supabase/             # Tables, Row Level Security policies and migrations
   mobile/                 # Expo SDK 54 / React Native, sharing the same core
 packages/
   core/                   # Pure ESM JavaScript, zero dependencies
@@ -95,7 +95,7 @@ Open [http://localhost:3000](http://localhost:3000). No environment variables re
 ### Optional: accounts & cross-device sync (Supabase)
 
 1. Create a free project at [supabase.com](https://supabase.com)
-2. Run [`apps/web/supabase/schema.sql`](apps/web/supabase/schema.sql) in the SQL Editor (creates the `plans` table with owner-only Row Level Security)
+2. Run [`apps/web/supabase/schema.sql`](apps/web/supabase/schema.sql) in the SQL Editor (creates the tables with owner-only Row Level Security), then the files in [`migrations/`](apps/web/supabase/migrations)
 3. Copy `.env.example` to `.env.local` and fill in your project URL + anon key
 4. (Optional) enable the Google provider under Authentication → Providers
 
@@ -108,7 +108,7 @@ npm test            # run the suite once
 npm run test:watch  # watch mode
 ```
 
-The suite has 361 tests: 332 for the shared engine and 29 for the web app (CI run of 28 December 2026). They cover the plan engine (BMR/TDEE/macro math, calorie floor, training schedules, meal variety, risk flags, localization fallbacks), the allergen filter in both languages, the versioned plan store (including legacy migration and corruption recovery), the cloud sync adapter (with a stubbed Supabase client), and EN/TR dictionary parity — every key must exist in both languages or the suite fails. CI runs tests + build on every push.
+The suite has 506 tests: 372 for the shared engine and 134 for the web app (run of 29 December 2026). They cover the plan engine (BMR/TDEE/macro math, calorie floor, training schedules, meal variety, risk flags, localization fallbacks), the allergen filter in both languages, the versioned plan store (including legacy migration and corruption recovery), cloud sync against an in-memory Supabase (accounts kept apart, deletions, offline changes), and EN/TR dictionary parity — every key must exist in both languages or the suite fails. CI runs tests + build on every push.
 
 ## Roadmap
 

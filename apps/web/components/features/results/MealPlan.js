@@ -135,7 +135,7 @@ export default function MealPlan({ plan, onPlanChange }) {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          onPlanChange(swapMeal(plan, dayIdx, mealType, lang));
+                          onPlanChange((stored) => swapMeal(stored, dayIdx, mealType, lang));
                         }}
                         className="text-xs text-accent-600 dark:text-accent hover:text-accent transition-colors font-medium"
                       >

@@ -14,15 +14,15 @@ const POLICY = {
       },
       {
         heading: 'Data We Store (On-Device Only)',
-        body: 'FitFlow stores the following data in the app\'s own storage on your device:\n\n• Personal profile (age, weight, height, fitness goal)\n• Generated workout and meal plans\n• Daily check-in logs (weight, workouts completed)\n• App preferences (language, units, notification settings)\n\nThis data never leaves your device unless you explicitly use the optional Cloud Sync feature (coming soon).',
+        body: 'FitFlow stores the following data in the app\'s own storage on your device:\n\n• Personal profile (age, gender, weight, height, fitness goal, diet, allergies, notes)\n• Generated workout and meal plans\n• Daily check-in logs (weight, workouts completed)\n• App preferences (language, units, notification settings)\n\nThis data leaves your device only when you share your plan yourself, or if your device\'s own backup (such as Google backup on Android) includes it.',
       },
       {
         heading: 'Data We Do Not Collect',
         body: 'We do not collect:\n\n• Your name or email address\n• Location data\n• Usage analytics or crash reports\n• Device identifiers\n• Any data transmitted to our servers\n\nFitFlow works completely offline. No account is required.',
       },
       {
-        heading: 'Optional Cloud Sync (Coming Soon)',
-        body: 'A future release will offer optional Cloud Sync. If you choose to enable it, your data will be encrypted in transit and stored securely. You can delete your cloud data at any time. Cloud Sync will be strictly opt-in and will require explicit consent.',
+        heading: 'No Account in the App',
+        body: 'The mobile app has no account and does not sync your data. To remove everything, delete the app. The FitFlow website can offer an optional account; its policy is at fitai-ai-fitness-planner.vercel.app/privacy',
       },
       {
         heading: 'Plan PDF Sharing',
@@ -52,15 +52,15 @@ const POLICY = {
       },
       {
         heading: 'Sakladığımız Veriler (Yalnızca Cihazda)',
-        body: 'FitFlow aşağıdaki verileri cihazınızda, uygulamanın kendi depolama alanında saklar:\n\n• Kişisel profil (yaş, kilo, boy, fitness hedefi)\n• Oluşturulan antrenman ve beslenme planları\n• Günlük takip kayıtları (kilo, tamamlanan antrenmanlar)\n• Uygulama tercihleri (dil, birimler, bildirim ayarları)\n\nİsteğe bağlı Bulut Senkronizasyonunu (yakında) açıkça kullanmadığınız sürece bu veriler cihazınızdan çıkmaz.',
+        body: 'FitFlow aşağıdaki verileri cihazınızda, uygulamanın kendi depolama alanında saklar:\n\n• Kişisel profil (yaş, cinsiyet, kilo, boy, fitness hedefi, beslenme tercihi, alerjiler, notlar)\n• Oluşturulan antrenman ve beslenme planları\n• Günlük takip kayıtları (kilo, tamamlanan antrenmanlar)\n• Uygulama tercihleri (dil, birimler, bildirim ayarları)\n\nBu veriler cihazınızdan yalnızca planınızı kendiniz paylaştığınızda veya cihazınızın kendi yedeği (Android\'de Google yedeği gibi) bunları içerdiğinde çıkar.',
       },
       {
         heading: 'Toplamadığımız Veriler',
         body: 'Şunları toplamıyoruz:\n\n• Adınız veya e-posta adresiniz\n• Konum verileri\n• Kullanım analitiği veya kilitlenme raporları\n• Cihaz tanımlayıcıları\n• Sunucularımıza iletilen herhangi bir veri\n\nFitFlow tamamen çevrimdışı çalışır. Hesap gerekmez.',
       },
       {
-        heading: 'İsteğe Bağlı Bulut Senkronizasyonu (Yakında)',
-        body: 'Gelecekteki bir sürümde isteğe bağlı Bulut Senkronizasyonu sunulacaktır. Etkinleştirmeyi seçerseniz verileriniz aktarım sırasında şifrelenerek güvenli şekilde saklanacaktır. Bulut verilerinizi istediğiniz zaman silebilirsiniz. Bulut Senkronizasyonu kesinlikle isteğe bağlı olacak ve açık onay gerektirecektir.',
+        heading: 'Uygulamada Hesap Yok',
+        body: 'Mobil uygulamada hesap yoktur ve verileriniz eşitlenmez. Her şeyi silmek için uygulamayı kaldırın. FitFlow web sitesi isteğe bağlı bir hesap sunabilir; web sitesinin politikası: fitai-ai-fitness-planner.vercel.app/privacy',
       },
       {
         heading: 'Plan PDF Paylaşımı',
