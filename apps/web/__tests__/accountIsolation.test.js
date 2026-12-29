@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  activateAccount,
   deletePlan,
   getActivePlan,
   listCheckins,
@@ -10,22 +11,24 @@ import {
 } from '@fitflow/core';
 import { fullSync } from '../utils/cloudSync.js';
 import { makeDatabase } from './helpers/fakeSupabase.js';
-import { makeDevice, samplePlan } from './helpers/devices.js';
+import { makeDevice, otherTab, samplePlan } from './helpers/devices.js';
 
 const day = (n) => `2026-06-${String(n).padStart(2, '0')}`;
 const names = () => listPlans().map((p) => p.name).sort();
 const rowsOf = (db, table, user) => db.tables[table].filter((r) => r.user_id === user);
 
 describe.each([
-  ['before the updated_at migration', false],
-  ['after the updated_at migration', true],
-])('two accounts on one browser, %s', (_label, withUpdatedAt) => {
+  ['before the updated_at migration', { withUpdatedAt: false }],
+  ['after the updated_at migration', { withUpdatedAt: true }],
+  ['with a server clock 5 minutes ahead', { withUpdatedAt: true, ahead: 300_000 }],
+  ['with a server clock 5 minutes behind', { withUpdatedAt: true, ahead: -300_000 }],
+])('two accounts on one browser, %s', (_label, options) => {
   let db;
   let browser;
 
   beforeEach(() => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    db = makeDatabase({ withUpdatedAt });
+    db = makeDatabase(options);
     browser = makeDevice(db);
   });
 
@@ -141,6 +144,45 @@ describe.each([
     await browser.sync();
     expect(db.tables.plans[0].data.deleted).toBe(true);
     expect(listPlans()).toEqual([]);
+  });
+
+  // Regression: all tabs share localStorage, so the tab that hears about the switch
+  // second used to believe nothing had changed and kept the old account on screen.
+  it('a second tab notices the switch and never writes its old data into the new account', async () => {
+    await browser.signIn('user-a');
+    saveCheckin({ date: day(1), weight: 91.7, workoutsDone: [] });
+    await browser.settle();
+    const secondTab = otherTab(browser.storage);
+    globalThis.localStorage = secondTab;
+    expect(listCheckins()).toHaveLength(1);
+
+    browser.signOut();
+    await browser.signIn('user-b');
+
+    // The second tab has not heard yet: what it saves still belongs to A.
+    globalThis.localStorage = secondTab;
+    saveCheckin({ date: day(2), weight: 91.5, workoutsDone: [] });
+    expect(activateAccount('user-b')).toBe(true);
+    expect(listCheckins()).toEqual([]);
+    await browser.sync();
+    expect(rowsOf(db, 'checkins', 'user-b')).toEqual([]);
+
+    await browser.signIn('user-a');
+    expect(rowsOf(db, 'checkins', 'user-a').map((r) => r.weight).sort()).toEqual([91.5, 91.7]);
+  });
+
+  it('a full disk while switching does not mix the accounts', async () => {
+    await browser.signIn('user-a');
+    savePlan(samplePlan(1), 'A plan');
+    await browser.settle();
+    browser.storage.full = (key) => key === 'fitflow.account';
+    await browser.signIn('user-b');
+    savePlan(samplePlan(2), 'B plan');
+    await browser.settle();
+    await browser.signIn('user-a');
+    expect(names()).toEqual(['A plan']);
+    expect(rowsOf(db, 'plans', 'user-a').map((r) => r.name)).toEqual(['A plan']);
+    expect(rowsOf(db, 'plans', 'user-b').map((r) => r.name)).toEqual(['B plan']);
   });
 
   it('data made before signing in moves into the first account and only there', async () => {

@@ -19,6 +19,13 @@ export class MemoryStorage {
   }
 }
 
+/** Another tab of the same browser: the same stored data, but its own localStorage object. */
+export function otherTab(storage) {
+  const tab = new MemoryStorage();
+  tab.map = storage.map;
+  return tab;
+}
+
 /** A browser with its own storage and connection. Only one is "in use" at a time. */
 export function makeDevice(db) {
   const device = { storage: new MemoryStorage(), client: makeClient(db, null) };

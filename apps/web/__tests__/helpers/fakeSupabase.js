@@ -4,23 +4,26 @@
 
 const UNIQUE = { plans: [['id']], checkins: [['id'], ['user_id', 'date']] };
 
+const earliest = (a, b) => (a < b ? a : b);
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
-export function makeDatabase({ withUpdatedAt = false } = {}) {
+/** `ahead`: how many ms the server clock is ahead of the devices. */
+export function makeDatabase({ withUpdatedAt = false, ahead = 0 } = {}) {
   const tables = { plans: [], checkins: [] };
-  let clock = null;
 
-  const now = () => new Date(clock ?? Date.now()).toISOString();
+  const now = () => new Date(Date.now() + ahead).toISOString();
 
-  // Same rules as the trigger in supabase/migrations.
-  const stamp = (next, old) => {
-    if (!withUpdatedAt) return next;
-    if (!old) return { ...next, updated_at: next.updated_at || now() };
-    if (next.updated_at === old.updated_at) return { ...next, updated_at: now() };
-    return next.updated_at < old.updated_at ? null : next;
+  // Same rules as the triggers in supabase/migrations.
+  const stamp = (row, old) => {
+    if (!withUpdatedAt) return row;
+    if (old?.data?.deleted && !row.data?.deleted) return null;
+    if (!old) return { ...row, updated_at: earliest(row.updated_at || now(), now()) };
+    const latest = [now(), new Date(Date.parse(old.updated_at) + 1).toISOString()].sort()[1];
+    if (row.updated_at === old.updated_at) return { ...row, updated_at: latest };
+    return row.updated_at < old.updated_at ? null : { ...row, updated_at: earliest(row.updated_at, latest) };
   };
 
-  return { tables, withUpdatedAt, stamp, setNow: (iso) => { clock = iso; } };
+  return { tables, withUpdatedAt, stamp, setServerClock: (ms) => { ahead = ms; } };
 }
 
 /** A device's client. `session` is the signed-in user id, or null. */
@@ -100,7 +103,7 @@ class Query {
   }
   updateRows() { return this.visible().flatMap((row) => this.write(row, this.values)); }
   deleteRows() {
-    const gone = this.visible();
+    const gone = this.table === 'plans' ? [] : this.visible(); // no delete policy on plans
     this.db.tables[this.table] = this.all.filter((r) => !gone.includes(r));
     return gone;
   }

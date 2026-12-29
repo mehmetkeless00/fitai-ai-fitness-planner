@@ -1,7 +1,7 @@
 import { getAdapter } from './storage/adapter.js';
 import { accountKey, getActiveAccount } from './storage/account.js';
 import { makeUuid } from './ids.js';
-import { hasUnsyncedChanges, nextStamp } from './revision.js';
+import { confirmSynced, hasUnsyncedChanges, nextStamp } from './revision.js';
 
 const STORE_KEY = 'fitflow.progress.v1';
 export const MAX_ENTRIES = 120;
@@ -87,7 +87,11 @@ export function saveCheckin({ date, weight, workoutsDone = [] }) {
     existing.updatedAt = nextStamp(existing.updatedAt);
     entry = existing;
   } else {
-    entry = { id: makeUuid(), date, weight: weight ?? null, workoutsDone, updatedAt: nextStamp() };
+    // Logged again after a deletion: this replaces the cloud's row for the day, so it
+    // counts as a change to a known day, not as one the cloud has never confirmed.
+    const deletedAt = store.deleted?.[date]?.at;
+    entry = { id: makeUuid(), date, weight: weight ?? null, workoutsDone, updatedAt: nextStamp(deletedAt) };
+    if (deletedAt) entry.syncedAt = deletedAt;
     store.entries.push(entry);
   }
 
@@ -106,7 +110,7 @@ export function deleteCheckin(id) {
   if (!removed) return;
   store.entries = store.entries.filter((e) => e.id !== id);
   // Remembered until the cloud confirms, so a delete made offline is not undone by the next sync.
-  if (getActiveAccount()) store.deleted = { ...store.deleted, [removed.date]: { at: nextStamp() } };
+  if (getActiveAccount()) store.deleted = { ...store.deleted, [removed.date]: { at: nextStamp(removed.updatedAt) } };
   writeStore(store);
   // date lets the cloud delete by (user, day): another device may own the row's id.
   notify('delete', { id, date: removed.date });
@@ -134,12 +138,13 @@ export function listDeletedCheckins() {
   return readStore().deleted || {};
 }
 
-/** Records what the cloud now holds: a list of { date, updatedAt }. */
+/** Records what the cloud stored: a list of { date, version, storedAt }, as in markPlanSynced. */
 export function markCheckinsSynced(items) {
   const store = readStore();
-  const stamps = new Map(items.map((i) => [i.date, i.updatedAt]));
+  const byDate = new Map(items.map((i) => [i.date, i]));
   for (const entry of store.entries) {
-    if (stamps.has(entry.date)) entry.syncedAt = stamps.get(entry.date);
+    const item = byDate.get(entry.date);
+    if (item) confirmSynced(entry, item.version, item.storedAt);
   }
   writeStore(store);
 }

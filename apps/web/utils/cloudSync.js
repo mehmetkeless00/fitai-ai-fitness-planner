@@ -6,6 +6,8 @@
 import {
   checkinSyncActions,
   getActiveAccount,
+  getCheckin,
+  hasUnsyncedChanges,
   importCheckins,
   importPlans,
   listCheckins,
@@ -25,14 +27,18 @@ import { getSupabase } from '../lib/supabase';
 
 const PLAN_COLUMNS = 'id, name, created_at, data';
 const CHECKIN_COLUMNS = 'id, date, weight, workouts_done, created_at';
-const UNKNOWN_COLUMN = '42703';
+// Postgres and PostgREST codes for a column that does not exist.
+const UNKNOWN_COLUMN = ['42703', 'PGRST204'];
 
-// One cloud task at a time: a live edit must not race the full sync that is reading the same row.
+// One cloud task at a time, also across tabs: a live edit must not race a full sync
+// that is reading the same row.
 let queue = Promise.resolve();
+const exclusively = (task) =>
+  globalThis.navigator?.locks ? navigator.locks.request('fitflow.sync', task) : task();
 
 function enqueue(userId, client, task) {
   if (!client || !userId) return Promise.resolve();
-  queue = queue.then(async () => {
+  const run = async () => {
     try {
       // Without this user's session, row-level security answers "no rows" instead of
       // an error, which would look like an empty cloud.
@@ -41,7 +47,8 @@ function enqueue(userId, client, task) {
     } catch (err) {
       console.error('Cloud sync failed:', err);
     }
-  });
+  };
+  queue = queue.then(() => exclusively(run));
   return queue;
 }
 
@@ -76,8 +83,9 @@ function toCheckinRow(entry, userId) {
   };
 }
 
+const iso = (value) => new Date(value).toISOString();
+
 function stampsOf(row) {
-  const iso = (value) => new Date(value).toISOString();
   const updatedAt = row.updated_at ? iso(row.updated_at) : undefined;
   return { updatedAt, storedAt: updatedAt || iso(row.created_at || Date.now()) };
 }
@@ -107,31 +115,48 @@ function toCheckinEntry(row) {
 const asStored = ({ deleted, storedAt, ...entry }) => ({ ...entry, updatedAt: storedAt, syncedAt: storedAt });
 
 // `updated_at` only exists once its migration has run (supabase/migrations).
-async function download(client, table, columns, userId, orderBy) {
-  const select = (cols) =>
-    rowsOf(client.from(table).select(cols).eq('user_id', userId).order(orderBy, { ascending: false }));
-  try {
-    return { rows: await select(`${columns}, updated_at`), hasTimestamps: true };
-  } catch (error) {
-    if (error?.code !== UNKNOWN_COLUMN) throw error;
-    return { rows: await select(columns), hasTimestamps: false };
+const lacksTimestamps = new WeakSet();
+
+async function withTimestamps(client, request) {
+  if (!lacksTimestamps.has(client)) {
+    try {
+      return await request(true);
+    } catch (error) {
+      if (!UNKNOWN_COLUMN.includes(error?.code)) throw error;
+      lacksTimestamps.add(client);
+    }
   }
+  return request(false);
 }
 
-// Updates or inserts, but never over a deletion marker: a device that has not heard
-// of the deletion yet must not bring the plan back.
-async function uploadPlan(client, entry, userId, sendTime) {
-  const row = toRow(entry, userId);
-  if (sendTime) row.updated_at = entry.updatedAt;
-  let written = await rowsOf(
-    client.from('plans').update(row).match({ id: entry.id, user_id: userId }).is('data->>deleted', null).select('id')
+const download = (client, table, columns, userId, orderBy) =>
+  withTimestamps(client, (timed) =>
+    rowsOf(
+      client
+        .from(table)
+        .select(timed ? `${columns}, updated_at` : columns)
+        .eq('user_id', userId)
+        .order(orderBy, { ascending: false })
+    )
   );
-  if (written.length === 0) {
-    written = await rowsOf(
-      client.from('plans').upsert(row, { onConflict: 'id', ignoreDuplicates: true }).select('id')
+
+const storedAt = (row) => (row.updated_at ? iso(row.updated_at) : undefined);
+
+// Updates or inserts, but never over a deletion marker: a device that has not heard
+// of the deletion yet must not bring the plan back. `live` changes happen now, so the
+// server sets the time; retried ones carry the time they were made.
+async function uploadPlan(client, entry, userId, live) {
+  const written = await withTimestamps(client, async (timed) => {
+    const row = toRow(entry, userId);
+    if (timed && !live) row.updated_at = entry.updatedAt;
+    const returned = timed ? 'id, updated_at' : 'id';
+    const updated = await rowsOf(
+      client.from('plans').update(row).match({ id: entry.id, user_id: userId }).is('data->>deleted', null).select(returned)
     );
-  }
-  if (written.length > 0 && isShowing(userId)) markPlanSynced(entry.id, entry.updatedAt);
+    if (updated.length > 0) return updated;
+    return rowsOf(client.from('plans').upsert(row, { onConflict: 'id', ignoreDuplicates: true }).select(returned));
+  });
+  if (written.length > 0 && isShowing(userId)) markPlanSynced(entry.id, entry.updatedAt, storedAt(written[0]));
 }
 
 // Leaves an empty marker instead of removing the row, so the user's other devices
@@ -147,19 +172,29 @@ async function erasePlan(client, id, userId) {
   if (isShowing(userId)) markPlanDeletionSynced(id);
 }
 
-async function uploadCheckins(client, entries, userId, sendTime) {
+async function uploadCheckins(client, entries, userId, live) {
   if (entries.length === 0) return;
-  const rows = entries.map((e) => ({
-    ...toCheckinRow(e, userId),
-    ...(sendTime ? { updated_at: e.updatedAt } : {}),
-  }));
   // One check-in per user per day. Another device may already hold this day under
   // a different id; resolve on the day, not the id.
-  const written = await rowsOf(
-    client.from('checkins').upsert(rows, { onConflict: 'user_id,date' }).select('date')
+  const written = await withTimestamps(client, (timed) =>
+    rowsOf(
+      client
+        .from('checkins')
+        .upsert(
+          entries.map((e) => ({
+            ...toCheckinRow(e, userId),
+            ...(timed && !live ? { updated_at: e.updatedAt } : {}),
+          })),
+          { onConflict: 'user_id,date' }
+        )
+        .select(timed ? 'date, updated_at' : 'date')
+    )
   );
-  const dates = new Set(written.map((r) => r.date));
-  if (isShowing(userId)) markCheckinsSynced(entries.filter((e) => dates.has(e.date)));
+  if (!isShowing(userId)) return;
+  const versions = new Map(entries.map((e) => [e.date, e.updatedAt]));
+  markCheckinsSynced(
+    written.map((row) => ({ date: row.date, version: versions.get(row.date), storedAt: storedAt(row) }))
+  );
 }
 
 async function eraseCheckin(client, date, userId) {
@@ -179,7 +214,7 @@ async function eachSafely(items, task) {
 }
 
 async function syncPlans(client, userId) {
-  const { rows, hasTimestamps } = await download(client, 'plans', PLAN_COLUMNS, userId, 'created_at');
+  const rows = await download(client, 'plans', PLAN_COLUMNS, userId, 'created_at');
   if (!isShowing(userId)) return;
 
   const deletedHere = listDeletedPlans();
@@ -188,11 +223,11 @@ async function syncPlans(client, userId) {
   importPlans(take.map(asStored));
 
   await eachSafely(erase, (id) => erasePlan(client, id, userId));
-  await eachSafely(push, (entry) => uploadPlan(client, entry, userId, hasTimestamps));
+  await eachSafely(push, (entry) => uploadPlan(client, entry, userId, false));
 }
 
 async function syncCheckins(client, userId) {
-  const { rows, hasTimestamps } = await download(client, 'checkins', CHECKIN_COLUMNS, userId, 'date');
+  const rows = await download(client, 'checkins', CHECKIN_COLUMNS, userId, 'date');
   if (!isShowing(userId)) return;
 
   const deletedHere = listDeletedCheckins();
@@ -203,25 +238,35 @@ async function syncCheckins(client, userId) {
 
   await eachSafely(erase, (date) => eraseCheckin(client, date, userId));
   try {
-    await uploadCheckins(client, push, userId, hasTimestamps);
+    await uploadCheckins(client, push, userId, false);
   } catch {
-    await eachSafely(push, (entry) => uploadCheckins(client, [entry], userId, hasTimestamps));
+    await eachSafely(push, (entry) => uploadCheckins(client, [entry], userId, false));
   }
 }
+
+// Sends the newest local version, not the one from when the change was queued: an
+// earlier task may already have sent it, or the account may have changed.
+const unsynced = (entries, matches) => entries.find((e) => matches(e) && hasUnsyncedChanges(e));
 
 // Handles a single local mutation. Exported for tests (client injectable).
 export function mirrorMutation(type, payload, userId, client = getSupabase()) {
   return enqueue(userId, client, async () => {
-    if (type === 'save') await uploadPlan(client, payload, userId, false);
-    else if (type === 'delete') await erasePlan(client, payload.id, userId);
+    if (type === 'delete') return erasePlan(client, payload.id, userId);
+    if (type !== 'save' || !isShowing(userId)) return;
+    const entry = unsynced(listPlans(), (p) => p.id === payload.id);
+    if (entry) await uploadPlan(client, entry, userId, true);
   });
 }
 
 // Handles a single check-in mutation. Exported for tests (client injectable).
 export function mirrorCheckinMutation(type, payload, userId, client = getSupabase()) {
   return enqueue(userId, client, async () => {
-    if (type === 'save') await uploadCheckins(client, [payload], userId, false);
-    else if (type === 'delete') await eraseCheckin(client, payload.date, userId);
+    // Logged again since: the save that follows replaces the row.
+    if (type === 'delete' && isShowing(userId) && getCheckin(payload.date)) return;
+    if (type === 'delete') return eraseCheckin(client, payload.date, userId);
+    if (type !== 'save' || !isShowing(userId)) return;
+    const entry = unsynced(listCheckins(), (c) => c.date === payload.date);
+    if (entry) await uploadCheckins(client, [entry], userId, true);
   });
 }
 

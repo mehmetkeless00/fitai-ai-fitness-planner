@@ -149,7 +149,7 @@ export default function WorkoutPlan({ plan, onPlanChange }) {
                                     type="button"
                                     onClick={(e) => {
                                       e.stopPropagation();
-                                      onPlanChange(swapExercise(plan, dayIdx, exIdx));
+                                      onPlanChange((stored) => swapExercise(stored, dayIdx, exIdx));
                                     }}
                                     className="text-xs text-accent-600 dark:text-accent hover:text-accent transition-colors font-medium"
                                   >

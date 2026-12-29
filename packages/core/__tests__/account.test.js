@@ -77,6 +77,16 @@ describe('accounts', () => {
     expect(listPlans()).toEqual([]);
   });
 
+  it('keep the oldest-format plan when the disk is too full to convert it', () => {
+    localStorage.setItem('userPlan', JSON.stringify(plan(1)));
+    const { setItem } = localStorage;
+    localStorage.setItem = () => { throw new Error('QuotaExceededError'); };
+    expect(listPlans()).toHaveLength(1);
+    localStorage.setItem = setItem;
+    expect(localStorage.getItem('userPlan')).not.toBeNull();
+    expect(listPlans()).toHaveLength(1);
+  });
+
   it('keep the later check-in when both have the same day', () => {
     activateAccount('a');
     saveCheckin({ date: '2026-06-01', weight: 80 });
@@ -105,10 +115,32 @@ describe('change tracking', () => {
   it('check-ins are tracked the same way', () => {
     activateAccount('a');
     saveCheckin({ date: '2026-06-01', weight: 80 });
-    markCheckinsSynced(listCheckins());
+    markCheckinsSynced(listCheckins().map((c) => ({ date: c.date, version: c.updatedAt })));
     expect(hasUnsyncedChanges(listCheckins()[0])).toBe(false);
     saveCheckin({ date: '2026-06-01', weight: 79 });
     expect(hasUnsyncedChanges(listCheckins()[0])).toBe(true);
+  });
+
+  it("takes over the server's time, so the next change counts as later than it", () => {
+    activateAccount('a');
+    const id = savePlan(plan(1), 'one');
+    const server = '2099-01-01T00:00:00.000Z';
+    markPlanSynced(id, listPlans()[0].updatedAt, server);
+    expect(hasUnsyncedChanges(listPlans()[0])).toBe(false);
+    renamePlan(id, 'two');
+    expect(listPlans()[0].updatedAt > server).toBe(true);
+    deletePlan(id);
+    expect(listDeletedPlans()[id].at > server).toBe(true);
+  });
+
+  it('a change made while the upload was running stays unsynced and later than it', () => {
+    activateAccount('a');
+    const id = savePlan(plan(1), 'one');
+    const sent = listPlans()[0].updatedAt;
+    renamePlan(id, 'two');
+    markPlanSynced(id, sent, '2099-01-01T00:00:00.000Z');
+    expect(hasUnsyncedChanges(listPlans()[0])).toBe(true);
+    expect(listPlans()[0].updatedAt > '2099-01-01T00:00:00.000Z').toBe(true);
   });
 
   it('stamps always move forward, even when the clock is set back', () => {

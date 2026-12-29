@@ -14,7 +14,7 @@ import {
   setProgressSyncHandler,
   deleteCheckin,
 } from '@fitflow/core';
-import { enableCloudSync, mirrorMutation, mirrorCheckinMutation, fullSync } from '../utils/cloudSync.js';
+import { enableCloudSync, mirrorMutation, fullSync } from '../utils/cloudSync.js';
 import { makeDatabase } from './helpers/fakeSupabase.js';
 import { makeDevice, MemoryStorage, samplePlan as sample } from './helpers/devices.js';
 
@@ -75,7 +75,6 @@ describe('sync handler notifications', () => {
 });
 
 describe('cloud adapter', () => {
-  const entry = { id: 'abc', name: 'X', createdAt: '2026-01-01T00:00:00Z', data: sample(1) };
   let db;
   let device;
 
@@ -86,10 +85,13 @@ describe('cloud adapter', () => {
   });
 
   it('stores a saved plan under the user, and saving again updates the same row', async () => {
-    await mirrorMutation('save', entry, 'user-1', device.client);
-    await mirrorMutation('save', { ...entry, name: 'Y' }, 'user-1', device.client);
+    const id = savePlan(sample(1), 'X');
+    await device.settle();
+    renamePlan(id, 'Y');
+    await device.settle();
+    const [{ createdAt }] = listPlans();
     expect(db.tables.plans).toEqual([
-      { id: 'abc', user_id: 'user-1', name: 'Y', created_at: entry.createdAt, data: entry.data },
+      { id, user_id: 'user-1', name: 'Y', created_at: createdAt, data: sample(1) },
     ]);
   });
 
@@ -139,19 +141,21 @@ describe('check-in cloud sync', () => {
 
   it('stores a check-in under the user and deletes it by day', async () => {
     await device.signIn('user-1');
-    const entry = { id: 'c1', date: '2026-06-12', weight: 79.5, workoutsDone: ['Monday'] };
-    await mirrorCheckinMutation('save', entry, 'user-1', device.client);
+    const id = saveCheckin({ date: '2026-06-12', weight: 79.5, workoutsDone: ['Monday'] });
+    await device.settle();
     expect(db.tables.checkins).toEqual([
-      { id: 'c1', user_id: 'user-1', date: '2026-06-12', weight: 79.5, workouts_done: ['Monday'] },
+      { id, user_id: 'user-1', date: '2026-06-12', weight: 79.5, workouts_done: ['Monday'] },
     ]);
-    await mirrorCheckinMutation('delete', { id: 'other-id', date: '2026-06-12' }, 'user-1', device.client);
+    deleteCheckin(id);
+    await device.settle();
     expect(db.tables.checkins).toEqual([]);
   });
 
   it('live saves resolve conflicts on (user_id, date), not id', async () => {
-    db.tables.checkins.push(cloudDay());
     await device.signIn('user-1');
-    await mirrorCheckinMutation('save', { id: 'c1', date: '2026-06-11', weight: 80 }, 'user-1', device.client);
+    db.tables.checkins.push(cloudDay());
+    saveCheckin({ date: '2026-06-11', weight: 80 });
+    await device.settle();
     expect(db.tables.checkins).toHaveLength(1);
     expect(db.tables.checkins[0].weight).toBe(80);
   });

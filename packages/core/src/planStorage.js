@@ -1,7 +1,7 @@
 import { getAdapter } from './storage/adapter.js';
 import { accountKey, getActiveAccount } from './storage/account.js';
 import { makeUuid } from './ids.js';
-import { hasUnsyncedChanges, nextStamp } from './revision.js';
+import { confirmSynced, hasUnsyncedChanges, nextStamp } from './revision.js';
 
 const STORE_KEY = 'fitflow.plans.v2';
 const LEGACY_KEY = 'userPlan';
@@ -77,7 +77,8 @@ function migrateLegacy(storage) {
     const entry = makeEntry(data);
     store.plans = [entry];
     store.activeId = entry.id;
-    writeStore(store, null);
+    // Keep the original when the copy could not be saved: it is the only one.
+    if (!writeStore(store, null)) return store;
   } catch {
     // Corrupted legacy data: drop it rather than crash forever.
   }
@@ -192,7 +193,7 @@ export function deletePlan(id) {
   // Remembered so a delete made offline still reaches the cloud, and so a late
   // download cannot bring the plan back. Without an account there is no cloud copy.
   if (removed && getActiveAccount()) {
-    const deleted = { ...store.deleted, [id]: { at: nextStamp(), synced: false } };
+    const deleted = { ...store.deleted, [id]: { at: nextStamp(removed.updatedAt), synced: false } };
     store.deleted = trimDeleted(deleted);
   }
   writeStore(store);
@@ -213,12 +214,12 @@ export function listDeletedPlans() {
   return readStore().deleted || {};
 }
 
-/** Records that the cloud holds the version of the plan stamped `updatedAt`. */
-export function markPlanSynced(id, updatedAt) {
+/** Records that the cloud stored the version stamped `version`, at server time `storedAt`. */
+export function markPlanSynced(id, version, storedAt) {
   const store = readStore();
   const plan = store.plans.find((p) => p.id === id);
   if (!plan) return;
-  plan.syncedAt = updatedAt;
+  confirmSynced(plan, version, storedAt);
   writeStore(store);
 }
 

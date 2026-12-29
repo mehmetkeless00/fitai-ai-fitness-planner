@@ -16,16 +16,18 @@ const DAY = '2026-06-10';
 const names = () => listPlans().map((p) => p.name).sort();
 
 describe.each([
-  ['before the updated_at migration', false],
-  ['after the updated_at migration', true],
-])('one account on two devices, %s', (_label, withUpdatedAt) => {
+  ['before the updated_at migration', { withUpdatedAt: false }],
+  ['after the updated_at migration', { withUpdatedAt: true }],
+  ['with a server clock 5 minutes ahead', { withUpdatedAt: true, ahead: 300_000 }],
+  ['with a server clock 5 minutes behind', { withUpdatedAt: true, ahead: -300_000 }],
+])('one account on two devices, %s', (_label, options) => {
   let db;
   let phone;
   let laptop;
 
   beforeEach(() => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    db = makeDatabase({ withUpdatedAt });
+    db = makeDatabase(options);
     phone = makeDevice(db);
     laptop = makeDevice(db);
   });
@@ -157,6 +159,34 @@ describe.each([
     expect(db.tables.checkins).toHaveLength(1);
   });
 
+  // Regression: the answer to a live save used to be stored with the device's time, so
+  // with a slow clock the next offline change looked older than what it was based on.
+  it('offline changes right after a sync are kept, several in a row', async () => {
+    const id = await sharePlan();
+    saveCheckin({ date: DAY, weight: 80, workoutsDone: [] });
+    renamePlan(id, 'Online 1');
+    renamePlan(id, 'Online 2');
+    await laptop.settle();
+    laptop.client.offline = true;
+    renamePlan(id, 'Offline');
+    deleteCheckin(listCheckins()[0].id);
+    saveCheckin({ date: DAY, weight: 78, workoutsDone: [] });
+    await laptop.settle();
+    laptop.client.offline = false;
+    await laptop.sync();
+    await phone.sync();
+    expect(names()).toEqual(['Offline']);
+    expect(listCheckins().map((c) => c.weight)).toEqual([78]);
+  });
+
+  it('a synced plan whose row is gone from the cloud stays here but is not uploaded again', async () => {
+    await sharePlan();
+    db.tables.plans = [];
+    await laptop.sync();
+    expect(names()).toEqual(['Shared']);
+    expect(db.tables.plans).toEqual([]);
+  });
+
   it('an edit made while a sync is running is kept', async () => {
     const id = await sharePlan();
     let edited = false;
@@ -232,4 +262,39 @@ describe('both devices edited the same thing (needs updated_at)', () => {
       vi.useRealTimers();
     }
   });
+});
+
+it('changes are not dropped after the server clock is set back', async () => {
+  const db = makeDatabase({ withUpdatedAt: true, ahead: 5000 });
+  const phone = makeDevice(db);
+  await phone.signIn('user-a');
+  const id = savePlan(samplePlan(1), 'First');
+  await phone.settle();
+  db.setServerClock(0);
+  renamePlan(id, 'Live');
+  await phone.settle();
+  expect(db.tables.plans[0].name).toBe('Live');
+  phone.client.offline = true;
+  renamePlan(id, 'Offline');
+  await phone.settle();
+  phone.client.offline = false;
+  await phone.sync();
+  expect(db.tables.plans[0].name).toBe('Offline');
+  deletePlan(id);
+  await phone.settle();
+  expect(db.tables.plans[0].data.deleted).toBe(true);
+});
+
+it('the database keeps a plan deleted even when an old app version uploads it', async () => {
+  const db = makeDatabase({ withUpdatedAt: true });
+  const phone = makeDevice(db);
+  await phone.signIn('user-a');
+  const id = savePlan(samplePlan(1), 'Gone');
+  await phone.settle();
+  deletePlan(id);
+  await phone.settle();
+  await phone.client.from('plans').upsert({ id, user_id: 'user-a', name: 'Back', data: samplePlan(1) });
+  await phone.client.from('plans').delete().eq('id', id);
+  expect(db.tables.plans).toHaveLength(1);
+  expect(db.tables.plans[0].data.deleted).toBe(true);
 });

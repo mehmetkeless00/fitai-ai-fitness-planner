@@ -12,7 +12,7 @@ import GoalsForm from '@/components/features/form/GoalsForm';
 import PreferencesForm from '@/components/features/form/PreferencesForm';
 import PremiumLoadingScreen from '@/components/ui/PremiumLoadingScreen';
 import { useLanguage } from '@/components/layout/LanguageProvider';
-import { generateSmartPlan, savePlan } from '@fitflow/core';
+import { generateSmartPlan, getActiveAccount, savePlan } from '@fitflow/core';
 
 export default function CreatePlan() {
   const router = useRouter();
@@ -45,7 +45,10 @@ export default function CreatePlan() {
       });
 
       // Without a pause the loading screen would only flash.
+      const account = getActiveAccount();
       await new Promise((resolve) => setTimeout(resolve, 1200));
+      // Someone else signed in from another tab meanwhile: this is not their plan.
+      if (getActiveAccount() !== account) return;
 
       const planData = {
         ...formData,

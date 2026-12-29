@@ -10,9 +10,11 @@ describe('planSyncActions', () => {
   const clean = { id: 'p', updatedAt: T1, syncedAt: T1 };
   const edited = { id: 'p', updatedAt: T2, syncedAt: T1 };
   const cases = [
-    ['only here: push', [clean], [], {}, { push: ['p'] }],
+    ['never uploaded: push', [{ id: 'p', updatedAt: T1 }], [], {}, { push: ['p'] }],
+    ['synced before, gone from the cloud: leave alone', [clean], [], {}, {}],
     ['only in the cloud: take', [], [{ id: 'p' }], {}, { take: ['p'] }],
     ['unchanged here: take', [clean], [{ id: 'p', updatedAt: T3 }], {}, { take: ['p'] }],
+    ['unchanged here, download older than the last sync: ignore', [{ id: 'p', updatedAt: T2, syncedAt: T2 }], [{ id: 'p', updatedAt: T1 }], {}, {}],
     ['changed here, no server time: push', [edited], [{ id: 'p' }], {}, { push: ['p'] }],
     ['changed here last: push', [edited], [{ id: 'p', updatedAt: T1 }], {}, { push: ['p'] }],
     ['changed in the cloud last: take', [edited], [{ id: 'p', updatedAt: T3 }], {}, { take: ['p'] }],
@@ -36,6 +38,7 @@ describe('checkinSyncActions', () => {
   const cases = [
     ['never synced, only here: push', [never], [], {}, { push: ['c'] }],
     ['synced before, gone from the cloud: leave alone', [clean], [], {}, {}],
+    ['unchanged here, download older than the last sync: ignore', [{ ...clean, updatedAt: T2, syncedAt: T2 }], cloud(T1), {}, {}],
     ['never synced, no server time: the cloud wins', [never], cloud(), {}, { take: ['c'] }],
     ['edited since the last sync, no server time: push', [edited], cloud(), {}, { push: ['c'] }],
     ['edited here last: push', [never], cloud(T1), {}, { push: ['c'] }],

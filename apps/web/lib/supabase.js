@@ -7,12 +7,15 @@ const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 export const isCloudEnabled = Boolean(url && anonKey);
 
+// Named here so that signing out works offline, when Supabase cannot end the session.
+export const SESSION_KEY = 'fitflow.auth';
+
 let client = null;
 
 export function getSupabase() {
   if (!isCloudEnabled) return null;
   if (!client) {
-    client = createClient(url, anonKey);
+    client = createClient(url, anonKey, { auth: { storageKey: SESSION_KEY } });
   }
   return client;
 }

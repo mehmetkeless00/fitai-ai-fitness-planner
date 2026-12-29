@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Card from '../../ui/Card';
 import Button from '../../ui/Button';
 import Input from '../../ui/Input';
+import { useAuth } from '@/components/layout/AuthProvider';
 import { useLanguage } from '@/components/layout/LanguageProvider';
 import { listCheckins, getCheckin, saveCheckin, toDateKey, parseDateKey } from '@fitflow/core';
 import { recommendCalorieAdjustment, applyCalorieAdjustment, countRecentWorkouts } from '@fitflow/core';
@@ -53,20 +54,23 @@ export default function ProgressTracker({ plan, onPlanChange }) {
   const [weight, setWeight] = useState('');
   const [doneToday, setDoneToday] = useState([]);
   const [saved, setSaved] = useState(false);
+  const { syncVersion } = useAuth();
+  // What the user changed in the form. The rest follows the stored check-in, so a day
+  // that arrives from another device is not overwritten by an old form.
+  const edited = useRef({ weight: false, workouts: false });
 
   useEffect(() => {
     setCheckins(listCheckins());
     const today = getCheckin(todayStr());
-    if (today) {
-      setWeight(today.weight ? String(today.weight) : '');
-      setDoneToday(today.workoutsDone || []);
-    }
-  }, []);
+    if (today && !edited.current.weight) setWeight(today.weight ? String(today.weight) : '');
+    if (today && !edited.current.workouts) setDoneToday(today.workoutsDone || []);
+  }, [syncVersion]);
 
   const workoutDays = (plan.workoutPlan || []).filter((d) => d.exercises?.length > 0);
 
   const toggleDone = (dayName) => {
     setSaved(false);
+    edited.current.workouts = true;
     setDoneToday((prev) =>
       prev.includes(dayName) ? prev.filter((d) => d !== dayName) : [...prev, dayName]
     );
@@ -80,6 +84,7 @@ export default function ProgressTracker({ plan, onPlanChange }) {
       weight: Number.isFinite(parsed) && parsed > 0 ? parsed : null,
       workoutsDone: doneToday,
     });
+    edited.current = { weight: false, workouts: false };
     setCheckins(listCheckins());
     setSaved(true);
   };
@@ -97,7 +102,11 @@ export default function ProgressTracker({ plan, onPlanChange }) {
 
   const applyRec = () => {
     if (!onPlanChange || rec.status !== 'adjust') return;
-    onPlanChange(applyCalorieAdjustment(plan, rec.deltaCalories));
+    onPlanChange((stored) => {
+      // Another device may have applied it already.
+      const current = recommendCalorieAdjustment(stored, checkins);
+      return current.status === 'adjust' ? applyCalorieAdjustment(stored, current.deltaCalories) : stored;
+    });
   };
 
   return (
@@ -119,6 +128,7 @@ export default function ProgressTracker({ plan, onPlanChange }) {
               placeholder={s.weightPlaceholder}
               value={weight}
               onChange={(e) => {
+                edited.current.weight = true;
                 setWeight(e.target.value);
                 setSaved(false);
               }}
