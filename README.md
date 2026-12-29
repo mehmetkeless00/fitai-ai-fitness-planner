@@ -99,7 +99,7 @@ Open [http://localhost:3000](http://localhost:3000). No environment variables re
 3. Copy `.env.example` to `.env.local` and fill in your project URL + anon key
 4. (Optional) enable the Google provider under Authentication → Providers
 
-Signed-in users get their local plans uploaded once, then every save/rename/delete/swap is mirrored to the cloud. Signed-out users lose nothing — the UI simply hides the account features.
+Signed-in users get their local plans uploaded once, then every save/rename/delete/swap is mirrored to the cloud. Signed-out users lose nothing — the UI simply hides the account features. The live demo currently runs without accounts.
 
 ## Testing
 
@@ -108,7 +108,7 @@ npm test            # run the suite once
 npm run test:watch  # watch mode
 ```
 
-The suite has 506 tests: 372 for the shared engine and 134 for the web app (run of 29 December 2026). They cover the plan engine (BMR/TDEE/macro math, calorie floor, training schedules, meal variety, risk flags, localization fallbacks), the allergen filter in both languages, the versioned plan store (including legacy migration and corruption recovery), cloud sync against an in-memory Supabase (accounts kept apart, deletions, offline changes), and EN/TR dictionary parity — every key must exist in both languages or the suite fails. CI runs tests + build on every push.
+The suite has 507 tests: 373 for the shared engine and 134 for the web app (run of 29 December 2026). They cover the plan engine (BMR/TDEE/macro math, calorie floor, training schedules, meal variety, risk flags, localization fallbacks), the allergen filter in both languages, the versioned plan store (including legacy migration and corruption recovery), cloud sync against an in-memory Supabase (accounts kept apart, deletions, offline changes), and EN/TR dictionary parity — every key must exist in both languages or the suite fails. CI runs tests + build on every pull request and on `main`.
 
 ## Roadmap
 
@@ -130,7 +130,7 @@ The suite has 506 tests: 372 for the shared engine and 134 for the web app (run 
 Honest notes on the current state:
 
 - Without an account, plans live in this browser's localStorage — clearing browser data deletes them
-- Cloud sync is last-write-wins with no conflict resolution (fine for a single user across devices, not for concurrent edits)
+- Cloud sync keeps the newer version of a plan as a whole; edits made to the same plan on two devices are not merged
 - Allergy filtering works from ingredient lists and can miss hidden ingredients — always check labels
 - Meal calories and macros are targets for that meal, not measured values of the listed portions
 - Meal databases are curated but finite (4 options per meal slot per diet); the shuffle-deal selection guarantees even spread and no consecutive repeats, but a 7-day week still reuses some meals twice
