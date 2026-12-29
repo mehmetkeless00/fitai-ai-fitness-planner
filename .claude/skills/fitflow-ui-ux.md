@@ -123,14 +123,6 @@ Every screen that fetches or saves data needs:
 <View className="h-px bg-slate-100 dark:bg-slate-700 mx-4" />
 ```
 
-## Coming Soon Badge
-
-```jsx
-<View className="bg-slate-100 dark:bg-slate-700 px-2.5 py-1 rounded-md">
-  <Text className="text-xs font-semibold text-slate-500 dark:text-slate-400">{s.comingSoon}</Text>
-</View>
-```
-
 ## Quality Checklist for UI Changes
 
 - [ ] All Text elements with color have a `dark:` counterpart

@@ -60,7 +60,7 @@ Build numarası her build'de kendiliğinden artar. Gönderimden sonra Apple'dan 
 
 ## 5. App Store incelemesinde sorun çıkarabilecekler
 
-- **"Yakında" yazan satırlar:** Ayarlar ekranında henüz olmayan iki özellik (bunlardan biri Bulut Senkronizasyonu) "Yakında" etiketiyle duruyor. Apple bitmemiş görünen bölümleri reddedebilir. TestFlight'ı engellemez; mağazaya göndermeden önce kaldırmaya karar ver.
+- **"Yakında" yazan satırlar:** kaldırıldı. Ayarlar ekranı yalnızca çalışan bölümleri gösteriyor. Bir özellik bitmeden ekrana "Yakında" satırı ekleme; Apple bitmemiş görünen bölümleri reddedebilir.
 - **Fotoğraf açıklaması:** `NSPhotoLibraryUsageDescription` silinmemeli. Uygulama fotoğraflara erişmiyor ama Expo paketleri yüzünden Apple bu metni istiyor.
 
 ## 6. Hesap ve eşitleme (yalnızca web, şu an kapalı)
