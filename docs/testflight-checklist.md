@@ -58,11 +58,23 @@ Build numarası her build'de kendiliğinden artar. Gönderimden sonra Apple'dan 
 - [ ] Açık ve koyu görünüm, büyük yazı boyutu, VoiceOver ile temel akış
 - [ ] iPad: uygulama iPad'i de destekliyor. Test et; App Store iPad ekran görüntüsü de isteyecek
 
-## 5. Hesap ve eşitleme (yalnızca web)
+## 5. App Store incelemesinde sorun çıkarabilecekler
 
-Mobil uygulamada hesap yok. Web'de de Supabase ayarlı olmadığı için şu an kapalı. Açmadan önce:
+- **"Yakında" yazan satırlar:** Ayarlar ekranında henüz olmayan iki özellik (bunlardan biri Bulut Senkronizasyonu) "Yakında" etiketiyle duruyor. Apple bitmemiş görünen bölümleri reddedebilir. TestFlight'ı engellemez; mağazaya göndermeden önce kaldırmaya karar ver.
+- **Fotoğraf açıklaması:** `NSPhotoLibraryUsageDescription` silinmemeli. Uygulama fotoğraflara erişmiyor ama Expo paketleri yüzünden Apple bu metni istiyor.
 
-- [ ] `apps/web/supabase/schema.sql`, ardından `migrations/20261229_add_updated_at.sql` (önce yedek al)
-- [ ] Vercel'de `NEXT_PUBLIC_SUPABASE_URL` ve `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- [ ] İki hesapla aynı tarayıcıda: veriler karışmıyor
+## 6. Hesap ve eşitleme (yalnızca web, şu an kapalı)
+
+Mobil uygulamada hesap yok, bu bölüm TestFlight'ı engellemez. Web'de girişi açmadan önce sırayla:
+
+- [ ] Veritabanının yedeğini al
+- [ ] `apps/web/supabase/schema.sql`, ardından `migrations/20261229_add_updated_at.sql`. **İkisi de girişten önce çalışmalı:** migration olmadan, iki cihazda aynı gün için girilen kayıtlardan yenisi kaybolabilir ve eski bir uygulama sürümü silinmiş planı geri getirebilir
+- [ ] Bu sürümün canlıda olduğunu doğrula; sonra Vercel'e `NEXT_PUBLIC_SUPABASE_URL` ve `NEXT_PUBLIC_SUPABASE_ANON_KEY` ekle
+- [ ] Vercel Preview'lar canlı veritabanını kullanmamalı: anahtarları yalnızca Production için tanımla
+- [ ] Google girişi (gerçek ayarlarla hiç denenmedi)
+- [ ] İki hesapla aynı tarayıcıda, iki sekme açıkken: veriler karışmıyor
 - [ ] Bir hesapla iki tarayıcıda: silinen plan geri gelmiyor, çevrimdışı değişiklik eşitleniyor
+
+Bilinen sınırlar:
+- Bir takip gününün silinmesi diğer cihazlara yayılmaz. Şu an hiçbir ekranda takip günü silme düğmesi yok.
+- Uygulama en yeni 10 planı gösterir. Bir plan silinince, hesapta duran daha eski bir plan listeye girebilir.

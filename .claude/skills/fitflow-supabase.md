@@ -70,7 +70,10 @@ The code is in `apps/web/utils/cloudSync.js`; the decisions (push, take, drop, e
 - **One store per account.** `activateAccount(userId)` / `deactivateAccount()` in core switch the storage keys. After every `await`, check that the account is still the active one before touching local data.
 - **Unsynced means `updatedAt !== syncedAt`.** Mark an entry as synced only when Supabase returned the written row. Supabase reports failures in `{ error }`, it does not throw.
 - **Never treat "missing in the cloud" as deleted.** A deleted plan stays as an empty row with `data = { deleted: true, deletedAt }`. Never upsert a plan over that marker.
-- **One queue.** Live writes and `fullSync` run one after the other.
+- **One queue.** Live writes and `fullSync` run one after the other, also across tabs (`navigator.locks`).
+- **Compare server times only.** After every confirmed write or download, `updatedAt` and `syncedAt` take the server's time; device clocks are often wrong.
+- **A tab keeps its own account.** `getActiveAccount()` is remembered per tab, because `localStorage` is shared by all of them.
+- **Pages apply edits to the stored plan**, not to the copy on screen, and re-read on `syncVersion`.
 - **`updated_at` may not exist yet.** The sync works with and without `supabase/migrations/20261229_add_updated_at.sql`.
 - **The sync handler must never throw.** Log and leave the entry unsynced; the next `fullSync` retries it.
 
