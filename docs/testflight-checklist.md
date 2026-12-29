@@ -49,6 +49,10 @@ Build numarası her build'de kendiliğinden artar. Gönderimden sonra Apple'dan 
 **Çevrimdışı**
 - [ ] Uçak modunda açılış, plan oluşturma, takip kaydı, video
 
+**Bağlantılar**
+- [ ] `fitflow://plans` ve `fitflow://modal/settings` doğru ekranı açıyor (uygulama açıkken ve kapalıyken)
+- [ ] `fitflow://plans?a=%` uygulamayı kapatıyor mu? `expo-router` 6.0.24 sorgudaki tek `%` işaretinde hata veriyor; cihazdaki etkisi henüz görülmedi
+
 **Dil ve tarih**
 - [ ] Türkçe ve İngilizce arasında geçiş, taşan veya çevrilmemiş metin yok
 - [ ] Bölge Arapça iken tarihler miladi

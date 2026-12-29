@@ -29,6 +29,13 @@ describe('translations dictionary parity', () => {
     expect(missingInEn, `keys missing in en: ${missingInEn.join(', ')}`).toEqual([]);
   });
 
+  it('home page buttons leave the arrow to the icon next to the label', () => {
+    for (const { hero, cta } of Object.values(translations)) {
+      expect(hero.cta).not.toMatch(/→/);
+      expect(cta.button).not.toMatch(/→/);
+    }
+  });
+
   it('option lists keep identical values across languages (labels translate, values must not)', () => {
     const pairs = [
       [translations.en.createPlan.goals.goalOptions, translations.tr.createPlan.goals.goalOptions],

@@ -80,7 +80,7 @@ const en = {
     title2: 'Fitness Coach',
     description:
       'Get a personalized workout and meal plan built on proven sports science — tailored to your goals, experience level, and preferences.',
-    cta: 'Start Creating Your Plan →',
+    cta: 'Start Creating Your Plan',
     learnMore: 'Learn More',
     trust: ['100% free', 'No signup required', 'Science-based'],
     preview: {
@@ -94,6 +94,7 @@ const en = {
       ofTotal: 'of {total} kcal',
       workoutLabel: "Today's Workout",
       workoutValue: 'Chest & Triceps · 50 min',
+      workoutMeta: '6 exercises · 50 min',
       mealLabel: 'Next Meal',
       mealValue: 'Grilled Chicken with Rice & Broccoli',
     },
@@ -134,7 +135,7 @@ const en = {
     overline: 'Get started',
     heading: 'Ready to Transform Your Fitness?',
     description: 'Create your personalized workout and meal plan in just 3 minutes. No experience necessary.',
-    button: 'Get Started Now →',
+    button: 'Get Started Now',
   },
   footer: {
     copyright: 'FitFlow. All rights reserved. Built with 💪 and ❤️',
@@ -592,7 +593,7 @@ const tr = {
     title2: 'Fitness Koçun',
     description:
       'Kanıtlanmış spor bilimi temelinde, hedeflerine, deneyim seviyene ve tercihlerine göre hazırlanmış kişisel antrenman ve beslenme planı edin.',
-    cta: 'Planını Oluşturmaya Başla →',
+    cta: 'Planını Oluşturmaya Başla',
     learnMore: 'Daha Fazla Bilgi',
     trust: ['%100 ücretsiz', 'Kayıt gerekmez', 'Bilime dayalı'],
     preview: {
@@ -606,6 +607,7 @@ const tr = {
       ofTotal: 'hedef: {total} kcal',
       workoutLabel: 'Bugünün Antrenmanı',
       workoutValue: 'Göğüs & Triceps · 50 dk',
+      workoutMeta: '6 egzersiz · 50 dk',
       mealLabel: 'Sıradaki Öğün',
       mealValue: 'Izgara Tavuk, Pirinç & Brokoli',
     },
@@ -646,7 +648,7 @@ const tr = {
     overline: 'Hemen başla',
     heading: "Fitness'ınızı Dönüştürmeye Hazır mısınız?",
     description: 'Sadece 3 dakikada kişiselleştirilmiş antrenman ve beslenme planınızı oluşturun. Deneyim gerekmez.',
-    button: 'Hemen Başla →',
+    button: 'Hemen Başla',
   },
   footer: {
     copyright: 'FitFlow. Tüm hakları saklıdır. 💪 ve ❤️ ile yapıldı',

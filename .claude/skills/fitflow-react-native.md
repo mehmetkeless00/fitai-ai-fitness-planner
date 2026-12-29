@@ -45,7 +45,7 @@ apps/mobile/
 │   │   └── plans.js       Plan library with rename/delete
 │   └── modal/
 │       ├── exercise.js    Exercise detail sheet
-│       ├── settings.js    Language, units, notifications, legal
+│       ├── settings.js    Language, units, version, privacy, contact
 │       └── privacy.js     Full privacy policy (EN + TR inline)
 ├── components/
 │   ├── ui/                Button, Card, Input, Toggle

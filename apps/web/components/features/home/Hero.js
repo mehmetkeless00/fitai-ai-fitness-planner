@@ -38,7 +38,7 @@ function PreviewCard({ t, lang }) {
         <div className="flex items-center gap-5 mt-5">
           <EnergyRing size={112} strokeWidth={11} energyProgress={energyPct} proteinProgress={proteinPct} />
 
-          <div>
+          <div className="min-w-0">
             <p className="font-display font-extrabold text-[32px] leading-none tabular-nums tracking-[-0.03em]">
               {PREVIEW.energyEaten.toLocaleString(locale)}
             </p>
@@ -47,7 +47,7 @@ function PreviewCard({ t, lang }) {
             </p>
 
             {/* Macro row */}
-            <div className="flex gap-4 mt-3">
+            <div className="flex flex-wrap gap-x-4 gap-y-2 mt-3">
               {[
                 { label: p.protein, value: `${PREVIEW.protein.eaten}g`, color: '#5FE0A0' },
                 { label: p.carbs,   value: `${PREVIEW.carbs.eaten}g`,   color: '#F5A524' },
@@ -71,7 +71,7 @@ function PreviewCard({ t, lang }) {
           </div>
           <div className="flex-1 min-w-0">
             <p className="font-semibold text-[13.5px]">{p.workoutValue}</p>
-            <p className="text-[11.5px] text-[rgba(246,245,242,0.55)]">6 exercises · 50 min</p>
+            <p className="text-[11.5px] text-[rgba(246,245,242,0.55)]">{p.workoutMeta}</p>
           </div>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(246,245,242,0.4)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 6l6 6-6 6"/>
