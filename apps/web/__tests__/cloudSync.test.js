@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { afterEach, describe, it, expect, beforeEach, vi } from 'vitest';
 import {
   savePlan,
   listPlans,
@@ -74,6 +74,11 @@ describe('sync handler notifications', () => {
   });
 });
 
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
 describe('cloud adapter', () => {
   let db;
   let device;
@@ -115,6 +120,21 @@ describe('cloud adapter', () => {
   it('does nothing without a client or user', async () => {
     await expect(mirrorMutation('save', { id: 'x' }, null, null)).resolves.toBeUndefined();
     await expect(fullSync(null, null)).resolves.toBeUndefined();
+  });
+
+  // Regression: one refused lock used to stop every later upload until a reload.
+  it('goes on uploading after the browser refuses the lock once', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const request = vi.fn((_name, task) => task()).mockRejectedValueOnce(new Error('page is closing'));
+    vi.stubGlobal('navigator', { locks: { request } });
+    savePlan(sample(1), 'First');
+    await device.settle();
+    savePlan(sample(2), 'Second');
+    await device.settle();
+    expect(request.mock.calls.length).toBeGreaterThan(1);
+    expect(db.tables.plans.map((r) => r.name)).toEqual(['Second']);
+    await fullSync('user-1', device.client);
+    expect(db.tables.plans.map((r) => r.name).sort()).toEqual(['First', 'Second']);
   });
 
   it('stops mirroring after enableCloudSync(null)', async () => {

@@ -35,8 +35,14 @@ export default function Result() {
 
   const [planId, setPlanId] = useState(null);
 
+  // The version on screen when it could not be saved, so that the next edit builds on it.
+  const unsaved = useRef(null);
+
+  // Stays on the plan that is open, even if another tab made a different one active.
   const showStoredPlan = () => {
-    const entry = getActivePlan();
+    const entry = getPlan(planId) || getActivePlan();
+    if (unsaved.current && entry?.id === planId) return;
+    unsaved.current = null;
     setPlanData(entry?.data || null);
     setPlanId(entry?.id || null);
   };
@@ -57,9 +63,9 @@ export default function Result() {
     }
     // The result's `lang` already names the language its meals are written in; stamping
     // the UI language on it would freeze the meals in the old one.
-    const next = edit(stored.data);
+    const next = edit(unsaved.current || stored.data);
     setPlanData(next);
-    updatePlanData(planId, next);
+    unsaved.current = updatePlanData(planId, next) ? null : next;
   };
 
   const handleDisplayPlanChange = (edit) =>

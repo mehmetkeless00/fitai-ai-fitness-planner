@@ -48,7 +48,9 @@ function enqueue(userId, client, task) {
       console.error('Cloud sync failed:', err);
     }
   };
-  queue = queue.then(() => exclusively(run));
+  // The browser can refuse the lock, for example while the page is closing. That must
+  // not stop the uploads that come later.
+  queue = queue.then(() => exclusively(run)).catch((err) => console.error('Cloud sync failed:', err));
   return queue;
 }
 

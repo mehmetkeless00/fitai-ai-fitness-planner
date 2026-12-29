@@ -157,15 +157,16 @@ export function setActivePlan(id) {
   }
 }
 
+/** Returns false when the change could not be saved, for example because the disk is full. */
 export function updatePlanData(id, data) {
   const store = readStore();
   const plan = store.plans.find((p) => p.id === id);
-  if (plan) {
-    plan.data = data;
-    plan.updatedAt = nextStamp(plan.updatedAt);
-    writeStore(store);
-    notify('save', plan);
-  }
+  if (!plan) return false;
+  plan.data = data;
+  plan.updatedAt = nextStamp(plan.updatedAt);
+  const saved = writeStore(store);
+  notify('save', plan);
+  return saved;
 }
 
 export function renamePlan(id, name) {

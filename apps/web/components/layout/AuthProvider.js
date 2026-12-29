@@ -2,7 +2,7 @@
 
 import { createContext, Fragment, useContext, useEffect, useState } from 'react';
 import { activateAccount, deactivateAccount, getActiveAccount } from '@fitflow/core';
-import { getSupabase, isCloudEnabled, SESSION_KEY } from '@/lib/supabase';
+import { endSession, getSupabase, hasStoredSession, isCloudEnabled, SESSION_KEY } from '@/lib/supabase';
 import { enableCloudSync, fullSync } from '@/utils/cloudSync';
 
 const AuthContext = createContext(null);
@@ -38,22 +38,28 @@ export default function AuthProvider({ children }) {
     if (!isCloudEnabled) return;
     const supabase = getSupabase();
 
-    // Offline, an expired session cannot be renewed and comes back empty with an
-    // error. That is not a sign-out: the account's data stays visible, and so does
-    // the button to sign out.
+    // Offline it takes a while to learn that an expired session cannot be renewed.
+    // The account's data is on screen meanwhile, so the sign-out button has to be too.
+    const account = getActiveAccount();
+    if (account) show({ id: account });
+
+    // A session that is no longer stored was ended while this answer was on its way.
+    const showSession = (session) => {
+      if (hasStoredSession()) show(session.user);
+    };
+
+    // An error means the session could not be checked, not that the user signed out.
     supabase.auth.getSession().then(({ data, error }) => {
-      const account = getActiveAccount();
-      if (data?.session) show(data.session.user);
+      if (data?.session) showSession(data.session);
       else if (!error) show(null);
-      else if (account) show({ id: account });
     });
 
     const { data: subscription } = supabase.auth.onAuthStateChange((event, session) => {
-      if (session) show(session.user);
+      if (session) showSession(session);
       else if (event === 'SIGNED_OUT') show(null);
     });
 
-    // Another tab signed out without a connection: Supabase announces nothing then.
+    // Another tab signed out, see endSession.
     const onStorage = (e) => {
       if (e.key === SESSION_KEY && !e.newValue) show(null);
     };
@@ -67,7 +73,8 @@ export default function AuthProvider({ children }) {
 
   // Sync on sign-in, and again when the connection returns to send offline changes.
   useEffect(() => {
-    if (!user) return;
+    // Only the id is known until the session is confirmed; syncing has to wait for that.
+    if (!user?.email) return;
     const sync = () => fullSync(user.id).then(() => setSyncVersion((v) => v + 1));
     sync();
     window.addEventListener('online', sync);
@@ -75,16 +82,9 @@ export default function AuthProvider({ children }) {
   }, [user]);
 
   const signOut = async () => {
-    const supabase = getSupabase();
-    if (!supabase) return;
-    // Hidden before the request: offline it can take a while and then fails, and
-    // Supabase keeps the session in that case.
+    if (!isCloudEnabled) return;
+    endSession();
     show(null);
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      window.localStorage.removeItem(SESSION_KEY);
-      show(null);
-    }
   };
 
   return (
