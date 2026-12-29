@@ -555,14 +555,14 @@ export const exerciseMediaMap = {
     equipment: ['Leg Curl Machine'],
     instructions: {
       en: {
-        setup: 'Lie prone or sit in machine with pad just above ankles',
+        setup: 'Lie face down on the machine with the pad just above your ankles, grip the handles',
         movement: 'Curl heels toward glutes, squeeze hamstrings at top, return with control',
         breathing: 'Exhale while curling up, inhale while lowering',
         commonMistake: 'Lifting hips off the pad or using momentum',
         safety: 'Control the eccentric portion, avoid locking knees fully at extension',
       },
       tr: {
-        setup: 'Yüzüstü yatın veya makineye oturun, ped ayak bileklerinin hemen üstünde olsun',
+        setup: 'Makineye yüzüstü yatın, ped ayak bileklerinizin hemen üstünde olsun, kolları tutun',
         movement: 'Topukları kalçaya doğru kıvırın, üstte arka uyluk kasını sıkın, kontrollü inin',
         breathing: 'Kıvırırken nefes verin, indirirken nefes alın',
         commonMistake: 'Kalçaları pedden kaldırmak veya momentum kullanmak',
@@ -615,21 +615,21 @@ export const exerciseMediaMap = {
   'calf raises': {
     category: 'legs',
     icon: 'walk-outline',
-    equipment: ['Bodyweight, Barbell, or Machine'],
+    equipment: ['Optional Dumbbells'],
     instructions: {
       en: {
-        setup: 'Stand with balls of feet on edge of step, heels can hang off',
-        movement: 'Rise onto tiptoes as high as possible, lower heels fully to get a full stretch',
+        setup: 'Stand tall on a flat floor, feet hip-width apart, dumbbells at your sides',
+        movement: 'Rise onto the balls of your feet as high as possible, pause, then lower your heels to the floor slowly',
         breathing: 'Exhale while rising, inhale while lowering',
-        commonMistake: 'Rushing through reps or not getting full range of motion',
-        safety: 'Use support for balance, go through full range both directions',
+        commonMistake: 'Bouncing through reps or bending the knees to help',
+        safety: 'Start without weight; stand near a wall if you need help with balance',
       },
       tr: {
-        setup: 'Ayak tabanlarının ön kısmı basamağın kenarında, topuklar serbest sarkabilir',
-        movement: 'Parmak uçlarına mümkün olduğunca yükselin, topukları tam indirerek gerilme alın',
+        setup: 'Düz zeminde dik durun, ayaklar kalça genişliğinde, dambıllar yanlarda olsun',
+        movement: 'Ayak uçlarınızda olabildiğince yükselin, kısa bekleyin, topuklarınızı yavaşça yere indirin',
         breathing: 'Yükselirken nefes verin, inerken nefes alın',
-        commonMistake: 'Hızlı yapmak veya tam hareket aralığını tamamlamamak',
-        safety: 'Denge için destek kullanın, her iki yönde tam aralıkta çalışın',
+        commonMistake: 'Yaylanarak yapmak veya dizleri bükerek yardım almak',
+        safety: 'Önce ağırlıksız başlayın; denge için gerekirse duvara yakın durun',
       },
     },
   },
@@ -744,14 +744,14 @@ export const exerciseMediaMap = {
     equipment: ['Barbell', 'Rack'],
     instructions: {
       en: {
-        setup: 'Stand with feet hip-width apart, barbell at shoulder height, neutral grip',
+        setup: 'Stand with feet hip-width apart, barbell at shoulder height, overhand grip just outside the shoulders',
         movement: 'Press bar overhead in a straight line, do not lean back excessively',
         breathing: 'Exhale while pressing up, inhale while lowering',
         commonMistake: 'Arching lower back excessively or incomplete lockout at top',
         safety: 'Brace core tightly, avoid hyperextension of lower back',
       },
       tr: {
-        setup: 'Ayaklar kalça genişliğinde, halter omuz hizasında, nötr tutuş',
+        setup: 'Ayaklar kalça genişliğinde, halter omuz hizasında, eller omuzlardan biraz geniş, üstten tutuş',
         movement: 'Barı başın üstüne düz bir çizgide itin, aşırı geriye yaslanmayın',
         breathing: 'İterken nefes verin, indirirken nefes alın',
         commonMistake: 'Beli aşırı kemertmek veya kolları tam uzatmamak',
@@ -1369,7 +1369,6 @@ export const exerciseAliases = {
   'bike': 'cycling',
   'light cycling': 'cycling',
   'treadmill': 'running',
-  'incline treadmill walk': 'walking',
   'smith machine squat (high reps)': 'smith machine squat',
 };
 

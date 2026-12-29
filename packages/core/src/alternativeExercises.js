@@ -429,4 +429,16 @@ export const alternativeExercises = {
       'Düzenli nefes alın, nefesinizi tutmayın',
       'Rahat aralığınızı aşacak kadar sert savurmak',
       'Küçük başlayın, aralığı yavaşça artırın, gerekirse bir yere tutunun']),
+
+  'incline treadmill walk': entry('cardio', 'walk-outline', ['Treadmill'],
+    ['Set the treadmill to a gentle incline, stand tall and clip on the safety key',
+      'Walk heel to toe at a brisk pace, let your arms swing and lean only slightly from the ankles',
+      'Keep a steady breathing rhythm; you should still be able to talk',
+      'Holding on to the handrails or bending forward at the waist',
+      'Raise the incline a little at a time and lower it before you slow down and step off'],
+    ['Koşu bandını hafif bir eğime ayarlayın, dik durun ve güvenlik klipsini takın',
+      'Topuktan parmak ucuna, tempolu yürüyün; kollarınızı sallayın, yalnızca ayak bileklerinden hafifçe öne eğilin',
+      'Sabit bir ritimle nefes alın; yürürken konuşabiliyor olmalısınız',
+      'Tutamaklara tutunmak veya belden öne eğilmek',
+      'Eğimi azar azar artırın; yavaşlayıp inmeden önce eğimi düşürün']),
 };
