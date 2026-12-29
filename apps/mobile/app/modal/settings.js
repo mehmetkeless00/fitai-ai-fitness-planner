@@ -69,41 +69,6 @@ export default function SettingsModal() {
         <OptionRow label={s.unitKg} selected={units === 'kg'} onPress={() => setUnits('kg')} />
         <OptionRow label={s.unitLbs} selected={units === 'lbs'} onPress={() => setUnits('lbs')} />
 
-        {/* Notifications */}
-        <SectionHeader title={s.notifications} />
-        <View className="bg-paper dark:bg-slate-800 border border-line dark:border-slate-700 rounded-[12px] px-4 py-3 mb-2">
-          <View className="flex-row items-center justify-between">
-            <View className="flex-1 mr-3">
-              <Text className="text-sm font-medium text-ink-700 dark:text-slate-300">
-                {s.notifications}
-              </Text>
-              <Text className="text-xs text-ink-300 dark:text-slate-500 mt-0.5">
-                {s.notificationsDesc}
-              </Text>
-            </View>
-            <View className="bg-canvas dark:bg-slate-700 px-2.5 py-1 rounded-md border border-line dark:border-slate-600">
-              <Text className="text-xs font-semibold text-ink-300 dark:text-slate-400">
-                {s.comingSoon}
-              </Text>
-            </View>
-          </View>
-        </View>
-
-        {/* Cloud Sync */}
-        <SectionHeader title={s.cloudSync} />
-        <View className="bg-paper dark:bg-slate-800 border border-line dark:border-slate-700 rounded-[12px] px-4 py-4 mb-2">
-          <View className="flex-row items-center justify-between gap-3">
-            <Text className="text-sm text-ink-500 dark:text-slate-400 flex-1">
-              {s.cloudSyncDesc}
-            </Text>
-            <View className="bg-canvas dark:bg-slate-700 px-2.5 py-1 rounded-md border border-line dark:border-slate-600">
-              <Text className="text-xs font-semibold text-ink-300 dark:text-slate-400">
-                {s.comingSoon}
-              </Text>
-            </View>
-          </View>
-        </View>
-
         {/* About */}
         <SectionHeader title={s.about} />
         <View className="bg-paper dark:bg-slate-800 border border-line dark:border-slate-700 rounded-[12px] overflow-hidden mb-2">
@@ -128,19 +93,6 @@ export default function SettingsModal() {
             </View>
             <Text className="text-ink-300 dark:text-slate-500 text-base">›</Text>
           </Pressable>
-
-          <View className="h-px bg-line dark:bg-slate-700 mx-4" />
-
-          {/* Terms (placeholder) */}
-          <View className="flex-row items-center justify-between px-4 py-3">
-            <View className="flex-1">
-              <Text className="text-sm font-medium text-ink-700 dark:text-slate-300">{s.terms}</Text>
-              <Text className="text-xs text-ink-300 dark:text-slate-500 mt-0.5">{s.termsDesc}</Text>
-            </View>
-            <View className="bg-canvas dark:bg-slate-700 px-2 py-0.5 rounded-md border border-line dark:border-slate-600">
-              <Text className="text-xs text-ink-300 dark:text-slate-400">{s.comingSoon}</Text>
-            </View>
-          </View>
 
           <View className="h-px bg-line dark:bg-slate-700 mx-4" />
 

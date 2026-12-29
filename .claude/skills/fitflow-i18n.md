@@ -31,9 +31,9 @@ const en = {
   meals:     { breakfast, lunch, dinner, snacks, snack, kcal, alternatives, swapTitle, swapDone, noAlternatives, noActivePlan, noMealData },
   progress:  { todayCheckin, weightLabel, weightLabelLbs, weightPlaceholder, weightPlaceholderLbs, invalidWeight, invalidWeightMsgKg, invalidWeightMsgLbs, workoutsDone, save, saved, noData, trendTitle, coachTitle, adjustTitle, adjustOnTrack, adjustSuggest, adjustReduce, adjustIncrease, adjustApply, adjustDismiss, adjustApplied, adjustCooldown, trendHint },
   plans:     { title, active, activeSuffix, unnamed, newPlan, created, deleteConfirmTitle, deleteConfirmMsg, cancel, delete, rename, renamePlaceholder, renameTitle, renameSave, noPlan, longPressHint },
-  settings:  { title, language, english, turkish, units, unitKg, unitLbs, notifications, notificationsDesc, cloudSync, cloudSyncDesc, comingSoon, about, version, offlineFirst, close, versionLabel, privacyPolicy, privacyPolicyDesc, terms, termsDesc, contact, contactEmail },
+  settings:  { title, language, english, turkish, units, unitKg, unitLbs, about, version, offlineFirst, close, versionLabel, privacyPolicy, privacyPolicyDesc, contact, contactEmail },
 };
-// Total: 170 keys (as of Phase 17.5) — EN and TR must match exactly
+// Total: 189 keys — EN and TR must match exactly
 ```
 
 ## LanguageContext API (Mobile)
