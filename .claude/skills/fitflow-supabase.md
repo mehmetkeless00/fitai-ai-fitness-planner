@@ -63,61 +63,23 @@ create policy "Users own their plans"    on plans    for all using (auth.uid() =
 create policy "Users own their checkins" on checkins for all using (auth.uid() = user_id);
 ```
 
-## Sync Handler Registration
+## How Sync Works
 
-In `cloudSync.js`, sync handlers are registered with `@fitflow/core` via the `setSyncHandler` / `setProgressSyncHandler` hooks:
+The code is in `apps/web/utils/cloudSync.js`; the decisions (push, take, drop, erase) are pure functions in `packages/core/src/syncMerge.js`. Rules that must not be broken:
 
-```js
-import { setSyncHandler, setProgressSyncHandler } from '@fitflow/core';
-
-export function initCloudSync(userId) {
-  setSyncHandler((type, payload) => mirrorMutation(type, payload, userId));
-  setProgressSyncHandler((type, payload) => mirrorCheckinMutation(type, payload, userId));
-}
-```
-
-**The sync handler must never throw** — core catches errors but the handler should be silent:
-```js
-export async function mirrorMutation(type, payload, userId, client = getSupabase()) {
-  if (!client || !userId) return;
-  try {
-    if (type === 'save') {
-      await client.from('plans').upsert(toRow(payload, userId));
-    } else if (type === 'delete') {
-      await client.from('plans').delete().eq('id', payload.id);
-    }
-  } catch (err) {
-    console.error('Cloud sync failed:', err);  // log only, never rethrow
-  }
-}
-```
-
-## Full Sync on Sign-In
-
-When a user signs in, do a full sync: local → cloud AND cloud → local (merge strategy: most-recent wins by `created_at`):
-
-```js
-export async function fullSync(userId, client = getSupabase()) {
-  if (!client || !userId) return;
-  const localPlans = listPlans();
-  const { data: cloudPlans } = await client.from('plans').select('*').eq('user_id', userId);
-  // Upsert all local plans to cloud
-  for (const plan of localPlans) {
-    await client.from('plans').upsert(toRow(plan, userId));
-  }
-  // Import cloud-only plans locally
-  const localIds = new Set(localPlans.map(p => p.id));
-  const remoteOnly = (cloudPlans || []).filter(r => !localIds.has(r.id));
-  if (remoteOnly.length) importPlans(remoteOnly.map(toEntry));
-}
-```
+- **One store per account.** `activateAccount(userId)` / `deactivateAccount()` in core switch the storage keys. After every `await`, check that the account is still the active one before touching local data.
+- **Unsynced means `updatedAt !== syncedAt`.** Mark an entry as synced only when Supabase returned the written row. Supabase reports failures in `{ error }`, it does not throw.
+- **Never treat "missing in the cloud" as deleted.** A deleted plan stays as an empty row with `data = { deleted: true, deletedAt }`. Never upsert a plan over that marker.
+- **One queue.** Live writes and `fullSync` run one after the other.
+- **`updated_at` may not exist yet.** The sync works with and without `supabase/migrations/20261229_add_updated_at.sql`.
+- **The sync handler must never throw.** Log and leave the entry unsynced; the next `fullSync` retries it.
 
 ## Auth Flow
 
 1. User visits `/auth` (only shown if `isCloudEnabled`)
 2. Supabase magic link or OAuth → session stored in browser
-3. `AuthProvider` calls `initCloudSync(userId)` on session change
-4. `fullSync()` runs once on first sign-in
+3. `AuthProvider` activates the account and calls `enableCloudSync(userId)` on session change
+4. `fullSync()` runs on sign-in and whenever the connection returns
 
 The mobile app does NOT yet have auth UI. Cloud sync is web-only until Phase 18+.
 
@@ -126,8 +88,8 @@ The mobile app does NOT yet have auth UI. Cloud sync is web-only until Phase 18+
 When mobile cloud sync is implemented:
 1. Install `@supabase/supabase-js` in `apps/mobile/package.json`
 2. Create `apps/mobile/lib/supabase.js` (same pattern as web)
-3. Add `fitflow.userId` to `FITFLOW_KEYS` in `asyncAdapter.js`
-4. Call `initCloudSync()` from `_layout.js` after storage init, gated on stored userId
+3. Load the per-account keys (`fitflow.account`, `fitflow.plans.v2.<userId>`, `fitflow.progress.v1.<userId>`) in `asyncAdapter.js`; it only preloads fixed keys today
+4. Call `activateAccount()` and `enableCloudSync()` from `_layout.js` after storage init, gated on stored userId
 5. **Do NOT change `@fitflow/core` storage functions** — the sync handler hook already works on mobile
 
 ## Security Rules
@@ -138,14 +100,12 @@ When mobile cloud sync is implemented:
 
 ## Testing Pattern
 
-Use the stub client pattern (see `apps/web/__tests__/cloudSync.test.js`):
+Use the in-memory Supabase in `apps/web/__tests__/helpers/fakeSupabase.js` (it enforces RLS and unique keys) and the device helper in `helpers/devices.js`:
+
 ```js
-function makeStubClient(rows = []) {
-  const calls = { upserts: [], deletes: [] };
-  // ... returns an object mirroring Supabase client shape
-}
-// Inject directly — never mock the Supabase module
-await mirrorMutation('save', entry, userId, makeStubClient());
+const db = makeDatabase({ withUpdatedAt: true });
+const phone = makeDevice(db);
+await phone.signIn('user-a');
 ```
 
 ## Environment Variables
