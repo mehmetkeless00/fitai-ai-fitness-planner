@@ -14,7 +14,7 @@ const POLICY = {
       },
       {
         heading: 'Data We Store (On-Device Only)',
-        body: 'FitFlow stores the following data in the app\'s own storage on your device:\n\n• Personal profile (age, weight, height, fitness goal)\n• Generated workout and meal plans\n• Daily check-in logs (weight, workouts completed)\n• App preferences (language, units, notification settings)\n\nThe only way this data leaves your device is when you share your plan yourself.',
+        body: 'FitFlow stores the following data in the app\'s own storage on your device:\n\n• Personal profile (age, gender, weight, height, fitness goal, diet, allergies, notes)\n• Generated workout and meal plans\n• Daily check-in logs (weight, workouts completed)\n• App preferences (language, units, notification settings)\n\nThis data leaves your device only when you share your plan yourself, or if your device\'s own backup (such as Google backup on Android) includes it.',
       },
       {
         heading: 'Data We Do Not Collect',
@@ -52,7 +52,7 @@ const POLICY = {
       },
       {
         heading: 'Sakladığımız Veriler (Yalnızca Cihazda)',
-        body: 'FitFlow aşağıdaki verileri cihazınızda, uygulamanın kendi depolama alanında saklar:\n\n• Kişisel profil (yaş, kilo, boy, fitness hedefi)\n• Oluşturulan antrenman ve beslenme planları\n• Günlük takip kayıtları (kilo, tamamlanan antrenmanlar)\n• Uygulama tercihleri (dil, birimler, bildirim ayarları)\n\nBu veriler cihazınızdan yalnızca planınızı kendiniz paylaştığınızda çıkar.',
+        body: 'FitFlow aşağıdaki verileri cihazınızda, uygulamanın kendi depolama alanında saklar:\n\n• Kişisel profil (yaş, cinsiyet, kilo, boy, fitness hedefi, beslenme tercihi, alerjiler, notlar)\n• Oluşturulan antrenman ve beslenme planları\n• Günlük takip kayıtları (kilo, tamamlanan antrenmanlar)\n• Uygulama tercihleri (dil, birimler, bildirim ayarları)\n\nBu veriler cihazınızdan yalnızca planınızı kendiniz paylaştığınızda veya cihazınızın kendi yedeği (Android\'de Google yedeği gibi) bunları içerdiğinde çıkar.',
       },
       {
         heading: 'Toplamadığımız Veriler',

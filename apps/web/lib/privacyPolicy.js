@@ -46,7 +46,7 @@ export const privacyPolicy = {
         heading: 'What happens when you sign in, delete or sign out',
         body: 'If you use an account on the website:',
         list: [
-          'Plans and check-ins already in the browser without an account move into the first account that signs in there and are uploaded. If someone else made them, delete them before you sign in',
+          'Plans and check-ins already in the browser without an account move into the first account that signs in there and are uploaded. If someone else made them, clear the website data before you sign in',
           'Each account’s data is kept separately in the browser',
           'The app shows your newest 10 plans. Older plans can remain in your account',
           'Deleting a plan removes its content from your account. Only its ID and its creation and deletion dates remain, so that your other devices delete it too. Offline devices do this the next time they sync',
@@ -118,7 +118,7 @@ export const privacyPolicy = {
         heading: 'Giriş yaptığında, sildiğinde ve çıkış yaptığında ne olur?',
         body: 'Web sitesinde hesap kullanıyorsan:',
         list: [
-          'Tarayıcıda hesap olmadan oluşturulmuş planlar ve takip kayıtları, orada ilk giriş yapan hesaba geçer ve yüklenir. Bunları başka biri oluşturduysa giriş yapmadan önce sil',
+          'Tarayıcıda hesap olmadan oluşturulmuş planlar ve takip kayıtları, orada ilk giriş yapan hesaba geçer ve yüklenir. Bunları başka biri oluşturduysa giriş yapmadan önce site verilerini temizle',
           'Her hesabın verisi tarayıcıda ayrı tutulur',
           'Uygulama en yeni 10 planını gösterir. Daha eski planların hesabında kalabilir',
           'Bir planı sildiğinde içeriği hesabından kaldırılır. Yalnızca kimlik numarası ile oluşturulma ve silinme tarihleri kalır; böylece diğer cihazların da planı siler. Çevrimdışı cihazlar bunu bir sonraki eşitlemede yapar',

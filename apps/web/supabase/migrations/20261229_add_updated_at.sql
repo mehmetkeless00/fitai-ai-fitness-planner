@@ -2,6 +2,9 @@
 -- thing offline the later change is kept. Also makes the database itself refuse to bring a
 -- deleted plan back, whatever app version is asking.
 --
+-- Run it before turning on sign-in: devices that synced without the column can otherwise
+-- keep showing their own older version until the row changes again.
+--
 -- Safe to run on a live database: no row is removed, and app versions that do not know
 -- the column keep working. The app detects the column by itself; no deploy is needed.
 -- Run it once in the Supabase SQL editor, after taking a backup. Running it again is harmless.
