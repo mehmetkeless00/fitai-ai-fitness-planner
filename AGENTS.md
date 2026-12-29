@@ -189,7 +189,7 @@ npx eas submit --platform ios --profile production
 ```
 
 **Before every build:**
-- Increment `buildNumber` in `app.json` → `"ios": { "buildNumber": "N+1" }`
+- The build number goes up by itself (`autoIncrement` with `appVersionSource: remote` in `eas.json`); raise `version` in `app.json` by hand for a new release
 - Run full test suite: `npm test`
 - Verify `npm run build --workspace=apps/web` passes
 - Verify EN/TR parity check passes
@@ -199,7 +199,7 @@ npx eas submit --platform ios --profile production
 - [ ] All tests pass
 - [ ] Web build clean
 - [ ] EN/TR keys matched
-- [ ] `buildNumber` incremented
+- [ ] `version` raised if this is a new release
 - [ ] `expo-haptics` NOT in `app.json` plugins
 - [ ] `ITSAppUsesNonExemptEncryption: false` in `infoPlist`
 - [ ] Privacy policy URL live
@@ -214,7 +214,7 @@ npx eas submit --platform ios --profile production
 | `ITSAppUsesNonExemptEncryption` | `false` | In `app.json` `infoPlist` |
 | Age rating | 12+ | No restricted content; age ≥ 13 enforced in create flow |
 | Children's privacy | Compliant | Min age 13 during plan creation |
-| Photo library usage | Declared | `NSPhotoLibraryUsageDescription` in `infoPlist` |
+| Photo library usage | Not used | `NSPhotoLibraryUsageDescription` must stay in `infoPlist`: `expo-file-system` and `expo-video` reference the Photos framework, and Apple rejects uploads without the key (ITMS-90683) |
 | Bundle ID | `com.fitflow.app` | iOS + Android |
 
 ---
@@ -232,6 +232,8 @@ Cloud sync is a mirror, never the source of truth:
 ```
 User action → Local storage → UI update → Cloud mirror (async, errors silent)
 ```
+
+Each account has its own local store (`activateAccount` / `deactivateAccount` in core); never read or upload data while another account is active. A deleted plan stays in the cloud as an empty marker (`data.deleted`), so never write a plan row without the marker check in `cloudSync.js`. Schema changes go into `apps/web/supabase/migrations/`.
 
 Always check `isCloudEnabled` before any Supabase call. The `syncHandler` registered via `setSyncHandler()` must never throw.
 
