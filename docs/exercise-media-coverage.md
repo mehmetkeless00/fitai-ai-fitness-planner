@@ -1,9 +1,9 @@
 # Exercise media coverage
 
-Audit of 29 December 2026, commit 2634a7d; the four text mismatches it found have been fixed since. Names come from every plan the generator can make (6 goals, 4 levels, 3 to 6 days a week: 96 plans). "Main" is the number of those plans that contain the exercise, "Alt" the number that offer it as a swap. Web and mobile registries match for every ID (checked by `exerciseVideo.test.js`).
+Audit of 29 December 2026, commit 2634a7d; the four text mismatches it found have been fixed since, and clips for Lat Pulldown, Cable Rows and Lateral Raises were added. Names come from every plan the generator can make (6 goals, 4 levels, 3 to 6 days a week: 96 plans). "Main" is the number of those plans that contain the exercise, "Alt" the number that offer it as a swap. Web and mobile registries match for every ID (checked by `exerciseVideo.test.js`).
 
-- Names a plan can show: 98. With a photo: 97. With a clip: 26.
-- Media IDs: 87 photos, 19 clips.
+- Names a plan can show: 98. With a photo: 97. With a clip: 29.
+- Media IDs: 87 photos, 22 clips.
 - EN and TR instructions complete: 120 of 120.
 
 Priority: P1 = main exercise without a clip, P2 = swap exercise, P3 = cyclic cardio or not offered by any plan.
@@ -42,7 +42,7 @@ Priority: P1 = main exercise without a clip, P2 = swap exercise, P3 = cyclic car
 | Incline Dumbbell Press | incline-dumbbell-press | chest | Dumbbells, Incline Bench | 16 | 0 | yes | yes | yes | done |  |
 | Ab Wheel Rollout or Hanging Leg Raises | ab-wheel | core | Ab Wheel | 16 | 0 | yes | yes | yes | done |  |
 | Overhead Press | overhead-press | shoulders | Barbell, Rack | 16 | 0 | yes | **no** | yes | P1 | Two downloaded clips rejected (knee dip; bar behind the head). |
-| Lateral Raises | lateral-raise | shoulders | Dumbbells | 16 | 0 | yes | **no** | yes | P1 |  |
+| Lateral Raises | lateral-raise | shoulders | Dumbbells | 16 | 0 | yes | yes | yes | done |  |
 | Yoga Flow or Stretching Session | yoga | flexibility | Yoga Mat | 16 | 0 | yes | **no** | yes | photo is enough |  |
 | HIIT - Intervals | running | cardio | Treadmill or Outdoors | 16 | 0 | yes | **no** | yes | P3 (cyclic) |  |
 | Yoga/Flexibility Flow | yoga | flexibility | Yoga Mat | 16 | 0 | yes | **no** | yes | photo is enough |  |
@@ -54,7 +54,7 @@ Priority: P1 = main exercise without a clip, P2 = swap exercise, P3 = cyclic car
 | Resistance Band Pull-ups | band-pull-up | back | Pull-up Bar, Resistance Band | 0 | 64 | yes | **no** | yes | P2 |  |
 | Dips | dip | arms | Dip Station or Bench | 0 | 64 | yes | **no** | yes | P2 |  |
 | Swimming | swimming | cardio | Pool | 0 | 64 | yes | **no** | yes | P3 (cyclic) |  |
-| Lat Pulldown | lat-pulldown | back | Cable Machine | 0 | 48 | yes | **no** | yes | P2 |  |
+| Lat Pulldown | lat-pulldown | back | Cable Machine | 0 | 48 | yes | yes | yes | done |  |
 | Trap Bar Deadlift | trap-bar-deadlift | fullbody | Trap Bar | 0 | 48 | yes | **no** | yes | P2 |  |
 | Light cycling | cycling | cardio | Bicycle or Stationary Bike | 0 | 48 | yes | **no** | yes | P3 (cyclic) |  |
 | Machine Flyes | machine-fly | chest | Chest Fly Machine | 0 | 48 | yes | **no** | yes | P2 |  |
@@ -87,7 +87,7 @@ Priority: P1 = main exercise without a clip, P2 = swap exercise, P3 = cyclic car
 | Bike | cycling | cardio | Bicycle or Stationary Bike | 0 | 16 | yes | **no** | yes | P3 (cyclic) |  |
 | Jump rope | jump-rope | cardio | Jump Rope | 0 | 16 | yes | **no** | yes | P3 (cyclic) |  |
 | Barbell Rows | barbell-row | back | Barbell | 0 | 16 | yes | yes | yes | done |  |
-| Cable Rows | seated-cable-row | back | Cable Machine | 0 | 16 | yes | **no** | yes | P2 |  |
+| Cable Rows | seated-cable-row | back | Cable Machine | 0 | 16 | yes | yes | yes | done |  |
 | Tricep Machine | tricep-machine | arms | Triceps Machine | 0 | 16 | yes | **no** | yes | P2 |  |
 | Yoga | yoga | flexibility | Yoga Mat | 0 | 16 | yes | **no** | yes | photo is enough |  |
 | Dumbbell Flyes | dumbbell-fly | chest | Dumbbells, Bench | 0 | 16 | yes | **no** | yes | P2 |  |

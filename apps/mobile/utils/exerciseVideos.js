@@ -65,6 +65,7 @@ const videos = {
     poster: require('../../../packages/core/media/cable-fly.jpg'),
   },
   'lat-pulldown': {
+    source: require('../../../packages/core/media/lat-pulldown.mp4'),
     poster: require('../../../packages/core/media/lat-pulldown.jpg'),
   },
   'one-arm-row': {
@@ -72,6 +73,7 @@ const videos = {
     poster: require('../../../packages/core/media/one-arm-row.jpg'),
   },
   'seated-cable-row': {
+    source: require('../../../packages/core/media/seated-cable-row.mp4'),
     poster: require('../../../packages/core/media/seated-cable-row.jpg'),
   },
   'dumbbell-squat': {
@@ -119,6 +121,7 @@ const videos = {
     poster: require('../../../packages/core/media/step-up.jpg'),
   },
   'lateral-raise': {
+    source: require('../../../packages/core/media/lateral-raise.mp4'),
     poster: require('../../../packages/core/media/lateral-raise.jpg'),
   },
   'cable-lateral-raise': {

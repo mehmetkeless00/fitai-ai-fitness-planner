@@ -32,6 +32,14 @@ describe('getExerciseVideoId', () => {
     expect(getExerciseVideoId('Incline Treadmill Walk')).toBe('incline-walk');
   });
 
+  it('plays a clip for the names a plan uses for these exercises', () => {
+    for (const name of ['Lat Pulldown', 'Seated Cable Row', 'Cable Rows', 'Lateral Raises']) {
+      expect(existsSync(new URL(`packages/core/media/${getExerciseVideoId(name)}.mp4`, root))).toBe(true);
+    }
+    expect(getExerciseVideoId('Cable Lateral Raises')).toBe('cable-lateral-raise');
+    expect(getExerciseVideoId('Machine Lateral Raises')).toBe('machine-lateral-raise');
+  });
+
   it('every mapped name is a known exercise', () => {
     for (const name of Object.keys(videoByExercise)) expect(getExerciseDemo(name)).toBeTruthy();
   });
