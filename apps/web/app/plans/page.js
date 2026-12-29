@@ -9,12 +9,14 @@ import PageHeader from '@/components/layout/PageHeader';
 import Card from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
+import { useAuth } from '@/components/layout/AuthProvider';
 import { useLanguage } from '@/components/layout/LanguageProvider';
 import { listPlans, getActivePlan, setActivePlan, renamePlan, deletePlan } from '@fitflow/core';
 
 export default function PlansPage() {
   const router = useRouter();
   const { t, lang } = useLanguage();
+  const { syncVersion } = useAuth();
   const s = t.plans;
 
   const [plans, setPlans] = useState([]);
@@ -32,7 +34,7 @@ export default function PlansPage() {
   useEffect(() => {
     refresh();
     setMounted(true);
-  }, []);
+  }, [syncVersion]);
 
   const goalLabel = (value) =>
     t.createPlan.goals.goalOptions.find((g) => g.value === value)?.label || value || '';

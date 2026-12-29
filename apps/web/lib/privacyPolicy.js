@@ -40,7 +40,7 @@ export const privacyPolicy = {
           'Your plans, including the profile details in them',
           'Your check-ins',
         ],
-        note: 'This data is sent over an encrypted connection and is used only for signing in and syncing. Deleting a plan while you are signed in also deletes its synced copy. To delete your account and everything in it, email us.',
+        note: 'This data is sent over an encrypted connection and is used only for signing in and syncing. Deleting a plan while you are signed in also deletes the content of its synced copy. Only the plan’s ID and its creation and deletion dates remain, so that your other devices delete it too. If several people sign in on the same browser, each account’s data is kept apart. After you sign out, your data stays hidden in that browser until you clear its website data. To delete your account and everything in it, email us.',
       },
       {
         heading: 'Sharing your plan',
@@ -101,7 +101,7 @@ export const privacyPolicy = {
           'İçindeki profil bilgileriyle birlikte planların',
           'Takip kayıtların',
         ],
-        note: 'Bu veriler şifreli bağlantıyla gönderilir ve yalnızca giriş ve eşitleme için kullanılır. Giriş yapmışken bir planı silersen eşitlenen kopyası da silinir. Hesabını ve içindeki her şeyi silmek için bize e-posta gönder.',
+        note: 'Bu veriler şifreli bağlantıyla gönderilir ve yalnızca giriş ve eşitleme için kullanılır. Giriş yapmışken bir planı silersen eşitlenen kopyasının içeriği de silinir. Yalnızca planın kimlik numarası ile oluşturulma ve silinme tarihleri kalır; böylece diğer cihazların da planı siler. Aynı tarayıcıda birden fazla kişi giriş yaparsa her hesabın verisi ayrı tutulur. Çıkış yaptıktan sonra verilerin, site verilerini temizleyene kadar o tarayıcıda gizli olarak kalır. Hesabını ve içindeki her şeyi silmek için bize e-posta gönder.',
       },
       {
         heading: 'Planını paylaşma',

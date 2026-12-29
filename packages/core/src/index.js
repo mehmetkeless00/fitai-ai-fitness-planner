@@ -10,3 +10,6 @@ export { getExerciseAnimation, getAnimationFrame, ANIMATION_WIDTH, ANIMATION_HEI
 export { getExerciseVideoId } from './exerciseVideo.js';
 export { setStorageAdapter } from './storage/adapter.js';
 export { toDateKey, daysAgoKey, parseDateKey, formatDate } from './dates.js';
+export { getActiveAccount } from './storage/account.js';
+export { activateAccount, deactivateAccount } from './account.js';
+export { planSyncActions, checkinSyncActions } from './syncMerge.js';
