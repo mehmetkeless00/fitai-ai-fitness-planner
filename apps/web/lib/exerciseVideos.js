@@ -46,6 +46,7 @@ const videos = {
     poster: new URL('../../../packages/core/media/dumbbell-shoulder-press.jpg', import.meta.url).href,
   },
   'push-up': {
+    src: new URL('../../../packages/core/media/push-up.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/push-up.jpg', import.meta.url).href,
   },
   'incline-bench-press': {

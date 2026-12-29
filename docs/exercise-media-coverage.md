@@ -1,9 +1,9 @@
 # Exercise media coverage
 
-Audit of 29 December 2026, commit 2634a7d; the four text mismatches it found have been fixed since, and clips for Lat Pulldown, Cable Rows and Lateral Raises were added. Names come from every plan the generator can make (6 goals, 4 levels, 3 to 6 days a week: 96 plans). "Main" is the number of those plans that contain the exercise, "Alt" the number that offer it as a swap. Web and mobile registries match for every ID (checked by `exerciseVideo.test.js`).
+Audit of 29 December 2026, commit 2634a7d; the four text mismatches it found have been fixed since, and clips for Lat Pulldown, Cable Rows, Lateral Raises and Push-ups were added. Names come from every plan the generator can make (6 goals, 4 levels, 3 to 6 days a week: 96 plans). "Main" is the number of those plans that contain the exercise, "Alt" the number that offer it as a swap. Web and mobile registries match for every ID (checked by `exerciseVideo.test.js`).
 
-- Names a plan can show: 98. With a photo: 97. With a clip: 29.
-- Media IDs: 87 photos, 22 clips.
+- Names a plan can show: 98. With a photo: 97. With a clip: 30.
+- Media IDs: 87 photos, 23 clips.
 - EN and TR instructions complete: 120 of 120.
 
 Priority: P1 = main exercise without a clip, P2 = swap exercise, P3 = cyclic cardio or not offered by any plan.
@@ -41,7 +41,7 @@ Priority: P1 = main exercise without a clip, P2 = swap exercise, P3 = cyclic car
 | Light Walk or Stretch Session | walking | cardio | Outdoors or Treadmill | 16 | 0 | yes | **no** | yes | P3 (cyclic) |  |
 | Incline Dumbbell Press | incline-dumbbell-press | chest | Dumbbells, Incline Bench | 16 | 0 | yes | yes | yes | done |  |
 | Ab Wheel Rollout or Hanging Leg Raises | ab-wheel | core | Ab Wheel | 16 | 0 | yes | yes | yes | done |  |
-| Overhead Press | overhead-press | shoulders | Barbell, Rack | 16 | 0 | yes | **no** | yes | P1 | Two downloaded clips rejected (knee dip; bar behind the head). |
+| Overhead Press | overhead-press | shoulders | Barbell, Rack | 16 | 0 | yes | **no** | yes | P1 | Three clips rejected (knee dip; bar behind the head; elbows not locked out at the top). |
 | Lateral Raises | lateral-raise | shoulders | Dumbbells | 16 | 0 | yes | yes | yes | done |  |
 | Yoga Flow or Stretching Session | yoga | flexibility | Yoga Mat | 16 | 0 | yes | **no** | yes | photo is enough |  |
 | HIIT - Intervals | running | cardio | Treadmill or Outdoors | 16 | 0 | yes | **no** | yes | P3 (cyclic) |  |
@@ -67,7 +67,7 @@ Priority: P1 = main exercise without a clip, P2 = swap exercise, P3 = cyclic car
 | Incline Barbell Press | incline-bench-press | chest | Barbell, Incline Bench, Rack | 0 | 32 | yes | **no** | yes | P2 |  |
 | Machine Incline Press | machine-incline-press | chest | Incline Press Machine | 0 | 32 | yes | **no** | yes | P2 |  |
 | Elliptical | elliptical | cardio | Elliptical Machine | 0 | 32 | yes | **no** | yes | P3 (cyclic) |  |
-| Barbell Overhead Press | overhead-press | shoulders | Barbell, Rack | 0 | 32 | yes | **no** | yes | P1 | Two downloaded clips rejected (knee dip; bar behind the head). |
+| Barbell Overhead Press | overhead-press | shoulders | Barbell, Rack | 0 | 32 | yes | **no** | yes | P1 | Three clips rejected (knee dip; bar behind the head; elbows not locked out at the top). |
 | Hack Squat | hack-squat | legs | Hack Squat Machine | 0 | 32 | yes | **no** | yes | P2 |  |
 | Sissy Squats | sissy-squat | legs | Bodyweight | 0 | 32 | yes | **no** | yes | P2 |  |
 | Front Squats (light) | front-squat | legs | Barbell, Rack | 0 | 32 | yes | **no** | yes | P2 |  |
@@ -82,7 +82,7 @@ Priority: P1 = main exercise without a clip, P2 = swap exercise, P3 = cyclic car
 | Running | running | cardio | Treadmill or Outdoors | 0 | 32 | yes | **no** | yes | P3 (cyclic) |  |
 | Cycling | cycling | cardio | Bicycle or Stationary Bike | 0 | 32 | yes | **no** | yes | P3 (cyclic) |  |
 | Rowing | rowing | cardio | Rowing Machine | 0 | 32 | yes | **no** | yes | P3 (cyclic) |  |
-| Push-ups | push-up | chest | Bodyweight | 0 | 16 | yes | **no** | yes | P2 |  |
+| Push-ups | push-up | chest | Bodyweight | 0 | 16 | yes | yes | yes | done |  |
 | Treadmill | running | cardio | Treadmill or Outdoors | 0 | 16 | yes | **no** | yes | P3 (cyclic) |  |
 | Bike | cycling | cardio | Bicycle or Stationary Bike | 0 | 16 | yes | **no** | yes | P3 (cyclic) |  |
 | Jump rope | jump-rope | cardio | Jump Rope | 0 | 16 | yes | **no** | yes | P3 (cyclic) |  |

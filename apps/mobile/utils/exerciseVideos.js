@@ -46,6 +46,7 @@ const videos = {
     poster: require('../../../packages/core/media/dumbbell-shoulder-press.jpg'),
   },
   'push-up': {
+    source: require('../../../packages/core/media/push-up.mp4'),
     poster: require('../../../packages/core/media/push-up.jpg'),
   },
   'incline-bench-press': {
