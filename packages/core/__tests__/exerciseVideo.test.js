@@ -33,7 +33,7 @@ describe('getExerciseVideoId', () => {
   });
 
   it('plays a clip for the names a plan uses for these exercises', () => {
-    for (const name of ['Lat Pulldown', 'Seated Cable Row', 'Cable Rows', 'Lateral Raises', 'Push-ups']) {
+    for (const name of ['Lat Pulldown', 'Seated Cable Row', 'Cable Rows', 'Lateral Raises', 'Push-ups', 'Barbell Curls', 'Hanging Leg Raises', 'Overhead Press', 'Barbell Overhead Press']) {
       expect(existsSync(new URL(`packages/core/media/${getExerciseVideoId(name)}.mp4`, root))).toBe(true);
     }
     expect(getExerciseVideoId('Cable Lateral Raises')).toBe('cable-lateral-raise');

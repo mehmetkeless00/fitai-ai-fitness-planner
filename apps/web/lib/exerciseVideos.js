@@ -39,6 +39,7 @@ const videos = {
     poster: new URL('../../../packages/core/media/romanian-deadlift.jpg', import.meta.url).href,
   },
   'overhead-press': {
+    src: new URL('../../../packages/core/media/overhead-press.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/overhead-press.jpg', import.meta.url).href,
   },
   'dumbbell-shoulder-press': {
@@ -132,6 +133,7 @@ const videos = {
     poster: new URL('../../../packages/core/media/face-pull.jpg', import.meta.url).href,
   },
   'barbell-curl': {
+    src: new URL('../../../packages/core/media/barbell-curl.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/barbell-curl.jpg', import.meta.url).href,
   },
   'hammer-curl': {
@@ -157,6 +159,7 @@ const videos = {
     poster: new URL('../../../packages/core/media/ab-wheel.jpg', import.meta.url).href,
   },
   'hanging-leg-raise': {
+    src: new URL('../../../packages/core/media/hanging-leg-raise.mp4', import.meta.url).href,
     poster: new URL('../../../packages/core/media/hanging-leg-raise.jpg', import.meta.url).href,
   },
   'mountain-climber': {

@@ -39,6 +39,7 @@ const videos = {
     poster: require('../../../packages/core/media/romanian-deadlift.jpg'),
   },
   'overhead-press': {
+    source: require('../../../packages/core/media/overhead-press.mp4'),
     poster: require('../../../packages/core/media/overhead-press.jpg'),
   },
   'dumbbell-shoulder-press': {
@@ -132,6 +133,7 @@ const videos = {
     poster: require('../../../packages/core/media/face-pull.jpg'),
   },
   'barbell-curl': {
+    source: require('../../../packages/core/media/barbell-curl.mp4'),
     poster: require('../../../packages/core/media/barbell-curl.jpg'),
   },
   'hammer-curl': {
@@ -157,6 +159,7 @@ const videos = {
     poster: require('../../../packages/core/media/ab-wheel.jpg'),
   },
   'hanging-leg-raise': {
+    source: require('../../../packages/core/media/hanging-leg-raise.mp4'),
     poster: require('../../../packages/core/media/hanging-leg-raise.jpg'),
   },
   'mountain-climber': {
