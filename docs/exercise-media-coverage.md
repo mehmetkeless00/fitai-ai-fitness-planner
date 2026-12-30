@@ -1,9 +1,9 @@
 # Exercise media coverage
 
-Audit of 29 December 2026, commit 2634a7d; the four text mismatches it found have been fixed since, and clips for Lat Pulldown, Cable Rows, Lateral Raises and Push-ups were added. Names come from every plan the generator can make (6 goals, 4 levels, 3 to 6 days a week: 96 plans). "Main" is the number of those plans that contain the exercise, "Alt" the number that offer it as a swap. Web and mobile registries match for every ID (checked by `exerciseVideo.test.js`).
+Audit of 29 December 2026, commit 2634a7d; the four text mismatches it found have been fixed since, and clips for Lat Pulldown, Cable Rows, Lateral Raises, Push-ups, Barbell Curls, Hanging Leg Raises and Overhead Press were added. Names come from every plan the generator can make (6 goals, 4 levels, 3 to 6 days a week: 96 plans). "Main" is the number of those plans that contain the exercise, "Alt" the number that offer it as a swap. Web and mobile registries match for every ID (checked by `exerciseVideo.test.js`).
 
-- Names a plan can show: 98. With a photo: 97. With a clip: 30.
-- Media IDs: 87 photos, 23 clips.
+- Names a plan can show: 98. With a photo: 97. With a clip: 34.
+- Media IDs: 87 photos, 26 clips.
 - EN and TR instructions complete: 120 of 120.
 
 Priority: P1 = main exercise without a clip, P2 = swap exercise, P3 = cyclic cardio or not offered by any plan.
@@ -21,7 +21,7 @@ Priority: P1 = main exercise without a clip, P2 = swap exercise, P3 = cyclic car
 | Leg Press | leg-press | legs | Leg Press Machine | 32 | 64 | yes | yes | yes | done |  |
 | Dumbbell Shoulder Press | dumbbell-shoulder-press | shoulders | Dumbbells | 32 | 16 | yes | yes | yes | done |  |
 | Pull-ups or Lat Pulldown | pull-up | back | Pull-up Bar | 32 | 0 | yes | yes | yes | done | Feet come close to the floor at the bottom; a bent-knee replacement is already planned. |
-| Incline Dumbbell Flyes | incline-dumbbell-fly | chest | Dumbbells, Bench | 32 | 0 | yes | **no** | yes | P1 | Downloaded clip rejected: elbows bend to about 90°, reads as a press. |
+| Incline Dumbbell Flyes | incline-dumbbell-fly | chest | Dumbbells, Bench | 32 | 0 | yes | **no** | yes | P1 | Two clips rejected: elbows bend to about 90°, reads as a press. |
 | Calf Raises | calf-raise | legs | Optional Dumbbells | 32 | 0 | yes | yes | yes | done |  |
 | Light Walk, Yoga, or Stretching | walking | cardio | Outdoors or Treadmill | 32 | 0 | yes | **no** | yes | P3 (cyclic) |  |
 | Pull-ups | pull-up | back | Pull-up Bar | 32 | 0 | yes | yes | yes | done | Feet come close to the floor at the bottom; a bent-knee replacement is already planned. |
@@ -31,17 +31,17 @@ Priority: P1 = main exercise without a clip, P2 = swap exercise, P3 = cyclic car
 | Steady-State Cardio | running | cardio | Treadmill or Outdoors | 32 | 0 | yes | **no** | yes | P3 (cyclic) |  |
 | Dumbbell Bench Press | dumbbell-bench-press | chest | Dumbbells, Bench | 16 | 64 | yes | yes | yes | done |  |
 | Dumbbell Rows | one-arm-row | back | Dumbbell, Bench | 16 | 64 | yes | yes | yes | done |  |
-| Barbell Curls | barbell-curl | arms | Barbell | 16 | 64 | yes | **no** | yes | P1 |  |
+| Barbell Curls | barbell-curl | arms | Barbell | 16 | 64 | yes | yes | yes | done |  |
 | Romanian Deadlift | romanian-deadlift | legs | Barbell | 16 | 48 | yes | yes | yes | done |  |
-| Cable Flyes | cable-fly | chest | Cable Machine | 16 | 32 | yes | **no** | yes | P1 |  |
-| Hanging Leg Raises | hanging-leg-raise | core | Pull-up Bar | 16 | 32 | yes | **no** | yes | P1 |  |
+| Cable Flyes | cable-fly | chest | Cable Machine | 16 | 32 | yes | **no** | yes | P1 | Clip rejected: hands drop to the hips, then let go of the handles and press together with elbows at 90°. |
+| Hanging Leg Raises | hanging-leg-raise | core | Pull-up Bar | 16 | 32 | yes | yes | yes | done |  |
 | Goblet Squats | goblet-squat | legs | Dumbbell or Kettlebell | 16 | 16 | yes | yes | yes | done |  |
 | Incline Dumbbell Bench | incline-dumbbell-press | chest | Dumbbells, Incline Bench | 16 | 0 | yes | yes | yes | done |  |
 | Light Cardio | walking | cardio | Outdoors or Treadmill | 16 | 0 | yes | **no** | yes | P3 (cyclic) |  |
 | Light Walk or Stretch Session | walking | cardio | Outdoors or Treadmill | 16 | 0 | yes | **no** | yes | P3 (cyclic) |  |
 | Incline Dumbbell Press | incline-dumbbell-press | chest | Dumbbells, Incline Bench | 16 | 0 | yes | yes | yes | done |  |
 | Ab Wheel Rollout or Hanging Leg Raises | ab-wheel | core | Ab Wheel | 16 | 0 | yes | yes | yes | done |  |
-| Overhead Press | overhead-press | shoulders | Barbell, Rack | 16 | 0 | yes | **no** | yes | P1 | Three clips rejected (knee dip; bar behind the head; elbows not locked out at the top). |
+| Overhead Press | overhead-press | shoulders | Barbell, Rack | 16 | 0 | yes | yes | yes | done |  |
 | Lateral Raises | lateral-raise | shoulders | Dumbbells | 16 | 0 | yes | yes | yes | done |  |
 | Yoga Flow or Stretching Session | yoga | flexibility | Yoga Mat | 16 | 0 | yes | **no** | yes | photo is enough |  |
 | HIIT - Intervals | running | cardio | Treadmill or Outdoors | 16 | 0 | yes | **no** | yes | P3 (cyclic) |  |
@@ -67,7 +67,7 @@ Priority: P1 = main exercise without a clip, P2 = swap exercise, P3 = cyclic car
 | Incline Barbell Press | incline-bench-press | chest | Barbell, Incline Bench, Rack | 0 | 32 | yes | **no** | yes | P2 |  |
 | Machine Incline Press | machine-incline-press | chest | Incline Press Machine | 0 | 32 | yes | **no** | yes | P2 |  |
 | Elliptical | elliptical | cardio | Elliptical Machine | 0 | 32 | yes | **no** | yes | P3 (cyclic) |  |
-| Barbell Overhead Press | overhead-press | shoulders | Barbell, Rack | 0 | 32 | yes | **no** | yes | P1 | Three clips rejected (knee dip; bar behind the head; elbows not locked out at the top). |
+| Barbell Overhead Press | overhead-press | shoulders | Barbell, Rack | 0 | 32 | yes | yes | yes | done |  |
 | Hack Squat | hack-squat | legs | Hack Squat Machine | 0 | 32 | yes | **no** | yes | P2 |  |
 | Sissy Squats | sissy-squat | legs | Bodyweight | 0 | 32 | yes | **no** | yes | P2 |  |
 | Front Squats (light) | front-squat | legs | Barbell, Rack | 0 | 32 | yes | **no** | yes | P2 |  |
